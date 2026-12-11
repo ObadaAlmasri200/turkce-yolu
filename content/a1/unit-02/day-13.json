@@ -1,0 +1,401 @@
+{
+  "id": "a1-u02-d13",
+  "level": "a1",
+  "unit": 2,
+  "day": 13,
+  "kind": "lesson",
+  "title": "Teşekkür ederim",
+  "canDo": "I can be polite: thank, apologise, ask for help and ask someone to repeat.",
+  "maarif": "Maarif Türkçe A1 Unit 1 — Nezaket ifadelerini kullanma",
+  "estMinutes": 17,
+  "vocab": [
+    {
+      "tr": "lütfen",
+      "en": "please",
+      "ar": "لُطفاً",
+      "ipa": "/lytˈfen/",
+      "audio": "audio/a1/lutfen.mp3",
+      "example": {
+        "tr": "Bir çay, lütfen.",
+        "en": "A tea, please."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "لطفاً",
+      "falseFriend": false,
+      "note": "TDK: Ar. luṭfen, from لطف. Rank 61. Goes at the end of the request, as in Arabic.",
+      "verified": true,
+      "freqRank": 61
+    },
+    {
+      "tr": "affedersiniz",
+      "en": "excuse me, sorry",
+      "ar": "عَفواً / لَو سَمَحت",
+      "ipa": "/af.fe.deɾ.siˈniz/",
+      "audio": "audio/a1/affedersiniz.mp3",
+      "example": {
+        "tr": "Affedersiniz, tuvalet nerede?",
+        "en": "Excuse me, where is the toilet?"
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "عفو",
+      "falseFriend": false,
+      "note": "TDK: Ar. ʿafv + Turkish etmek. The way to open any question to a stranger. Informal: affedersin.",
+      "verified": true,
+      "freqRank": 697
+    },
+    {
+      "tr": "özür",
+      "en": "apology, excuse",
+      "ar": "عُذر",
+      "ipa": "/øˈzyɾ/",
+      "audio": "audio/a1/ozur.mp3",
+      "example": {
+        "tr": "Özür dilerim, geç kaldım.",
+        "en": "I'm sorry, I'm late."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "عذر",
+      "falseFriend": false,
+      "note": "TDK: Ar. ʿuẕr. The suffixed form drops the ü: özür → özrü. 'Özür dilerim' is the real apology; affedersiniz is lighter.",
+      "verified": true,
+      "freqRank": 164
+    },
+    {
+      "tr": "rica",
+      "en": "request",
+      "ar": "رَجاء",
+      "ipa": "/ɾiˈdʒaː/",
+      "audio": "audio/a1/rica.mp3",
+      "example": {
+        "tr": "Rica ederim.",
+        "en": "You're welcome."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "رجاء",
+      "falseFriend": false,
+      "note": "TDK: Ar. recā. 'Rica ederim' = you're welcome — the reply to thanks, NOT a way of saying goodbye. Your notes flag this confusion.",
+      "verified": true,
+      "freqRank": 1197
+    },
+    {
+      "tr": "tamam",
+      "en": "OK, all right",
+      "ar": "تَمام",
+      "ipa": "/taˈmam/",
+      "audio": "audio/a1/tamam.mp3",
+      "example": {
+        "tr": "Tamam, anladım.",
+        "en": "OK, I understand."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "تمام",
+      "falseFriend": false,
+      "note": "TDK: Ar. tamām. Rank 28 — you will hear it constantly, and it means exactly what تمام means.",
+      "verified": true,
+      "freqRank": 28
+    },
+    {
+      "tr": "yardım",
+      "en": "help",
+      "ar": "مُساعَدة",
+      "ipa": "/jaɾˈdɯm/",
+      "audio": "audio/a1/yardim.mp3",
+      "example": {
+        "tr": "Yardım edebilir misiniz?",
+        "en": "Could you help me?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish, rank 91. 'Yardım edebilir misiniz?' is worth memorising whole.",
+      "verified": true,
+      "freqRank": 91
+    },
+    {
+      "tr": "tekrar",
+      "en": "again; repetition",
+      "ar": "تَكرار",
+      "ipa": "/tecˈɾaɾ/",
+      "audio": "audio/a1/tekrar.mp3",
+      "example": {
+        "tr": "Tekrar eder misiniz?",
+        "en": "Could you repeat?"
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "تكرار",
+      "falseFriend": false,
+      "note": "TDK: Ar. tekrār. Rank 170.",
+      "verified": true,
+      "freqRank": 170
+    },
+    {
+      "tr": "yavaş",
+      "en": "slow, slowly",
+      "ar": "بَطيء / بِبُطء",
+      "ipa": "/jaˈvaʃ/",
+      "audio": "audio/a1/yavas.mp3",
+      "example": {
+        "tr": "Yavaş yavaş öğreniyorum.",
+        "en": "I'm learning slowly."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Doubling it — 'yavaş yavaş' — means 'gradually, little by little'. Turks love this doubling.",
+      "verified": true,
+      "freqRank": 731
+    }
+  ],
+  "grammar": {
+    "point": "The politeness kit, and the one pair people get wrong",
+    "explain": "Eight phrases. Learn them whole, not word by word — you will use every one of them daily.\n\n  Lütfen                    please\n  Teşekkür ederim           thank you\n  Teşekkürler               thanks (casual)\n  Sağ olun                  thanks (warm)\n  Rica ederim               you're welcome\n  Bir şey değil             it's nothing / don't mention it\n  Affedersiniz              excuse me / sorry (light)\n  Özür dilerim              I'm sorry (a real apology)\n\nThe pair worth separating carefully, because it is a common mix-up:\n\n  Rica ederim    = YOU'RE WELCOME. It answers 'thank you'.\n  Görüşürüz      = SEE YOU. It ends a conversation.\n\nThey are not interchangeable. If someone thanks you and you say 'görüşürüz', you have said 'see you' instead of 'not at all'.\n\nTwo more that pull their weight:\n\n  Anladım.                 I understood.\n  Anlamadım.               I didn't understand.\n  Tekrar eder misiniz?     Could you repeat?\n  Yavaş konuşun, lütfen.   Please speak slowly.\n\nAnd notice how many of these are Arabic: lütfen ← لطف, affedersiniz ← عفو, özür ← عذر, rica ← رجاء, tamam ← تمام, tekrar ← تكرار. Six of today's eight words are yours already. Politeness is where Turkish borrowed most heavily from Arabic.",
+    "examples": [
+      {
+        "tr": "— Teşekkür ederim. — Rica ederim.",
+        "en": "— Thank you. — You're welcome.",
+        "note": "The standard pair."
+      },
+      {
+        "tr": "Affedersiniz, yardım edebilir misiniz?",
+        "en": "Excuse me, could you help me?",
+        "note": "Opening a request to a stranger."
+      },
+      {
+        "tr": "Özür dilerim, Türkçem çok az.",
+        "en": "I'm sorry, my Turkish is very little.",
+        "note": "Disarms almost anyone."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "Someone says 'Teşekkür ederim'. You answer...",
+      "options": [
+        "Görüşürüz",
+        "Rica ederim",
+        "Affedersiniz"
+      ],
+      "answer": 1,
+      "explain": "Rica ederim = you're welcome. Görüşürüz means 'see you' and would end the conversation instead of answering the thanks."
+    }
+  },
+  "dialogue": {
+    "title": "Yolu sormak",
+    "setting": "Stopping a stranger in the street to ask for directions.",
+    "lines": [
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Affedersiniz, yardım edebilir misiniz?",
+        "en": "Excuse me, could you help me?"
+      },
+      {
+        "speaker": "Kadın",
+        "voice": "f",
+        "tr": "Buyurun, tabii.",
+        "en": "Of course, go ahead."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Metro nerede?",
+        "en": "Where is the metro?"
+      },
+      {
+        "speaker": "Kadın",
+        "voice": "f",
+        "tr": "Şurada, sağda. Yüz metre.",
+        "en": "Over there, on the right. A hundred metres."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Affedersiniz, anlamadım. Tekrar eder misiniz?",
+        "en": "Sorry, I didn't understand. Could you repeat?"
+      },
+      {
+        "speaker": "Kadın",
+        "voice": "f",
+        "tr": "Tabii. Şu-ra-da, sağ-da.",
+        "en": "Of course. O-ver there, on the right."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Tamam, anladım. Çok teşekkür ederim!",
+        "en": "OK, I understand. Thank you very much!"
+      },
+      {
+        "speaker": "Kadın",
+        "voice": "f",
+        "tr": "Rica ederim. İyi günler!",
+        "en": "You're welcome. Good day!"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What does Obada say when he doesn't understand?",
+        "options": [
+          "Anladım",
+          "Anlamadım",
+          "Tamam"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "How does the woman answer his thanks?",
+        "options": [
+          "Görüşürüz",
+          "Rica ederim",
+          "Hoş bulduk"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Where is the metro?",
+        "options": [
+          "on the left",
+          "on the right",
+          "straight ahead"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Someone thanks you. You say...",
+      "options": [
+        "Görüşürüz",
+        "Rica ederim",
+        "Lütfen"
+      ],
+      "answer": 1,
+      "explain": "Rica ederim = you're welcome."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'I didn't understand.'",
+      "answers": [
+        "anlamadım"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "You arrive 20 minutes late. Which is right?",
+      "options": [
+        "Affedersiniz",
+        "Özür dilerim",
+        "Tamam"
+      ],
+      "answer": 1,
+      "explain": "Özür dilerim is the real apology; affedersiniz is for brushing past someone."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'please' in Turkish.",
+      "answers": [
+        "lütfen"
+      ],
+      "hint": "Arabic لطف"
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'Excuse me, could you repeat?'",
+      "tokens": [
+        "Affedersiniz",
+        "tekrar",
+        "eder",
+        "misiniz"
+      ],
+      "answer": "Affedersiniz tekrar eder misiniz",
+      "loose": true
+    },
+    {
+      "type": "choice",
+      "prompt": "How many of today's words come from Arabic?",
+      "options": [
+        "two",
+        "four",
+        "six"
+      ],
+      "answer": 2,
+      "explain": "lütfen, affedersiniz, özür, rica, tamam, tekrar — six of eight."
+    }
+  ],
+  "quiz": [
+    {
+      "type": "type",
+      "prompt": "'thank you' (full form, two words)",
+      "answers": [
+        "teşekkür ederim"
+      ],
+      "ref": "teşekkür"
+    },
+    {
+      "type": "choice",
+      "prompt": "'Rica ederim' means...",
+      "options": [
+        "See you",
+        "You're welcome",
+        "Please"
+      ],
+      "answer": 1,
+      "ref": "rica"
+    },
+    {
+      "type": "type",
+      "prompt": "'help' in Turkish",
+      "answers": [
+        "yardım"
+      ],
+      "ref": "yardım"
+    },
+    {
+      "type": "choice",
+      "prompt": "'özür' plus an ending becomes...",
+      "options": [
+        "özürü",
+        "özrü",
+        "özürsü"
+      ],
+      "answer": 1,
+      "ref": "özür"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which is NOT from Arabic?",
+      "options": [
+        "tamam",
+        "tekrar",
+        "yavaş"
+      ],
+      "answer": 2,
+      "ref": "yavaş"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Affedersiniz, yardım edebilir misiniz?",
+        "en": "Excuse me, could you help me?"
+      },
+      {
+        "tr": "Anlamadım, tekrar eder misiniz?",
+        "en": "I didn't understand, could you repeat?"
+      },
+      {
+        "tr": "Çok teşekkür ederim. — Rica ederim.",
+        "en": "Thank you very much. — You're welcome."
+      }
+    ]
+  }
+}

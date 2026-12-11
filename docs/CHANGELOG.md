@@ -1,5 +1,41 @@
 # CHANGELOG.md — Türkçe Yolu
 
+## 2026-12-12 — v0.2.0: app engine, lesson player, tests
+
+**Build order steps 2 and 3 (CLAUDE.md §11): app engine, lesson player, Home/Progress, and the test suite.**
+
+### App engine
+- `js/clock.js` — the single source of "now", injectable, so every date rule is testable and the debug panel can fake a day. Local time throughout, never `toISOString()`.
+- `js/store.js` — in-house IndexedDB wrapper mirrored to localStorage on every write, with a serialised write queue so two fast answers cannot interleave, and newest-wins reconciliation when the two backends disagree. One dead backend does not lose an answer.
+- `js/state.js` — the state shape of §7, forward-compatible `migrate`, and the `Session` auto-save hub: one write per answer, never a "save" button. Backup export/import validated before it is applied.
+- `js/srs.js` — SM-2, pure. Cards are created by new words and created-or-reset by wrong answers; `selectDue` caps the queue and ranks by overdue ratio, so a 1-day card two days late outranks a 60-day card ten days late.
+- `js/progress.js` — the 294-day, 42-unit map, day advancement, the daily-lesson gate, streaks and the progress maths.
+- `js/gaps.js` — the six comeback bands of §7, as data, with the apply-the-result functions for the revision check, the checkpoint and the re-placement test.
+- `js/turkish.js` — `tr-TR` comparison with explicit İ→i / I→ı handling, and typo tolerance (Levenshtein ≤ 1 on words of 5+ letters) reported as "almost — check spelling".
+
+### Lesson player and screens
+- `js/blocks/items.js` flattens the seven blocks of §6 into one addressable sequence, so the saved cursor resumes at the exact exercise. Trimming (the 2–3 day band) halves practice and shortens shadowing, never the new words or the exit quiz.
+- `js/exercise.js` renders and grades all seven exercise types: choice, type, suffix, build, match, listen, write.
+- `js/lesson.js` drives the blocks, banks real time spent, updates the deck and closes the lesson out.
+- `js/screens/check.js` runs the generated quizzes — revision check, checkpoint, re-placement, placement, pop quiz, remedial — and applies the band rule. A rollback or a resume day is always proposed with the scores and confirmed, never applied silently.
+- `js/quizgen.js` builds those quizzes from questions already written and verified in the content, rather than inventing them at runtime.
+- Home, Progress, Review (free drill + searchable word list with the Arabic-origin filter) and Settings (extra lesson, audio speed, Arabic toggle, backup export/import via the iOS share sheet, double-confirm reset, credits).
+- `js/debug.js` — the hidden panel, opened by tapping the version number five times: fake clock, day jumps sized to each gap band, a `planSession` dump and state tools.
+- `index.html`, `css/app.css`, `manifest.webmanifest` and the generated icons. Safe areas, 48px tap targets, 17px inputs so iOS does not zoom, dark mode, and the install guide that explains the separate Home Screen storage.
+
+### Content
+- A1 Units 1–2, days 1–14: 100 words, all TDK-checked for origin before any Arabic-bridge claim was written. Two unit tests of 20 questions at a 75% pass mark.
+- `content/index.json` as the manifest; `tools/add_freq_rank.py` injects real OpenSubtitles frequency ranks (99 of 100 words are inside the top 50,000).
+
+### Tests — 305, all green
+`node --test test/`, no dependencies. Covers SM-2 (ladder, lapses, EF floor, capping), day advancement (including that a rollback moves only `currentDay` and replaying a unit steps forward one day at a time), **every gap band at both of its boundaries**, the auto-save and resume guarantee, backup round-trips, the block/cursor model, all seven exercise types through a DOM stub, and a validator that checks every content file against §5's schema and §10's rules.
+
+### Decisions and fixes worth recording
+- `rollbackToUnit` no longer deletes completed days — §7 says history stays — and `completeLesson` advances `day + 1` rather than deriving the next day from `completedDays`, which would have jumped a rolled-back learner straight back to where they were.
+- `weakestDayIn` was reading `score` as `{correct, total}` when it is stored as a ratio; it now handles both shapes, and an unmeasured day ranks worst, since that is the one worth re-doing.
+- `accuracy` counts exit quizzes as well as tests, so the Progress screen does not read "—" until day 7.
+- Still deferred to step 4: the service worker, and `tools/make_audio.py`. Until the MP3s exist the app falls back to `speechSynthesis` with `lang='tr-TR'`, triggered only by a tap.
+
 ## 2026-12-11 (later) — Phase 0 decisions applied, CURRICULUM.md v2
 
 **Decided by Obada** (recorded in RESEARCH.md §5): placement check on first launch · **Maarif

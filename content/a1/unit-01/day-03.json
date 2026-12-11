@@ -1,0 +1,395 @@
+{
+  "id": "a1-u01-d03",
+  "level": "a1",
+  "unit": 1,
+  "day": 3,
+  "title": "Haftanın günleri",
+  "canDo": "I can name the days of the week and say which part of the day I mean.",
+  "maarif": "Maarif Türkçe A1 — MERHABA opener (Haftanın günleri, Günün bölümleri)",
+  "estMinutes": 17,
+  "vocab": [
+    {
+      "tr": "gün",
+      "en": "day",
+      "ar": "يَوم",
+      "ipa": "/ɟyn/",
+      "audio": "audio/a1/gun.mp3",
+      "example": {
+        "tr": "Bugün güzel bir gün.",
+        "en": "Today is a nice day."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish. The ü is the rounded sound from Day 1.",
+      "verified": true,
+      "freqRank": 102
+    },
+    {
+      "tr": "hafta",
+      "en": "week",
+      "ar": "أُسبوع",
+      "ipa": "/hafˈta/",
+      "audio": "audio/a1/hafta.mp3",
+      "example": {
+        "tr": "Bu hafta çok işim var.",
+        "en": "I have a lot of work this week."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Persian — TDK: Far. hefte, from 'seven'. Not Arabic أسبوع, though it feels familiar.",
+      "verified": true,
+      "freqRank": 295
+    },
+    {
+      "tr": "bugün",
+      "en": "today",
+      "ar": "اليَوم",
+      "ipa": "/buˈɟyn/",
+      "audio": "audio/a1/bugun.mp3",
+      "example": {
+        "tr": "Bugün Pazartesi.",
+        "en": "Today is Monday."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Literally bu + gün, 'this day'.",
+      "verified": true,
+      "freqRank": 185
+    },
+    {
+      "tr": "yarın",
+      "en": "tomorrow",
+      "ar": "غَداً",
+      "ipa": "/jaˈɾɯn/",
+      "audio": "audio/a1/yarin.mp3",
+      "example": {
+        "tr": "Yarın görüşürüz.",
+        "en": "See you tomorrow."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Dotless ı. 'Yarın görüşürüz' is the standard sign-off.",
+      "verified": true,
+      "freqRank": 278
+    },
+    {
+      "tr": "sabah",
+      "en": "morning",
+      "ar": "صَباح",
+      "ipa": "/saˈbah/",
+      "audio": "audio/a1/sabah.mp3",
+      "example": {
+        "tr": "Sabah çay içiyorum.",
+        "en": "I drink tea in the morning."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "صباح",
+      "falseFriend": false,
+      "note": "TDK: Ar. ṣabāḥ. Identical to Arabic صباح — a free word.",
+      "verified": true,
+      "freqRank": 348
+    },
+    {
+      "tr": "öğle",
+      "en": "noon, midday",
+      "ar": "ظُهر",
+      "ipa": "/øːˈle/",
+      "audio": "audio/a1/ogle.mp3",
+      "example": {
+        "tr": "Öğle yemeği saat birde.",
+        "en": "Lunch is at one o'clock."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish — no origin label in TDK. The ğ is silent and stretches the ö.",
+      "verified": true,
+      "freqRank": 1590
+    },
+    {
+      "tr": "akşam",
+      "en": "evening",
+      "ar": "مَساء",
+      "ipa": "/akˈʃam/",
+      "audio": "audio/a1/aksam.mp3",
+      "example": {
+        "tr": "İyi akşamlar!",
+        "en": "Good evening!"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish. TDK gives no origin — worth knowing, because it looks borrowed and is not.",
+      "verified": true,
+      "freqRank": 339
+    },
+    {
+      "tr": "gece",
+      "en": "night",
+      "ar": "لَيل",
+      "ipa": "/ɟeˈdʒe/",
+      "audio": "audio/a1/gece.mp3",
+      "example": {
+        "tr": "İyi geceler.",
+        "en": "Good night."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Remember the c is ج: 'ge-JE', not 'ge-ke'.",
+      "verified": true,
+      "freqRank": 114
+    }
+  ],
+  "grammar": {
+    "point": "The days of the week, and the Friday you already know",
+    "explain": "The seven days:\n\n  Pazartesi · Salı · Çarşamba · Perşembe · Cuma · Cumartesi · Pazar\n\nStart from Cuma and the whole week makes sense. Cuma is Arabic جمعة — the same word, the same day. Then:\n\n  Cuma      Friday        ← جمعة\n  Cumartesi Saturday      = cuma + ertesi, 'the day after Friday'\n  Pazar     Sunday        (also means 'market' — a Persian word)\n  Pazartesi Monday        = pazar + ertesi, 'the day after Sunday'\n\nSo two of the seven are just 'the day after' another day. Çarşamba and Perşembe are Persian, and Salı is from Arabic ثالث ('third').\n\nDays are always capitalised in Turkish. To say 'on Monday' you add -de/-da, which arrives properly on Day 23: Pazartesi → Pazartesi'de… but in practice Turks say 'Pazartesi günü' or just 'Pazartesi'.",
+    "examples": [
+      {
+        "tr": "Bugün Çarşamba.",
+        "en": "Today is Wednesday.",
+        "note": "No verb needed — 'is' is understood."
+      },
+      {
+        "tr": "Yarın Perşembe.",
+        "en": "Tomorrow is Thursday.",
+        "note": null
+      },
+      {
+        "tr": "Cumartesi ve Pazar tatil.",
+        "en": "Saturday and Sunday are the weekend.",
+        "note": "tatil = holiday, time off."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "'Cumartesi' is built from which two ideas?",
+      "options": [
+        "cuma + ertesi — the day after Friday",
+        "cumartesi is a single old word",
+        "cuma + tesi — Friday prayer"
+      ],
+      "answer": 0,
+      "explain": "cuma (Friday, from جمعة) + ertesi (the day after). Pazartesi works the same way from pazar."
+    }
+  },
+  "dialogue": {
+    "title": "Ne zaman?",
+    "setting": "Two colleagues arranging to meet.",
+    "lines": [
+      {
+        "speaker": "Elif",
+        "voice": "f",
+        "tr": "Bugün günlerden ne?",
+        "en": "What day is it today?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Bugün Perşembe.",
+        "en": "Today is Thursday."
+      },
+      {
+        "speaker": "Elif",
+        "voice": "f",
+        "tr": "Yarın Cuma. Toplantı var.",
+        "en": "Tomorrow is Friday. There's a meeting."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Sabah mı, akşam mı?",
+        "en": "Morning or evening?"
+      },
+      {
+        "speaker": "Elif",
+        "voice": "f",
+        "tr": "Sabah. Saat dokuzda.",
+        "en": "Morning. At nine o'clock."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Tamam. Yarın görüşürüz.",
+        "en": "OK. See you tomorrow."
+      },
+      {
+        "speaker": "Elif",
+        "voice": "f",
+        "tr": "İyi akşamlar!",
+        "en": "Good evening!"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What day is it today?",
+        "options": [
+          "Çarşamba",
+          "Perşembe",
+          "Cuma"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "When is the meeting?",
+        "options": [
+          "Friday morning",
+          "Friday evening",
+          "Thursday morning"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What does Elif say at the end?",
+        "options": [
+          "Good night",
+          "Good evening",
+          "Good morning"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Which day comes from Arabic جمعة?",
+      "options": [
+        "Salı",
+        "Cuma",
+        "Pazar"
+      ],
+      "answer": 1,
+      "explain": "Cuma = Friday, straight from جمعة."
+    },
+    {
+      "type": "choice",
+      "prompt": "'Pazartesi' means...",
+      "options": [
+        "the day after Sunday",
+        "market day",
+        "the first day"
+      ],
+      "answer": 0,
+      "explain": "pazar + ertesi = the day after Sunday."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'morning' in Turkish.",
+      "answers": [
+        "sabah"
+      ],
+      "hint": "Arabic صباح"
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'tomorrow' in Turkish.",
+      "answers": [
+        "yarın"
+      ],
+      "hint": "ends in dotless ı"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which of these is NOT borrowed from Arabic or Persian?",
+      "options": [
+        "hafta",
+        "sabah",
+        "akşam"
+      ],
+      "answer": 2,
+      "explain": "akşam is native Turkish. hafta is Persian, sabah is Arabic."
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'Today is Saturday.'",
+      "tokens": [
+        "Bugün",
+        "Cumartesi",
+        "Pazartesi",
+        "var"
+      ],
+      "answer": "Bugün Cumartesi",
+      "explain": "No verb needed for 'is'."
+    }
+  ],
+  "quiz": [
+    {
+      "type": "type",
+      "prompt": "'week' in Turkish",
+      "answers": [
+        "hafta"
+      ],
+      "ref": "hafta"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which is Wednesday?",
+      "options": [
+        "Çarşamba",
+        "Perşembe",
+        "Salı"
+      ],
+      "answer": 0,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'night' in Turkish",
+      "answers": [
+        "gece"
+      ],
+      "ref": "gece"
+    },
+    {
+      "type": "choice",
+      "prompt": "'İyi geceler' means...",
+      "options": [
+        "Good evening",
+        "Good night",
+        "Good morning"
+      ],
+      "answer": 1,
+      "ref": "gece"
+    },
+    {
+      "type": "choice",
+      "prompt": "'akşam' comes from...",
+      "options": [
+        "Arabic مساء",
+        "Persian",
+        "nowhere — it's native Turkish"
+      ],
+      "answer": 2,
+      "ref": "akşam"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Pazartesi, Salı, Çarşamba, Perşembe.",
+        "en": "Monday to Thursday."
+      },
+      {
+        "tr": "Cuma, Cumartesi, Pazar.",
+        "en": "Friday, Saturday, Sunday."
+      },
+      {
+        "tr": "Bugün Perşembe. Yarın görüşürüz.",
+        "en": "Today is Thursday. See you tomorrow."
+      }
+    ]
+  }
+}

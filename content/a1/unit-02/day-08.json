@@ -1,0 +1,410 @@
+{
+  "id": "a1-u02-d08",
+  "level": "a1",
+  "unit": 2,
+  "day": 8,
+  "kind": "lesson",
+  "title": "Merhaba, günaydın",
+  "canDo": "I can greet someone correctly for the time of day, and take my leave.",
+  "maarif": "Maarif Türkçe A1 Unit 1A — Merhaba (Selamlaşma, vedalaşma)",
+  "estMinutes": 17,
+  "vocab": [
+    {
+      "tr": "merhaba",
+      "en": "hello",
+      "ar": "مَرحَبا",
+      "ipa": "/meɾ.haˈba/",
+      "audio": "audio/a1/merhaba.mp3",
+      "example": {
+        "tr": "Merhaba, ben Obada.",
+        "en": "Hello, I'm Obada."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "مرحبا",
+      "falseFriend": false,
+      "note": "TDK: Ar. merḥabā. Identical to Arabic — your first completely free word. Works at any hour.",
+      "verified": true,
+      "freqRank": 108
+    },
+    {
+      "tr": "günaydın",
+      "en": "good morning",
+      "ar": "صَباح الخَير",
+      "ipa": "/ɟyn.ajˈdɯn/",
+      "audio": "audio/a1/gunaydin.mp3",
+      "example": {
+        "tr": "Günaydın! Nasılsınız?",
+        "en": "Good morning! How are you?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "gün + aydın, 'bright day'. Morning only — using it at 3pm marks you as a learner.",
+      "verified": true,
+      "freqRank": 590
+    },
+    {
+      "tr": "selam",
+      "en": "hi (informal)",
+      "ar": "سَلام",
+      "ipa": "/seˈlam/",
+      "audio": "audio/a1/selam.mp3",
+      "example": {
+        "tr": "Selam! Ne haber?",
+        "en": "Hi! What's up?"
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "سلام",
+      "falseFriend": false,
+      "note": "TDK: Ar. selām. Informal — for friends, not for an interview. 'Selamünaleyküm' also exists and is more religious in tone.",
+      "verified": true,
+      "freqRank": 155
+    },
+    {
+      "tr": "iyi",
+      "en": "good, well",
+      "ar": "جَيِّد",
+      "ipa": "/iˈji/",
+      "audio": "audio/a1/iyi.mp3",
+      "example": {
+        "tr": "İyi günler!",
+        "en": "Good day!"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 27 — one of the most common words in Turkish. Two dotted i's.",
+      "verified": true,
+      "freqRank": 27
+    },
+    {
+      "tr": "hoş geldiniz",
+      "en": "welcome",
+      "ar": "أَهلاً وَسَهلاً",
+      "ipa": "/hoʃ ɟel.diˈniz/",
+      "audio": "audio/a1/hos-geldiniz.mp3",
+      "example": {
+        "tr": "Hoş geldiniz, buyurun.",
+        "en": "Welcome, please come in."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Said TO the person arriving. Every shop and home will say this to you.",
+      "verified": true,
+      "freqRank": 289
+    },
+    {
+      "tr": "hoş bulduk",
+      "en": "(reply to welcome)",
+      "ar": "أَهلاً بِك",
+      "ipa": "/hoʃ bulˈduk/",
+      "audio": "audio/a1/hos-bulduk.mp3",
+      "example": {
+        "tr": "— Hoş geldiniz! — Hoş bulduk.",
+        "en": "— Welcome! — Thank you (lit. we found it pleasant)."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "The fixed reply. There is no English equivalent — just learn the pair. Knowing this reply surprises Turks pleasantly.",
+      "verified": true,
+      "freqRank": 289
+    },
+    {
+      "tr": "görüşürüz",
+      "en": "see you",
+      "ar": "إلى اللِقاء",
+      "ipa": "/ɟø.ɾyˈʃy.ɾyz/",
+      "audio": "audio/a1/gorusuruz.mp3",
+      "example": {
+        "tr": "Yarın görüşürüz.",
+        "en": "See you tomorrow."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Four rounded vowels in a row — ö, ü, ü, ü. Good practice. Rank 328.",
+      "verified": true,
+      "freqRank": 328
+    },
+    {
+      "tr": "hoşça kal",
+      "en": "goodbye (to the one staying)",
+      "ar": "مَع السَلامة",
+      "ipa": "/hoʃˈtʃa kal/",
+      "audio": "audio/a1/hosca-kal.mp3",
+      "example": {
+        "tr": "Hoşça kal, Ahmet.",
+        "en": "Goodbye, Ahmet."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Literally 'stay well' — said BY the one leaving. Polite form: hoşça kalın.",
+      "verified": true,
+      "freqRank": 741
+    },
+    {
+      "tr": "güle güle",
+      "en": "goodbye (to the one leaving)",
+      "ar": "مَع السَلامة",
+      "ipa": "/ɟyˈle ɟyˈle/",
+      "audio": "audio/a1/gule-gule.mp3",
+      "example": {
+        "tr": "— Hoşça kalın! — Güle güle!",
+        "en": "— Goodbye! — Goodbye!"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Said BY the one staying, TO the one leaving. Never say güle güle as you walk out — that's the shopkeeper's line, not yours.",
+      "verified": true,
+      "freqRank": 567
+    }
+  ],
+  "grammar": {
+    "point": "Greetings are a clock, and goodbyes come in pairs",
+    "explain": "Turkish greetings are tied to the hour. Get the wrong one and you sound like a textbook.\n\n  Günaydın      morning only, until roughly midday\n  İyi günler    daytime — the safe default, also said when LEAVING a shop\n  İyi akşamlar  from late afternoon onwards\n  İyi geceler   at night, and when going to bed\n  Merhaba       any time, always safe\n  Selam         any time, but only with friends\n\nNotice that 'iyi günler' and 'iyi akşamlar' are plural — günler, akşamlar, geceler. That's fixed; never 'iyi gün'.\n\nGoodbyes come in pairs, and which one you say depends on who is moving:\n\n  The one LEAVING  says  Hoşça kal / Hoşça kalın   ('stay well')\n  The one STAYING  says  Güle güle                 ('go smiling')\n\nSo when you leave a shop, YOU say 'hoşça kalın' or 'iyi günler', and the shopkeeper says 'güle güle'. Arriving works the same way: they say 'hoş geldiniz', you answer 'hoş bulduk'.",
+    "examples": [
+      {
+        "tr": "— Hoş geldiniz! — Hoş bulduk.",
+        "en": "— Welcome! — (fixed reply)",
+        "note": "Arrival pair."
+      },
+      {
+        "tr": "— Hoşça kalın! — Güle güle!",
+        "en": "— Goodbye! — Goodbye!",
+        "note": "Departure pair. Leaver first."
+      },
+      {
+        "tr": "İyi günler, yarın görüşürüz.",
+        "en": "Good day, see you tomorrow.",
+        "note": "Perfectly natural on the way out."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "You are walking out of a bakery. What do YOU say?",
+      "options": [
+        "Güle güle",
+        "Hoşça kalın",
+        "Hoş bulduk"
+      ],
+      "answer": 1,
+      "explain": "You're the one leaving, so 'hoşça kalın' (or 'iyi günler'). The baker answers 'güle güle'."
+    }
+  },
+  "dialogue": {
+    "title": "Fırında",
+    "setting": "Arriving at a bakery in the morning, then leaving.",
+    "lines": [
+      {
+        "speaker": "Fırıncı",
+        "voice": "m",
+        "tr": "Günaydın, hoş geldiniz!",
+        "en": "Good morning, welcome!"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Hoş bulduk. Günaydın.",
+        "en": "Thank you. Good morning."
+      },
+      {
+        "speaker": "Fırıncı",
+        "voice": "m",
+        "tr": "Buyurun, ne istiyorsunuz?",
+        "en": "Please, what would you like?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "İki simit, lütfen.",
+        "en": "Two simit, please."
+      },
+      {
+        "speaker": "Fırıncı",
+        "voice": "m",
+        "tr": "Buyurun. Afiyet olsun.",
+        "en": "Here you are. Enjoy."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Teşekkürler. İyi günler!",
+        "en": "Thanks. Good day!"
+      },
+      {
+        "speaker": "Fırıncı",
+        "voice": "m",
+        "tr": "Güle güle!",
+        "en": "Goodbye!"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What does Obada reply to 'hoş geldiniz'?",
+        "options": [
+          "Güle güle",
+          "Hoş bulduk",
+          "İyi günler"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Who says 'güle güle'?",
+        "options": [
+          "Obada, leaving",
+          "the baker, staying"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What time of day is it?",
+        "options": [
+          "morning",
+          "evening",
+          "night"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "It's 7pm. Which greeting?",
+      "options": [
+        "Günaydın",
+        "İyi akşamlar",
+        "İyi geceler"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "prompt": "The shopkeeper says 'hoş geldiniz'. You say...",
+      "options": [
+        "Hoş bulduk",
+        "Güle güle",
+        "Hoşça kal"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'hello' in Turkish.",
+      "answers": [
+        "merhaba"
+      ],
+      "hint": "you already know this one in Arabic"
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'see you' in Turkish.",
+      "answers": [
+        "görüşürüz"
+      ],
+      "hint": "ö ü ü ü"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which is 'iyi günler' NOT used for?",
+      "options": [
+        "greeting in the afternoon",
+        "leaving a shop",
+        "waking someone up"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'Good morning! See you tomorrow.'",
+      "tokens": [
+        "Günaydın",
+        "Yarın",
+        "görüşürüz",
+        "gece"
+      ],
+      "answer": "Günaydın Yarın görüşürüz",
+      "loose": true
+    }
+  ],
+  "quiz": [
+    {
+      "type": "type",
+      "prompt": "'good morning' in Turkish",
+      "answers": [
+        "günaydın"
+      ],
+      "ref": "günaydın"
+    },
+    {
+      "type": "choice",
+      "prompt": "You are LEAVING. You say...",
+      "options": [
+        "Güle güle",
+        "Hoşça kalın",
+        "Hoş geldiniz"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "choice",
+      "prompt": "'selam' is...",
+      "options": [
+        "formal",
+        "informal",
+        "religious only"
+      ],
+      "answer": 1,
+      "ref": "selam"
+    },
+    {
+      "type": "type",
+      "prompt": "Reply to 'Hoş geldiniz'",
+      "answers": [
+        "hoş bulduk"
+      ],
+      "ref": "hoş bulduk"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which comes from Arabic?",
+      "options": [
+        "günaydın",
+        "selam",
+        "görüşürüz"
+      ],
+      "answer": 1,
+      "ref": "selam"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Günaydın! Hoş bulduk.",
+        "en": "Good morning! (reply to welcome)"
+      },
+      {
+        "tr": "İyi akşamlar, nasılsınız?",
+        "en": "Good evening, how are you?"
+      },
+      {
+        "tr": "Hoşça kalın, yarın görüşürüz.",
+        "en": "Goodbye, see you tomorrow."
+      }
+    ]
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "id": "a1-u02-d11",
+  "level": "a1",
+  "unit": 2,
+  "day": 11,
+  "kind": "lesson",
+  "title": "Nerelisin?",
+  "canDo": "I can say which country and city I am from and where I live now.",
+  "maarif": "Maarif Türkçe A1 Unit 1B — Nerelisin? (Milliyet, ülke isimleri)",
+  "estMinutes": 18,
+  "vocab": [
+    {
+      "tr": "nereli",
+      "en": "from where (of a person)",
+      "ar": "مِن أَين",
+      "ipa": "/ne.ɾeˈli/",
+      "audio": "audio/a1/nereli.mp3",
+      "example": {
+        "tr": "Nerelisiniz?",
+        "en": "Where are you from?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "nere (where) + -li. Asks origin, not current location.",
+      "verified": true,
+      "freqRank": 19617
+    },
+    {
+      "tr": "ülke",
+      "en": "country",
+      "ar": "بَلَد / دَولة",
+      "ipa": "/ylˈce/",
+      "audio": "audio/a1/ulke.mp3",
+      "example": {
+        "tr": "Hangi ülkeden geliyorsunuz?",
+        "en": "Which country do you come from?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish. You'll also meet 'memleket' (← مملكة), which means hometown or native country.",
+      "verified": true,
+      "freqRank": 2172
+    },
+    {
+      "tr": "şehir",
+      "en": "city",
+      "ar": "مَدينة",
+      "ipa": "/ʃeˈhiɾ/",
+      "audio": "audio/a1/sehir.mp3",
+      "example": {
+        "tr": "İstanbul büyük bir şehir.",
+        "en": "Istanbul is a big city."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Persian — TDK: Far. şehr. Note the suffixed form: şehir → şehri, with the i dropping (like isim → ismi).",
+      "verified": true,
+      "freqRank": 988
+    },
+    {
+      "tr": "Türkiye",
+      "en": "Turkey, Türkiye",
+      "ar": "تُركِيا",
+      "ipa": "/tyɾˈci.je/",
+      "audio": "audio/a1/turkiye.mp3",
+      "example": {
+        "tr": "Türkiye'de yaşamak istiyorum.",
+        "en": "I want to live in Türkiye."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Proper nouns take an apostrophe before a suffix: Türkiye'de, İstanbul'da.",
+      "verified": true,
+      "freqRank": 12714
+    },
+    {
+      "tr": "Suriye",
+      "en": "Syria",
+      "ar": "سورِيا",
+      "ipa": "/suˈɾi.je/",
+      "audio": "audio/a1/suriye.mp3",
+      "example": {
+        "tr": "Ben Suriyeliyim.",
+        "en": "I am Syrian."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Suriye + -li = Suriyeli, a Syrian person.",
+      "verified": true,
+      "freqRank": 16530
+    },
+    {
+      "tr": "Mısır",
+      "en": "Egypt",
+      "ar": "مِصر",
+      "ipa": "/mɯˈsɯɾ/",
+      "audio": "audio/a1/misir.mp3",
+      "example": {
+        "tr": "Mısır'da yaşıyorum.",
+        "en": "I live in Egypt."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "مصر",
+      "falseFriend": true,
+      "note": "⚠ Double meaning: Mısır is Egypt, but 'mısır' with a small m means MAIZE / sweetcorn. Context always sorts it out, but the street vendor selling 'mısır' is not selling Egypt.",
+      "verified": true,
+      "freqRank": 2401
+    },
+    {
+      "tr": "Kahire",
+      "en": "Cairo",
+      "ar": "القاهِرة",
+      "ipa": "/kaː.hiˈɾe/",
+      "audio": "audio/a1/kahire.mp3",
+      "example": {
+        "tr": "Kahire'de oturuyorum.",
+        "en": "I live in Cairo."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "القاهرة",
+      "falseFriend": false,
+      "note": "Straight from القاهرة.",
+      "verified": true,
+      "freqRank": 21306
+    },
+    {
+      "tr": "yaşamak",
+      "en": "to live",
+      "ar": "يَعيش",
+      "ipa": "/ja.ʃaˈmak/",
+      "audio": "audio/a1/yasamak.mp3",
+      "example": {
+        "tr": "Türkiye'de yaşamak istiyorum.",
+        "en": "I want to live in Türkiye."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "To live, in the sense of being alive or residing somewhere.",
+      "verified": true,
+      "freqRank": 1156
+    },
+    {
+      "tr": "oturmak",
+      "en": "to live (reside); to sit",
+      "ar": "يَسكُن / يَجلِس",
+      "ipa": "/o.tuɾˈmak/",
+      "audio": "audio/a1/oturmak.mp3",
+      "example": {
+        "tr": "Nerede oturuyorsunuz?",
+        "en": "Where do you live?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Two meanings, like Arabic جلس/سكن. 'Nerede oturuyorsunuz?' is the normal way to ask where someone lives.",
+      "verified": true,
+      "freqRank": 4960
+    }
+  ],
+  "grammar": {
+    "point": "-lI — 'from somewhere', in one syllable",
+    "explain": "To say where you are from, add -lI to the place. The vowel follows harmony, with four options: -lı, -li, -lu, -lü.\n\n  Suriye    → Suriyeli     a Syrian\n  Mısır     → Mısırlı      an Egyptian\n  Türkiye   → Türkiyeli    from Türkiye\n  Kahire    → Kahireli     a Cairene\n  İstanbul  → İstanbullu   an Istanbulite   ← u, because the last vowel is u\n  Halep     → Halepli      from Aleppo\n\nThen add the 'I am' ending from Day 9:\n\n  Suriyeliyim.      I am Syrian.\n  Mısırlı mısınız?  Are you Egyptian?\n\nNote İstanbullu takes -lu, not -lı — the last vowel u is back AND rounded, so the suffix rounds too. This is the same four-way harmony that gives you doktorum.\n\nThe question is 'Nerelisiniz?' — and the answer names where you are FROM. To say where you live now, use 'oturmak' or 'yaşamak' with -DA:\n\n  Nerelisiniz?            Where are you from?\n  — Suriyeliyim.          I'm Syrian.\n  Nerede oturuyorsunuz?   Where do you live?\n  — Kahire'de oturuyorum. I live in Cairo.\n\nA detail worth getting right: after a proper noun the suffix is separated by an apostrophe — Kahire'de, Türkiye'de, İstanbul'da. After an ordinary noun there is no apostrophe — şehirde, evde.",
+    "examples": [
+      {
+        "tr": "Ben Suriyeliyim, Halepliyim.",
+        "en": "I'm Syrian, from Aleppo.",
+        "note": "Country then city, both with -li."
+      },
+      {
+        "tr": "Şimdi Kahire'de oturuyorum.",
+        "en": "I live in Cairo now.",
+        "note": "Apostrophe before the ending on a place name."
+      },
+      {
+        "tr": "O İstanbullu.",
+        "en": "He/she is from Istanbul.",
+        "note": "-lu, because of the u in İstanbul."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "Someone from İstanbul is...",
+      "options": [
+        "İstanbulli",
+        "İstanbullı",
+        "İstanbullu"
+      ],
+      "answer": 2,
+      "explain": "The last vowel of İstanbul is u — back and rounded — so the suffix rounds to -lu."
+    }
+  },
+  "dialogue": {
+    "title": "Nerelisiniz?",
+    "setting": "On a long-distance bus, striking up a conversation.",
+    "lines": [
+      {
+        "speaker": "Mehmet",
+        "voice": "m",
+        "tr": "Merhaba. Siz nerelisiniz?",
+        "en": "Hello. Where are you from?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Merhaba. Ben Suriyeliyim, Halepliyim.",
+        "en": "Hello. I'm Syrian, from Aleppo."
+      },
+      {
+        "speaker": "Mehmet",
+        "voice": "m",
+        "tr": "Hoş geldiniz. Şimdi nerede oturuyorsunuz?",
+        "en": "Welcome. Where do you live now?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Kahire'de oturuyorum. Ama Türkiye'de yaşamak istiyorum.",
+        "en": "I live in Cairo. But I want to live in Türkiye."
+      },
+      {
+        "speaker": "Mehmet",
+        "voice": "m",
+        "tr": "Çok güzel! Ben İstanbulluyum.",
+        "en": "Very nice! I'm from Istanbul."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "İstanbul büyük bir şehir, değil mi?",
+        "en": "Istanbul is a big city, isn't it?"
+      },
+      {
+        "speaker": "Mehmet",
+        "voice": "m",
+        "tr": "Çok büyük. On altı milyon!",
+        "en": "Very big. Sixteen million!"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Where is Obada from?",
+        "options": [
+          "Egypt",
+          "Syria",
+          "Türkiye"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Where does he live now?",
+        "options": [
+          "Aleppo",
+          "Cairo",
+          "Istanbul"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "How does Mehmet say he's from Istanbul?",
+        "options": [
+          "İstanbulluyum",
+          "İstanbullıyım",
+          "İstanbulliyim"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "suffix",
+      "prompt": "'from İstanbul': İstanbul___",
+      "answers": [
+        "lu",
+        "İstanbullu"
+      ],
+      "options": [
+        "lı",
+        "li",
+        "lu"
+      ],
+      "explain": "u is back and rounded, so -lu."
+    },
+    {
+      "type": "suffix",
+      "prompt": "'Egyptian': Mısır___",
+      "answers": [
+        "lı",
+        "Mısırlı"
+      ],
+      "options": [
+        "lı",
+        "li",
+        "lu"
+      ],
+      "explain": "ı is back and unrounded, so -lı."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'I am Syrian.' (one word)",
+      "answers": [
+        "suriyeliyim"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "'Nerelisiniz?' asks about...",
+      "options": [
+        "where you live now",
+        "where you are from",
+        "where you are going"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "prompt": "Which is written correctly?",
+      "options": [
+        "Kahirede",
+        "Kahire'de",
+        "Kahire de"
+      ],
+      "answer": 1,
+      "explain": "Proper nouns take an apostrophe before a suffix."
+    },
+    {
+      "type": "choice",
+      "prompt": "A vendor shouts 'Mısır!' He is selling...",
+      "options": [
+        "Egypt",
+        "sweetcorn",
+        "newspapers"
+      ],
+      "answer": 1,
+      "explain": "mısır = maize. Same spelling as Egypt, different word."
+    }
+  ],
+  "quiz": [
+    {
+      "type": "type",
+      "prompt": "'city' in Turkish",
+      "answers": [
+        "şehir"
+      ],
+      "ref": "şehir"
+    },
+    {
+      "type": "choice",
+      "prompt": "Someone from Istanbul is...",
+      "options": [
+        "İstanbullı",
+        "İstanbullu",
+        "İstanbulli"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'country' in Turkish",
+      "answers": [
+        "ülke"
+      ],
+      "ref": "ülke"
+    },
+    {
+      "type": "choice",
+      "prompt": "'Nerede oturuyorsunuz?' asks...",
+      "options": [
+        "where you're from",
+        "where you live",
+        "where you work"
+      ],
+      "answer": 1,
+      "ref": "oturmak"
+    },
+    {
+      "type": "choice",
+      "prompt": "'Mısır' can mean Egypt OR...",
+      "options": [
+        "sugar",
+        "sweetcorn",
+        "mirror"
+      ],
+      "answer": 1,
+      "ref": "Mısır"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Ben Suriyeliyim, Halepliyim.",
+        "en": "I'm Syrian, from Aleppo."
+      },
+      {
+        "tr": "Şimdi Kahire'de oturuyorum.",
+        "en": "I live in Cairo now."
+      },
+      {
+        "tr": "Türkiye'de çalışmak istiyorum.",
+        "en": "I want to work in Türkiye."
+      }
+    ]
+  }
+}

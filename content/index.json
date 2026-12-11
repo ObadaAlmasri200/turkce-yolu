@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "generatedFor": "docs/CURRICULUM.md v2",
+  "totalDays": 294,
+  "available": { "firstDay": 1, "lastDay": 14 },
+  "note": "Only A1 Units 1-2 are written so far (CLAUDE.md §11 step 2). Days 15+ load as 'not written yet'.",
+  "levels": [
+    { "id": "a1", "label": "A1", "firstDay": 1, "lastDay": 84, "units": 12 },
+    { "id": "a2", "label": "A2", "firstDay": 85, "lastDay": 182, "units": 14 },
+    { "id": "b1", "label": "B1", "firstDay": 183, "lastDay": 294, "units": 16 }
+  ],
+  "units": [
+    { "unit": 1, "level": "a1", "title": "Başlangıç: Merhaba", "maarif": "Maarif A1 — MERHABA opener", "firstDay": 1, "lastDay": 7, "written": true },
+    { "unit": 2, "level": "a1", "title": "Tanışalım", "maarif": "Maarif A1 Unit 1", "firstDay": 8, "lastDay": 14, "written": true }
+  ],
+  "days": [
+    { "day": 1, "path": "a1/unit-01/day-01.json", "title": "Türk alfabesi", "kind": "lesson" },
+    { "day": 2, "path": "a1/unit-01/day-02.json", "title": "Renkler ve sayılar", "kind": "lesson" },
+    { "day": 3, "path": "a1/unit-01/day-03.json", "title": "Haftanın günleri", "kind": "lesson" },
+    { "day": 4, "path": "a1/unit-01/day-04.json", "title": "Aylar ve mevsimler", "kind": "lesson" },
+    { "day": 5, "path": "a1/unit-01/day-05.json", "title": "Hava durumu", "kind": "lesson" },
+    { "day": 6, "path": "a1/unit-01/day-06.json", "title": "Ses uyumu nedir?", "kind": "lesson" },
+    { "day": 7, "path": "a1/unit-01/day-07.json", "title": "Ünite 1 Tekrar + Test", "kind": "unit-test" },
+    { "day": 8, "path": "a1/unit-02/day-08.json", "title": "Merhaba, günaydın", "kind": "lesson" },
+    { "day": 9, "path": "a1/unit-02/day-09.json", "title": "Benim adım …", "kind": "lesson" },
+    { "day": 10, "path": "a1/unit-02/day-10.json", "title": "Nasılsınız?", "kind": "lesson" },
+    { "day": 11, "path": "a1/unit-02/day-11.json", "title": "Nerelisin?", "kind": "lesson" },
+    { "day": 12, "path": "a1/unit-02/day-12.json", "title": "Hangi dilleri biliyorsun?", "kind": "lesson" },
+    { "day": 13, "path": "a1/unit-02/day-13.json", "title": "Teşekkür ederim", "kind": "lesson" },
+    { "day": 14, "path": "a1/unit-02/day-14.json", "title": "Ünite 2 Tekrar + Test", "kind": "unit-test" }
+  ]
+}

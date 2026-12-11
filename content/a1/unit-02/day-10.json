@@ -1,0 +1,383 @@
+{
+  "id": "a1-u02-d10",
+  "level": "a1",
+  "unit": 2,
+  "day": 10,
+  "kind": "lesson",
+  "title": "Nasılsınız?",
+  "canDo": "I can ask how someone is, answer, and choose correctly between sen and siz.",
+  "maarif": "Maarif Türkçe A1 Unit 1A — Merhaba (Nezaket ifadeleri)",
+  "estMinutes": 17,
+  "vocab": [
+    {
+      "tr": "nasıl",
+      "en": "how",
+      "ar": "كَيف",
+      "ipa": "/naˈsɯl/",
+      "audio": "audio/a1/nasil.mp3",
+      "example": {
+        "tr": "Nasılsınız?",
+        "en": "How are you?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 42. Dotless ı in the second syllable.",
+      "verified": true,
+      "freqRank": 42
+    },
+    {
+      "tr": "teşekkür",
+      "en": "thanks",
+      "ar": "تَشَكُّر",
+      "ipa": "/te.ʃecˈcyɾ/",
+      "audio": "audio/a1/tesekkur.mp3",
+      "example": {
+        "tr": "Teşekkür ederim.",
+        "en": "Thank you."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "تشكّر",
+      "falseFriend": false,
+      "note": "TDK: Ar. teşekkür. 'Teşekkür ederim' is the full form; 'teşekkürler' is the casual one.",
+      "verified": true,
+      "freqRank": 137
+    },
+    {
+      "tr": "sağ olun",
+      "en": "thanks (warm, informal-polite)",
+      "ar": "شُكراً",
+      "ipa": "/saː oˈlun/",
+      "audio": "audio/a1/sag-olun.mp3",
+      "example": {
+        "tr": "Sağ olun, çok iyisiniz.",
+        "en": "Thanks, that's very kind."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Literally 'be well'. Warmer than teşekkür ederim. To a friend: sağ ol.",
+      "verified": true,
+      "freqRank": 274
+    },
+    {
+      "tr": "kötü",
+      "en": "bad",
+      "ar": "سَيِّئ",
+      "ipa": "/køˈty/",
+      "audio": "audio/a1/kotu.mp3",
+      "example": {
+        "tr": "Hava çok kötü.",
+        "en": "The weather is very bad."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Two rounded vowels, ö then ü. The opposite of iyi.",
+      "verified": true,
+      "freqRank": 112
+    },
+    {
+      "tr": "çok",
+      "en": "very, a lot",
+      "ar": "جِدّاً / كَثير",
+      "ipa": "/tʃok/",
+      "audio": "audio/a1/cok.mp3",
+      "example": {
+        "tr": "Çok iyiyim, teşekkürler.",
+        "en": "I'm very well, thanks."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 10. Does the work of both جداً and كثير.",
+      "verified": true,
+      "freqRank": 10
+    },
+    {
+      "tr": "peki",
+      "en": "all right then, OK so",
+      "ar": "حَسَناً",
+      "ipa": "/peˈci/",
+      "audio": "audio/a1/peki.mp3",
+      "example": {
+        "tr": "Peki, siz nasılsınız?",
+        "en": "All right, and how are you?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 66. A conversational hinge — use it to change direction politely.",
+      "verified": true,
+      "freqRank": 66
+    },
+    {
+      "tr": "siz",
+      "en": "you (polite / plural)",
+      "ar": "أَنتُم / حَضرَتُك",
+      "ipa": "/siz/",
+      "audio": "audio/a1/siz.mp3",
+      "example": {
+        "tr": "Siz nerelisiniz?",
+        "en": "Where are you from?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 126. Use this with every stranger, every official, every interviewer.",
+      "verified": true,
+      "freqRank": 126
+    },
+    {
+      "tr": "efendim",
+      "en": "sir/madam; sorry, what?",
+      "ar": "أَفَندِم / نَعَم",
+      "ipa": "/e.fenˈdim/",
+      "audio": "audio/a1/efendim.mp3",
+      "example": {
+        "tr": "Efendim? Anlamadım.",
+        "en": "Sorry? I didn't understand."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Greek origin. Three jobs: answering the phone, saying 'pardon?', and addressing someone politely. Extremely useful.",
+      "verified": true,
+      "freqRank": 109
+    }
+  ],
+  "grammar": {
+    "point": "sen or siz — the choice that makes you sound polite or rude",
+    "explain": "Turkish has two 'you', and choosing wrongly is the fastest way to offend someone.\n\n  sen  one person you know well, or a child\n  siz  one person you do NOT know well, anyone older, any official,\n       any interviewer, any customer — and also more than one person\n\nArabic has أنتَ / أنتم but does not use the plural for politeness the way Turkish does. French vous and German Sie work exactly like siz, if that helps.\n\nThe rule for you, practically: **use siz with everyone until they switch to sen.** Nobody has ever been offended by siz.\n\nThe endings differ:\n\n  Nasılsın?      How are you?       (sen)\n  Nasılsınız?    How are you?       (siz)\n\n  İyiyim.        I'm well.\n  Teşekkür ederim. Thank you.\n  Siz nasılsınız?  And you?\n\nA full exchange, which you will have twenty times a day:\n\n  — Merhaba, nasılsınız?\n  — İyiyim, teşekkür ederim. Siz nasılsınız?\n  — Ben de iyiyim, sağ olun.\n\nNote 'Ben de iyiyim' — 'I'm well too'. That 'de' is a separate word meaning 'also', and it is written apart.",
+    "examples": [
+      {
+        "tr": "Nasılsınız?",
+        "en": "How are you? (polite)",
+        "note": "The default with anyone new."
+      },
+      {
+        "tr": "İyiyim, teşekkür ederim.",
+        "en": "I'm well, thank you.",
+        "note": "iyi + -yim, with the buffer y."
+      },
+      {
+        "tr": "Şöyle böyle.",
+        "en": "So-so.",
+        "note": "Useful when you are honestly not great."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "You're meeting a potential employer. Which do you use?",
+      "options": [
+        "Nasılsın?",
+        "Nasılsınız?"
+      ],
+      "answer": 1,
+      "explain": "A stranger, and senior to you — siz, always. 'Nasılsın?' to an interviewer would be badly out of place."
+    }
+  },
+  "dialogue": {
+    "title": "İki komşu",
+    "setting": "Two neighbours meet on the stairs; one is older.",
+    "lines": [
+      {
+        "speaker": "Fatma Hanım",
+        "voice": "f",
+        "tr": "Günaydın! Nasılsınız?",
+        "en": "Good morning! How are you?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Günaydın Fatma Hanım. İyiyim, teşekkür ederim. Siz nasılsınız?",
+        "en": "Good morning Mrs Fatma. I'm well, thank you. How are you?"
+      },
+      {
+        "speaker": "Fatma Hanım",
+        "voice": "f",
+        "tr": "Ben de iyiyim, sağ olun.",
+        "en": "I'm well too, thanks."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Hava çok güzel bugün.",
+        "en": "The weather is very nice today."
+      },
+      {
+        "speaker": "Fatma Hanım",
+        "voice": "f",
+        "tr": "Evet, çok güzel. Peki, iyi günler!",
+        "en": "Yes, very nice. Well then, good day!"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "İyi günler, hoşça kalın.",
+        "en": "Good day, goodbye."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Which 'you' do they use with each other?",
+        "options": [
+          "sen",
+          "siz"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What does 'Ben de iyiyim' mean?",
+        "options": [
+          "I'm not well",
+          "I'm well too",
+          "How are you?"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Who says 'hoşça kalın'?",
+        "options": [
+          "Fatma Hanım",
+          "Obada"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Talking to a police officer. Which?",
+      "options": [
+        "Nasılsın?",
+        "Nasılsınız?"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'I'm well.' (one word)",
+      "answers": [
+        "iyiyim"
+      ],
+      "hint": "iyi + the 'I am' ending, with a buffer y"
+    },
+    {
+      "type": "choice",
+      "prompt": "'Efendim?' can mean...",
+      "options": [
+        "Goodbye",
+        "Sorry, what?",
+        "Thank you"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'I'm well, thank you. And you?'",
+      "tokens": [
+        "İyiyim",
+        "teşekkür",
+        "ederim",
+        "Siz",
+        "nasılsınız"
+      ],
+      "answer": "İyiyim teşekkür ederim Siz nasılsınız",
+      "loose": true
+    },
+    {
+      "type": "choice",
+      "prompt": "Which is the WARMEST way to say thanks?",
+      "options": [
+        "Teşekkürler",
+        "Teşekkür ederim",
+        "Sağ olun"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'very' in Turkish.",
+      "answers": [
+        "çok"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "choice",
+      "prompt": "Use 'siz' with...",
+      "options": [
+        "close friends",
+        "strangers and officials",
+        "children"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'how' in Turkish",
+      "answers": [
+        "nasıl"
+      ],
+      "ref": "nasıl"
+    },
+    {
+      "type": "type",
+      "prompt": "'bad' in Turkish",
+      "answers": [
+        "kötü"
+      ],
+      "ref": "kötü"
+    },
+    {
+      "type": "choice",
+      "prompt": "'teşekkür' comes from...",
+      "options": [
+        "Arabic تشكّر",
+        "Persian",
+        "native Turkish"
+      ],
+      "answer": 0,
+      "ref": "teşekkür"
+    },
+    {
+      "type": "choice",
+      "prompt": "'Nasılsın?' is addressed to...",
+      "options": [
+        "one person you know well",
+        "a stranger",
+        "a group of officials"
+      ],
+      "answer": 0,
+      "ref": "grammar"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Merhaba, nasılsınız?",
+        "en": "Hello, how are you?"
+      },
+      {
+        "tr": "İyiyim, teşekkür ederim. Siz nasılsınız?",
+        "en": "I'm well, thank you. And you?"
+      },
+      {
+        "tr": "Efendim? Anlamadım, tekrar eder misiniz?",
+        "en": "Sorry? I didn't understand, could you repeat?"
+      }
+    ]
+  }
+}

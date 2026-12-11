@@ -1,0 +1,384 @@
+{
+  "id": "a1-u01-d06",
+  "level": "a1",
+  "unit": 1,
+  "day": 6,
+  "kind": "lesson",
+  "title": "Ses uyumu nedir?",
+  "canDo": "I can look at a Turkish word and predict whether its ending takes a or e.",
+  "maarif": "Maarif Türkçe A1 — MERHABA opener (Sınıf dili) / Unit 1 grammar foundation",
+  "estMinutes": 18,
+  "vocab": [
+    {
+      "tr": "kitap",
+      "en": "book",
+      "ar": "كِتاب",
+      "ipa": "/kiˈtap/",
+      "audio": "audio/a1/kitap.mp3",
+      "example": {
+        "tr": "Bu kitap çok güzel.",
+        "en": "This book is very good."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "كتاب",
+      "falseFriend": false,
+      "note": "TDK: Ar. kitāb. Watch the ending — TDK gives the suffixed form as kitabı, with p → b. That rule arrives on Day 60.",
+      "verified": true,
+      "freqRank": 1079
+    },
+    {
+      "tr": "masa",
+      "en": "table",
+      "ar": "طاوِلة",
+      "ipa": "/maˈsa/",
+      "audio": "audio/a1/masa.mp3",
+      "example": {
+        "tr": "Masa büyük.",
+        "en": "The table is big."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Feels Arabic but is NOT — TDK says Greek (Rumca). A good reminder that a familiar shape proves nothing.",
+      "verified": true,
+      "freqRank": 2988
+    },
+    {
+      "tr": "ev",
+      "en": "house, home",
+      "ar": "بَيت",
+      "ipa": "/ev/",
+      "audio": "audio/a1/ev.mp3",
+      "example": {
+        "tr": "Evim küçük.",
+        "en": "My house is small."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish, very high frequency (rank 464).",
+      "verified": true,
+      "freqRank": 464
+    },
+    {
+      "tr": "okul",
+      "en": "school",
+      "ar": "مَدرَسة",
+      "ipa": "/oˈkul/",
+      "audio": "audio/a1/okul.mp3",
+      "example": {
+        "tr": "Okul yakın.",
+        "en": "The school is near."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish, coined in the 20th century from okumak (to read).",
+      "verified": true,
+      "freqRank": 987
+    },
+    {
+      "tr": "kapı",
+      "en": "door",
+      "ar": "باب",
+      "ipa": "/kaˈpɯ/",
+      "audio": "audio/a1/kapi.mp3",
+      "example": {
+        "tr": "Kapı açık.",
+        "en": "The door is open."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish. All back vowels (a, ı), so its endings take a.",
+      "verified": true,
+      "freqRank": 994
+    },
+    {
+      "tr": "pencere",
+      "en": "window",
+      "ar": "شُبّاك / نافِذة",
+      "ipa": "/pen.dʒeˈɾe/",
+      "audio": "audio/a1/pencere.mp3",
+      "example": {
+        "tr": "Pencere kapalı.",
+        "en": "The window is closed."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Persian — TDK: Far. pencere. Not Arabic, even though Arabic borrowed similar words. All front vowels, so its endings take e.",
+      "verified": true,
+      "freqRank": 5568
+    },
+    {
+      "tr": "su",
+      "en": "water",
+      "ar": "ماء",
+      "ipa": "/su/",
+      "audio": "audio/a1/su.mp3",
+      "example": {
+        "tr": "Bir su, lütfen.",
+        "en": "A water, please."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish, rank 370. 'u' is a back vowel, so: sular.",
+      "verified": true,
+      "freqRank": 370
+    }
+  ],
+  "grammar": {
+    "point": "Vowel harmony — the rule that runs all of Turkish",
+    "explain": "This is the most useful thing in A1. Learn it today and hundreds of future endings become predictable instead of memorised.\n\nTurkish sorts its eight vowels into two groups:\n\n  BACK  (kalın)  a  ı  o  u\n  FRONT (ince)   e  i  ö  ü\n\nThe rule: an ending copies the group of the LAST vowel in the word. So a two-form ending like the plural -lar/-ler picks -lar after a back vowel and -ler after a front one.\n\n  kitap  → kitaplar     (last vowel a → back → -lar)\n  masa   → masalar      (a → back)\n  okul   → okullar      (u → back)\n  kapı   → kapılar      (ı → back)\n  su     → sular        (u → back)\n\n  ev      → evler       (e → front → -ler)\n  pencere → pencereler  (e → front)\n  gün     → günler      (ü → front)\n  göz     → gözler      (ö → front)\n\nOnly the LAST vowel matters. 'Kitap' has two a's, but even a word like 'otobüs' — o, o, ü — goes by the ü: otobüsler.\n\nArabic has nothing like this, so it is genuinely new. But it is mechanical: find the last vowel, pick the group, pick the ending. Most Turkish endings work exactly this way, including -de/-da (in), -den/-dan (from) and the question particle mı/mi.",
+    "examples": [
+      {
+        "tr": "ev → evde",
+        "en": "house → at home",
+        "note": "e is front, so -de."
+      },
+      {
+        "tr": "okul → okulda",
+        "en": "school → at school",
+        "note": "u is back, so -da."
+      },
+      {
+        "tr": "İstanbul → İstanbul'da",
+        "en": "in Istanbul",
+        "note": "Last vowel u → back → -da. This is why it's never 'İstanbul'de'."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "'pencere' plus the plural ending is...",
+      "options": [
+        "pencerelar",
+        "pencereler",
+        "pencerlar"
+      ],
+      "answer": 1,
+      "explain": "The last vowel of pencere is e — front — so the ending is -ler. Only the last vowel decides."
+    }
+  },
+  "dialogue": {
+    "title": "Sınıfta",
+    "setting": "In a classroom. The teacher is pointing at things.",
+    "lines": [
+      {
+        "speaker": "Ayşe",
+        "voice": "f",
+        "tr": "Bu ne?",
+        "en": "What is this?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Bu bir kitap.",
+        "en": "This is a book."
+      },
+      {
+        "speaker": "Ayşe",
+        "voice": "f",
+        "tr": "Çok iyi. Ve bunlar?",
+        "en": "Very good. And these?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Bunlar kitaplar.",
+        "en": "These are books."
+      },
+      {
+        "speaker": "Ayşe",
+        "voice": "f",
+        "tr": "Harika. Peki 'pencere'?",
+        "en": "Wonderful. And 'pencere'?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Pencereler.",
+        "en": "Windows."
+      },
+      {
+        "speaker": "Ayşe",
+        "voice": "f",
+        "tr": "Evet! Ses uyumunu anladın.",
+        "en": "Yes! You've understood vowel harmony."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Why is it 'kitaplar' and not 'kitapler'?",
+        "options": [
+          "kitap is Arabic",
+          "the last vowel a is back",
+          "it's irregular"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What is the plural of pencere?",
+        "options": [
+          "pencerelar",
+          "pencereler",
+          "pencereleri"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What does 'Bunlar ne?' mean?",
+        "options": [
+          "What is this?",
+          "What are these?",
+          "Who is this?"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "suffix",
+      "prompt": "masa + plural = masa___",
+      "answers": [
+        "lar",
+        "masalar"
+      ],
+      "options": [
+        "lar",
+        "ler"
+      ],
+      "explain": "Last vowel a → back → -lar."
+    },
+    {
+      "type": "suffix",
+      "prompt": "ev + plural = ev___",
+      "answers": [
+        "ler",
+        "evler"
+      ],
+      "options": [
+        "lar",
+        "ler"
+      ],
+      "explain": "Last vowel e → front → -ler."
+    },
+    {
+      "type": "suffix",
+      "prompt": "okul + 'at' = okul___",
+      "answers": [
+        "da",
+        "okulda"
+      ],
+      "options": [
+        "da",
+        "de"
+      ],
+      "explain": "Last vowel u → back → -da."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which group does 'ü' belong to?",
+      "options": [
+        "back (kalın)",
+        "front (ince)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "type",
+      "prompt": "Write the plural of 'kapı'.",
+      "answers": [
+        "kapılar"
+      ],
+      "hint": "ı is a back vowel"
+    },
+    {
+      "type": "choice",
+      "prompt": "In 'otobüs', which vowel decides the ending?",
+      "options": [
+        "the first o",
+        "the ü",
+        "all of them"
+      ],
+      "answer": 1,
+      "explain": "Only the last vowel matters: otobüsler."
+    }
+  ],
+  "quiz": [
+    {
+      "type": "choice",
+      "prompt": "Plural of 'su'",
+      "options": [
+        "suler",
+        "sular",
+        "sulor"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "Plural of 'pencere'",
+      "answers": [
+        "pencereler"
+      ],
+      "ref": "grammar"
+    },
+    {
+      "type": "choice",
+      "prompt": "'at school'",
+      "options": [
+        "okulde",
+        "okulda",
+        "okuldan"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "choice",
+      "prompt": "'masa' comes from...",
+      "options": [
+        "Arabic",
+        "Greek",
+        "Persian"
+      ],
+      "answer": 1,
+      "ref": "masa"
+    },
+    {
+      "type": "type",
+      "prompt": "'water' in Turkish",
+      "answers": [
+        "su"
+      ],
+      "ref": "su"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Kitap, kitaplar. Masa, masalar.",
+        "en": "Book, books. Table, tables."
+      },
+      {
+        "tr": "Ev, evler. Pencere, pencereler.",
+        "en": "House, houses. Window, windows."
+      },
+      {
+        "tr": "Ben İstanbul'da oturuyorum.",
+        "en": "I live in Istanbul."
+      }
+    ]
+  }
+}

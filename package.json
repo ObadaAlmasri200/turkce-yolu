@@ -1,0 +1,10 @@
+{
+  "name": "turkce-yolu",
+  "version": "0.2.0",
+  "description": "Türkçe Yolu — a personal Turkish learning PWA. No build step; these files are served as-is.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

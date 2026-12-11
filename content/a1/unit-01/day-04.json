@@ -1,0 +1,416 @@
+{
+  "id": "a1-u01-d04",
+  "level": "a1",
+  "unit": 1,
+  "day": 4,
+  "title": "Aylar ve mevsimler",
+  "canDo": "I can name the months and the four seasons.",
+  "maarif": "Maarif Türkçe A1 — MERHABA opener (Aylar, Mevsimler)",
+  "estMinutes": 17,
+  "vocab": [
+    {
+      "tr": "ay",
+      "en": "month; moon",
+      "ar": "شَهر / قَمَر",
+      "ipa": "/aj/",
+      "audio": "audio/a1/ay.mp3",
+      "example": {
+        "tr": "Bu ay çok sıcak.",
+        "en": "This month is very hot."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "One word for both 'month' and 'moon' — exactly like Arabic قمر/شهر being related ideas. Native Turkish.",
+      "verified": true,
+      "freqRank": 359
+    },
+    {
+      "tr": "mevsim",
+      "en": "season",
+      "ar": "مَوسِم",
+      "ipa": "/mev.siˈm/",
+      "audio": "audio/a1/mevsim.mp3",
+      "example": {
+        "tr": "En güzel mevsim ilkbahar.",
+        "en": "The nicest season is spring."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "موسم",
+      "falseFriend": false,
+      "note": "TDK: Ar. mevsim, from موسم. Arabic موسم is more 'season/festival time' — close enough to be a free word.",
+      "verified": true,
+      "freqRank": 18612
+    },
+    {
+      "tr": "ilkbahar",
+      "en": "spring",
+      "ar": "رَبيع",
+      "ipa": "/ilk.baˈhaɾ/",
+      "audio": "audio/a1/ilkbahar.mp3",
+      "example": {
+        "tr": "İlkbaharda hava güzel.",
+        "en": "The weather is nice in spring."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "ilk (first) + bahar (Persian for spring). You'll also hear just 'bahar'.",
+      "verified": true,
+      "freqRank": 42687
+    },
+    {
+      "tr": "yaz",
+      "en": "summer",
+      "ar": "صَيف",
+      "ipa": "/jaz/",
+      "audio": "audio/a1/yaz.mp3",
+      "example": {
+        "tr": "Yazın İstanbul çok kalabalık.",
+        "en": "Istanbul is very crowded in summer."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Careful: 'yaz' is also the imperative 'write!' from yazmak. Context separates them.",
+      "verified": true,
+      "freqRank": 1248
+    },
+    {
+      "tr": "sonbahar",
+      "en": "autumn",
+      "ar": "خَريف",
+      "ipa": "/son.baˈhaɾ/",
+      "audio": "audio/a1/sonbahar.mp3",
+      "example": {
+        "tr": "Sonbaharda yağmur yağıyor.",
+        "en": "It rains in autumn."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "son (last) + bahar — 'the last spring'. The mirror image of ilkbahar.",
+      "verified": true,
+      "freqRank": 12594
+    },
+    {
+      "tr": "kış",
+      "en": "winter",
+      "ar": "شِتاء",
+      "ipa": "/kɯʃ/",
+      "audio": "audio/a1/kis.mp3",
+      "example": {
+        "tr": "Kışın kar yağıyor.",
+        "en": "It snows in winter."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Dotless ı plus ş. Native Turkish.",
+      "verified": true,
+      "freqRank": 3731
+    },
+    {
+      "tr": "yıl",
+      "en": "year",
+      "ar": "سَنة",
+      "ipa": "/jɯl/",
+      "audio": "audio/a1/yil.mp3",
+      "example": {
+        "tr": "Bir yıl on iki ay.",
+        "en": "A year is twelve months."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "You'll also meet 'sene' (← Arabic سنة), which means the same thing. Both are used.",
+      "verified": true,
+      "freqRank": 217
+    },
+    {
+      "tr": "şimdi",
+      "en": "now",
+      "ar": "الآن",
+      "ipa": "/ʃimˈdi/",
+      "audio": "audio/a1/simdi.mp3",
+      "example": {
+        "tr": "Şimdi ne yapıyorsun?",
+        "en": "What are you doing now?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Very high frequency — rank 45 in spoken Turkish.",
+      "verified": true,
+      "freqRank": 45
+    },
+    {
+      "tr": "sonra",
+      "en": "later, after",
+      "ar": "بَعدَ",
+      "ipa": "/sonˈɾa/",
+      "audio": "audio/a1/sonra.mp3",
+      "example": {
+        "tr": "Sonra görüşürüz.",
+        "en": "See you later."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 44. 'Sonra görüşürüz' is as common as 'yarın görüşürüz'.",
+      "verified": true,
+      "freqRank": 44
+    }
+  ],
+  "grammar": {
+    "point": "The twelve months — and three you already half-know",
+    "explain": "The months, all capitalised:\n\n  Ocak · Şubat · Mart · Nisan · Mayıs · Haziran\n  Temmuz · Ağustos · Eylül · Ekim · Kasım · Aralık\n\nSix of them come from the same Semitic calendar Arabic uses, so you have a head start:\n\n  Şubat    ← شباط   (February)\n  Nisan    ← نيسان  (April)\n  Haziran  ← حزيران (June)\n  Temmuz   ← تموز   (July)\n  Eylül    ← أيلول  (September)\n\nIf you know the Levantine month names — and as a Syrian you do — those five are free. Mart, Mayıs and Ağustos come from the Roman names, like English. Only Ocak, Ekim, Kasım and Aralık are purely Turkish.\n\nFor seasons, Turkish has a special old ending for 'in [season]': yazın, kışın, ilkbaharda, sonbaharda. Just learn these four as fixed phrases for now.",
+    "examples": [
+      {
+        "tr": "Şubat kısa bir ay.",
+        "en": "February is a short month.",
+        "note": "Şubat ← شباط."
+      },
+      {
+        "tr": "Ağustos çok sıcak.",
+        "en": "August is very hot.",
+        "note": "From the Roman Augustus."
+      },
+      {
+        "tr": "Eylülde okul başlıyor.",
+        "en": "School starts in September.",
+        "note": "Eylül ← أيلول."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "Which month name would a Syrian recognise straight away?",
+      "options": [
+        "Ocak",
+        "Nisan",
+        "Aralık"
+      ],
+      "answer": 1,
+      "explain": "Nisan is نيسان. Ocak and Aralık are purely Turkish words with no Arabic link."
+    }
+  },
+  "dialogue": {
+    "title": "Hangi mevsim?",
+    "setting": "Small talk with a neighbour on a stairwell.",
+    "lines": [
+      {
+        "speaker": "Komşu",
+        "voice": "f",
+        "tr": "Hangi mevsimi seviyorsun?",
+        "en": "Which season do you like?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "İlkbahar. Hava çok güzel.",
+        "en": "Spring. The weather is very nice."
+      },
+      {
+        "speaker": "Komşu",
+        "voice": "f",
+        "tr": "Evet. Ben de ilkbaharı seviyorum.",
+        "en": "Yes. I like spring too."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Yazın İstanbul sıcak mı?",
+        "en": "Is Istanbul hot in summer?"
+      },
+      {
+        "speaker": "Komşu",
+        "voice": "f",
+        "tr": "Çok sıcak. Temmuz ve Ağustos zor.",
+        "en": "Very hot. July and August are hard."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Anladım. Teşekkürler.",
+        "en": "I see. Thanks."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Which season does Obada prefer?",
+        "options": [
+          "yaz",
+          "ilkbahar",
+          "kış"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Which months are hard in Istanbul?",
+        "options": [
+          "Ocak and Şubat",
+          "Temmuz and Ağustos",
+          "Nisan and Mayıs"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What does 'Ben de' mean?",
+        "options": [
+          "I don't",
+          "Me too",
+          "Not me"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "match",
+      "prompt": "Match the Turkish month to its Arabic name.",
+      "pairs": [
+        [
+          "Şubat",
+          "شباط"
+        ],
+        [
+          "Nisan",
+          "نيسان"
+        ],
+        [
+          "Temmuz",
+          "تموز"
+        ],
+        [
+          "Eylül",
+          "أيلول"
+        ]
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "Which is autumn?",
+      "options": [
+        "ilkbahar",
+        "sonbahar",
+        "kış"
+      ],
+      "answer": 1,
+      "explain": "son (last) + bahar."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'season' in Turkish.",
+      "answers": [
+        "mevsim"
+      ],
+      "hint": "Arabic موسم"
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'now' in Turkish.",
+      "answers": [
+        "şimdi"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "'Bir yıl on iki ___.'",
+      "options": [
+        "gün",
+        "ay",
+        "hafta"
+      ],
+      "answer": 1,
+      "explain": "A year is twelve months — ay."
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'See you later.'",
+      "tokens": [
+        "Sonra",
+        "görüşürüz",
+        "yarın",
+        "şimdi"
+      ],
+      "answer": "Sonra görüşürüz"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "type",
+      "prompt": "'winter' in Turkish",
+      "answers": [
+        "kış"
+      ],
+      "ref": "kış"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which month is Eylül?",
+      "options": [
+        "August",
+        "September",
+        "October"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'year' in Turkish",
+      "answers": [
+        "yıl"
+      ],
+      "ref": "yıl"
+    },
+    {
+      "type": "choice",
+      "prompt": "'mevsim' comes from...",
+      "options": [
+        "Arabic موسم",
+        "Persian",
+        "Latin"
+      ],
+      "answer": 0,
+      "ref": "mevsim"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which season word is built as 'first spring'?",
+      "options": [
+        "sonbahar",
+        "ilkbahar",
+        "yaz"
+      ],
+      "answer": 1,
+      "ref": "ilkbahar"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Ocak, Şubat, Mart, Nisan.",
+        "en": "January to April."
+      },
+      {
+        "tr": "İlkbahar, yaz, sonbahar, kış.",
+        "en": "The four seasons."
+      },
+      {
+        "tr": "Hangi mevsimi seviyorsun?",
+        "en": "Which season do you like?"
+      }
+    ]
+  }
+}

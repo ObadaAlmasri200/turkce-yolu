@@ -1,0 +1,421 @@
+{
+  "id": "a1-u02-d09",
+  "level": "a1",
+  "unit": 2,
+  "day": 9,
+  "kind": "lesson",
+  "title": "Benim adım …",
+  "canDo": "I can say my name and what I do for a living, and ask the same of someone else.",
+  "maarif": "Maarif Türkçe A1 Unit 1A — Merhaba (Kişi zamirleri, tanışma)",
+  "estMinutes": 18,
+  "vocab": [
+    {
+      "tr": "ad",
+      "en": "name",
+      "ar": "اِسم",
+      "ipa": "/ad/",
+      "audio": "audio/a1/ad.mp3",
+      "example": {
+        "tr": "Benim adım Obada.",
+        "en": "My name is Obada."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish. 'Adım' = my name. Used more than 'isim' in this phrase.",
+      "verified": true,
+      "freqRank": 9844
+    },
+    {
+      "tr": "isim",
+      "en": "name, noun",
+      "ar": "اِسم",
+      "ipa": "/iˈsim/",
+      "audio": "audio/a1/isim.mp3",
+      "example": {
+        "tr": "İsminiz ne?",
+        "en": "What is your name?"
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "اسم",
+      "falseFriend": false,
+      "note": "TDK: Ar. ism. Note the suffixed form — TDK gives 'ismi', with the i dropping out: isim → ismi, not isimi.",
+      "verified": true,
+      "freqRank": 1130
+    },
+    {
+      "tr": "ben",
+      "en": "I",
+      "ar": "أَنا",
+      "ipa": "/ben/",
+      "audio": "audio/a1/ben.mp3",
+      "example": {
+        "tr": "Ben mühendisim.",
+        "en": "I am an engineer."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 9. Often dropped, because the ending already says who.",
+      "verified": true,
+      "freqRank": 9
+    },
+    {
+      "tr": "sen",
+      "en": "you (informal)",
+      "ar": "أَنتَ",
+      "ipa": "/sen/",
+      "audio": "audio/a1/sen.mp3",
+      "example": {
+        "tr": "Sen öğrenci misin?",
+        "en": "Are you a student?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "For friends and people younger than you. With strangers use 'siz' — tomorrow's lesson.",
+      "verified": true,
+      "freqRank": 20
+    },
+    {
+      "tr": "mühendis",
+      "en": "engineer",
+      "ar": "مُهَندِس",
+      "ipa": "/my.henˈdis/",
+      "audio": "audio/a1/muhendis.mp3",
+      "example": {
+        "tr": "Ben makine mühendisiyim.",
+        "en": "I am a mechanical engineer."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "مهندس",
+      "falseFriend": false,
+      "note": "TDK: Ar. muhendis. Your own job title, and a free word. Stress the middle: mü-hen-DİS, and with the ending mü-hen-Dİ-sim.",
+      "verified": true,
+      "freqRank": 11536
+    },
+    {
+      "tr": "öğretmen",
+      "en": "teacher",
+      "ar": "مُدَرِّس",
+      "ipa": "/øː.ɾetˈmen/",
+      "audio": "audio/a1/ogretmen.mp3",
+      "example": {
+        "tr": "O öğretmen.",
+        "en": "He/she is a teacher."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish, from öğretmek (to teach). Silent ğ: 'eu-ret-MEN'.",
+      "verified": true,
+      "freqRank": 2991
+    },
+    {
+      "tr": "öğrenci",
+      "en": "student",
+      "ar": "طالِب",
+      "ipa": "/øː.ɾenˈdʒi/",
+      "audio": "audio/a1/ogrenci.mp3",
+      "example": {
+        "tr": "Ben Türkçe öğrencisiyim.",
+        "en": "I am a Turkish student."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "From öğrenmek (to learn). The c is ج: 'eu-ren-Jİ'.",
+      "verified": true,
+      "freqRank": 2416
+    },
+    {
+      "tr": "doktor",
+      "en": "doctor",
+      "ar": "طَبيب",
+      "ipa": "/dokˈtoɾ/",
+      "audio": "audio/a1/doktor.mp3",
+      "example": {
+        "tr": "Eşim doktor.",
+        "en": "My wife is a doctor."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "From French docteur, per TDK — not Arabic طبيب, despite being used in Arabic too.",
+      "verified": true,
+      "freqRank": 290
+    },
+    {
+      "tr": "ne",
+      "en": "what",
+      "ar": "ماذا",
+      "ipa": "/ne/",
+      "audio": "audio/a1/ne.mp3",
+      "example": {
+        "tr": "Adınız ne?",
+        "en": "What is your name?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 3 — the third most common word in spoken Turkish. Stress it to make a question.",
+      "verified": true,
+      "freqRank": 3
+    }
+  ],
+  "grammar": {
+    "point": "'I am a…' — the ending that replaces the verb",
+    "explain": "Turkish has no separate word for 'am', 'is' or 'are'. Instead a small ending goes on the end of the word, and it harmonises (Day 6).\n\n  ben  mühendis-im      I am an engineer\n  sen  mühendis-sin     you are an engineer\n  o    mühendis         he/she is an engineer   ← no ending at all\n  biz  mühendis-iz      we are engineers\n  siz  mühendis-siniz   you are engineers / you are (polite)\n  onlar mühendis-ler    they are engineers\n\nThe vowel in the ending follows the last vowel of the word, and there are four possibilities, not two: ı, i, u, ü.\n\n  mühendis → mühendisim   (last vowel i → i)\n  doktor   → doktorum     (o → u)\n  öğretmen → öğretmenim   (e → i)\n  öğrenci  → öğrenciyim   (ends in a vowel → a buffer y appears)\n\nThat 'doktorum' is worth attention: the last vowel is o, so the ending is -um, not -ım. This is the exact pattern your notes flag — rezervasyonum, not rezervasyonım.\n\nAnd because the ending already tells you who, 'ben' is usually dropped: 'Mühendisim.' is a complete sentence.",
+    "examples": [
+      {
+        "tr": "Ben Obada. Mühendisim.",
+        "en": "I'm Obada. I'm an engineer.",
+        "note": "'Ben' with the name, then dropped."
+      },
+      {
+        "tr": "Doktorum.",
+        "en": "I'm a doctor.",
+        "note": "o → -um. NOT doktorım."
+      },
+      {
+        "tr": "Öğrenciyim.",
+        "en": "I'm a student.",
+        "note": "öğrenci ends in a vowel, so a y slides in."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "'I am a doctor' is...",
+      "options": [
+        "doktorım",
+        "doktorum",
+        "doktorim"
+      ],
+      "answer": 1,
+      "explain": "The last vowel of doktor is o, which is a back ROUNDED vowel, so the ending takes u: doktorum."
+    }
+  },
+  "dialogue": {
+    "title": "Tanışma",
+    "setting": "Two people meeting at a company reception.",
+    "lines": [
+      {
+        "speaker": "Elif",
+        "voice": "f",
+        "tr": "Merhaba. Benim adım Elif.",
+        "en": "Hello. My name is Elif."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Merhaba Elif. Ben Obada.",
+        "en": "Hello Elif. I'm Obada."
+      },
+      {
+        "speaker": "Elif",
+        "voice": "f",
+        "tr": "Ne iş yapıyorsunuz?",
+        "en": "What do you do?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Mühendisim. Makine mühendisiyim.",
+        "en": "I'm an engineer. A mechanical engineer."
+      },
+      {
+        "speaker": "Elif",
+        "voice": "f",
+        "tr": "Ben de mühendisim!",
+        "en": "I'm an engineer too!"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Çok güzel. Tanıştığımıza memnun oldum.",
+        "en": "Very nice. Pleased to meet you."
+      },
+      {
+        "speaker": "Elif",
+        "voice": "f",
+        "tr": "Ben de memnun oldum.",
+        "en": "Pleased to meet you too."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What is her name?",
+        "options": [
+          "Elif",
+          "Ayşe",
+          "Obada"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What do they both do?",
+        "options": [
+          "doctor",
+          "engineer",
+          "teacher"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What does 'Ben de' mean?",
+        "options": [
+          "Not me",
+          "Me too",
+          "And you?"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "suffix",
+      "prompt": "'I am a teacher': öğretmen___",
+      "answers": [
+        "im",
+        "öğretmenim"
+      ],
+      "options": [
+        "im",
+        "ım",
+        "um"
+      ],
+      "explain": "Last vowel e → front unrounded → -im."
+    },
+    {
+      "type": "suffix",
+      "prompt": "'I am a doctor': doktor___",
+      "answers": [
+        "um",
+        "doktorum"
+      ],
+      "options": [
+        "ım",
+        "um",
+        "im"
+      ],
+      "explain": "Last vowel o → back rounded → -um."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'I am an engineer.' (one word is enough)",
+      "answers": [
+        "mühendisim",
+        "ben mühendisim"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "'Adınız ne?' means...",
+      "options": [
+        "How are you?",
+        "What is your name?",
+        "Where are you from?"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "prompt": "Which word is Arabic in origin?",
+      "options": [
+        "öğretmen",
+        "mühendis",
+        "doktor"
+      ],
+      "answer": 1,
+      "explain": "mühendis ← مهندس. doktor is French, öğretmen is native Turkish."
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'My name is Obada.'",
+      "tokens": [
+        "Benim",
+        "adım",
+        "Obada",
+        "ismi"
+      ],
+      "answer": "Benim adım Obada"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "type",
+      "prompt": "'engineer' in Turkish",
+      "answers": [
+        "mühendis"
+      ],
+      "ref": "mühendis"
+    },
+    {
+      "type": "choice",
+      "prompt": "'I am a doctor'",
+      "options": [
+        "doktorım",
+        "doktorum",
+        "doktoriyim"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "choice",
+      "prompt": "Why is 'ben' often dropped?",
+      "options": [
+        "it's rude",
+        "the ending already says who",
+        "only in writing"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'student' in Turkish",
+      "answers": [
+        "öğrenci"
+      ],
+      "ref": "öğrenci"
+    },
+    {
+      "type": "choice",
+      "prompt": "'isim' plus an ending becomes...",
+      "options": [
+        "isimi",
+        "ismi",
+        "isimsi"
+      ],
+      "answer": 1,
+      "ref": "isim"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Merhaba, benim adım Obada.",
+        "en": "Hello, my name is Obada."
+      },
+      {
+        "tr": "Makine mühendisiyim.",
+        "en": "I'm a mechanical engineer."
+      },
+      {
+        "tr": "Tanıştığımıza memnun oldum.",
+        "en": "Pleased to meet you."
+      }
+    ]
+  }
+}

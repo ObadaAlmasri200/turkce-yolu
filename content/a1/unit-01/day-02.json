@@ -1,0 +1,417 @@
+{
+  "id": "a1-u01-d02",
+  "level": "a1",
+  "unit": 1,
+  "day": 2,
+  "title": "Renkler ve sayılar",
+  "canDo": "I can name the common colours and count from zero to ten.",
+  "maarif": "Maarif Türkçe A1 — MERHABA opener (Renkler, Sayılar)",
+  "estMinutes": 17,
+  "vocab": [
+    {
+      "tr": "renk",
+      "en": "colour",
+      "ar": "لَون",
+      "ipa": "/ɾenc/",
+      "audio": "audio/a1/renk.mp3",
+      "example": {
+        "tr": "Bu renk çok güzel.",
+        "en": "This colour is very nice."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Persian, not Arabic — TDK: Far. reng. Suffix note: renk → rengi.",
+      "verified": true,
+      "freqRank": 3050
+    },
+    {
+      "tr": "kırmızı",
+      "en": "red",
+      "ar": "أَحمَر",
+      "ipa": "/kɯɾ.mɯˈzɯ/",
+      "audio": "audio/a1/kirmizi.mp3",
+      "example": {
+        "tr": "Türk bayrağı kırmızı.",
+        "en": "The Turkish flag is red."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Three dotless ı's in a row — good practice.",
+      "verified": true,
+      "freqRank": 920
+    },
+    {
+      "tr": "mavi",
+      "en": "blue",
+      "ar": "أَزرَق",
+      "ipa": "/maːˈvi/",
+      "audio": "audio/a1/mavi.mp3",
+      "example": {
+        "tr": "Deniz mavi.",
+        "en": "The sea is blue."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "مائي",
+      "falseFriend": false,
+      "note": "TDK: Ar. māʾī — literally 'water-coloured', from ماء. The Arabic word for blue is أزرق, so the link is the root, not the meaning.",
+      "verified": true,
+      "freqRank": 1188
+    },
+    {
+      "tr": "yeşil",
+      "en": "green",
+      "ar": "أَخضَر",
+      "ipa": "/jeˈʃil/",
+      "audio": "audio/a1/yesil.mp3",
+      "example": {
+        "tr": "Yeşil çay içiyorum.",
+        "en": "I drink green tea."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish.",
+      "verified": true,
+      "freqRank": 1543
+    },
+    {
+      "tr": "sarı",
+      "en": "yellow",
+      "ar": "أَصفَر",
+      "ipa": "/saˈɾɯ/",
+      "audio": "audio/a1/sari.mp3",
+      "example": {
+        "tr": "Taksi sarı.",
+        "en": "The taxi is yellow."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Istanbul taxis are famously sarı.",
+      "verified": true,
+      "freqRank": 2499
+    },
+    {
+      "tr": "siyah",
+      "en": "black",
+      "ar": "أَسوَد",
+      "ipa": "/siˈjah/",
+      "audio": "audio/a1/siyah.mp3",
+      "example": {
+        "tr": "Siyah çay, lütfen.",
+        "en": "Black tea, please."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Persian — TDK: Far. siyāh. Its partner beyaz IS Arabic, so this pair is worth remembering together.",
+      "verified": true,
+      "freqRank": 1047
+    },
+    {
+      "tr": "beyaz",
+      "en": "white",
+      "ar": "أَبيَض",
+      "ipa": "/beˈjaz/",
+      "audio": "audio/a1/beyaz.mp3",
+      "example": {
+        "tr": "Beyaz peynir seviyorum.",
+        "en": "I like white cheese."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "أبيض",
+      "falseFriend": false,
+      "note": "TDK: Ar. beyāż, from أبيض. Note: siyah is Persian but beyaz is Arabic.",
+      "verified": true,
+      "freqRank": 618
+    },
+    {
+      "tr": "sayı",
+      "en": "number",
+      "ar": "رَقَم",
+      "ipa": "/saˈjɯ/",
+      "audio": "audio/a1/sayi.mp3",
+      "example": {
+        "tr": "Bu sayı kaç?",
+        "en": "What is this number?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish.",
+      "verified": true,
+      "freqRank": 3269
+    },
+    {
+      "tr": "sıfır",
+      "en": "zero",
+      "ar": "صِفر",
+      "ipa": "/sɯˈfɯɾ/",
+      "audio": "audio/a1/sifir.mp3",
+      "example": {
+        "tr": "Sıfır, bir, iki.",
+        "en": "Zero, one, two."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "صفر",
+      "falseFriend": false,
+      "note": "TDK: Ar. ṣifr — the word English got 'zero' and 'cipher' from, via Arabic.",
+      "verified": true,
+      "freqRank": 3607
+    }
+  ],
+  "grammar": {
+    "point": "Numbers 0–10, and why colours do not change",
+    "explain": "Counting from zero to ten:\n\n  0 sıfır · 1 bir · 2 iki · 3 üç · 4 dört · 5 beş\n  6 altı · 7 yedi · 8 sekiz · 9 dokuz · 10 on\n\nTwo things to notice.\n\nFirst, 'bir' also means 'a/an'. 'Bir çay' is both 'one tea' and 'a tea' — context decides, and in a café it hardly matters.\n\nSecond, Turkish adjectives never change. Arabic makes the adjective agree with the noun in gender and number — أحمر / حمراء. Turkish does nothing of the kind: kırmızı is kırmızı whatever follows it.\n\n  kırmızı araba — the red car\n  kırmızı arabalar — the red cars\n  mavi deniz — the blue sea\n\nThe adjective comes first and stays put. This is one of the places Turkish is genuinely easier than Arabic.",
+    "examples": [
+      {
+        "tr": "üç kırmızı kalem",
+        "en": "three red pens",
+        "note": "Number, then adjective, then noun — and the noun stays singular after a number."
+      },
+      {
+        "tr": "Bayrak kırmızı ve beyaz.",
+        "en": "The flag is red and white.",
+        "note": "No verb 'to be' needed here."
+      },
+      {
+        "tr": "iki siyah çay",
+        "en": "two black teas",
+        "note": "Not 'çaylar' — after a number, no plural."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "'Five green apples' — which is right?",
+      "options": [
+        "beş yeşil elma",
+        "beş yeşiller elma",
+        "beş elmalar yeşil"
+      ],
+      "answer": 0,
+      "explain": "Number, adjective, noun — and no plural ending anywhere, because beş already tells you there are five."
+    }
+  },
+  "dialogue": {
+    "title": "Hangi renk?",
+    "setting": "In a stationery shop in Kadıköy.",
+    "lines": [
+      {
+        "speaker": "Satıcı",
+        "voice": "m",
+        "tr": "Buyurun, hoş geldiniz.",
+        "en": "Welcome, how can I help?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Merhaba. Kalem istiyorum.",
+        "en": "Hello. I'd like a pen."
+      },
+      {
+        "speaker": "Satıcı",
+        "voice": "m",
+        "tr": "Hangi renk? Mavi, siyah, kırmızı...",
+        "en": "Which colour? Blue, black, red..."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Mavi, lütfen. Üç tane.",
+        "en": "Blue, please. Three of them."
+      },
+      {
+        "speaker": "Satıcı",
+        "voice": "m",
+        "tr": "Üç mavi kalem. Buyurun.",
+        "en": "Three blue pens. Here you are."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Teşekkür ederim.",
+        "en": "Thank you."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What colour does Obada choose?",
+        "options": [
+          "siyah",
+          "mavi",
+          "kırmızı"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "How many does he buy?",
+        "options": [
+          "two",
+          "three",
+          "five"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Did he say 'üç mavi kalemler'?",
+        "options": [
+          "Yes",
+          "No — no plural after a number"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Which number is 'yedi'?",
+      "options": [
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 1,
+      "explain": "altı 6, yedi 7, sekiz 8."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'zero' in Turkish.",
+      "answers": [
+        "sıfır"
+      ],
+      "hint": "Arabic صفر"
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'two white teas'",
+      "tokens": [
+        "iki",
+        "beyaz",
+        "çay",
+        "çaylar"
+      ],
+      "answer": "iki beyaz çay",
+      "explain": "No plural after a number, so çay not çaylar."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which of these colours comes from Arabic?",
+      "options": [
+        "siyah",
+        "beyaz",
+        "yeşil"
+      ],
+      "answer": 1,
+      "explain": "beyaz ← أبيض. siyah is Persian, yeşil is native Turkish."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'red' in Turkish.",
+      "answers": [
+        "kırmızı"
+      ],
+      "hint": "three dotless ı"
+    },
+    {
+      "type": "match",
+      "prompt": "Match the number to the word.",
+      "pairs": [
+        [
+          "4",
+          "dört"
+        ],
+        [
+          "9",
+          "dokuz"
+        ],
+        [
+          "10",
+          "on"
+        ],
+        [
+          "5",
+          "beş"
+        ]
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "type",
+      "prompt": "'blue' in Turkish",
+      "answers": [
+        "mavi"
+      ],
+      "ref": "mavi"
+    },
+    {
+      "type": "choice",
+      "prompt": "'dokuz' is which number?",
+      "options": [
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2,
+      "ref": "grammar"
+    },
+    {
+      "type": "choice",
+      "prompt": "'four yellow taxis' — which is right?",
+      "options": [
+        "dört sarı taksi",
+        "dört sarı taksiler",
+        "dört sarılar taksi"
+      ],
+      "answer": 0,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'colour' in Turkish",
+      "answers": [
+        "renk"
+      ],
+      "ref": "renk"
+    },
+    {
+      "type": "choice",
+      "prompt": "Turkish adjectives...",
+      "options": [
+        "agree with the noun, like Arabic",
+        "never change",
+        "take a plural ending"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Sıfır, bir, iki, üç, dört, beş.",
+        "en": "Zero to five."
+      },
+      {
+        "tr": "Altı, yedi, sekiz, dokuz, on.",
+        "en": "Six to ten."
+      },
+      {
+        "tr": "Mavi kalem istiyorum. Üç tane.",
+        "en": "I'd like a blue pen. Three of them."
+      }
+    ]
+  }
+}

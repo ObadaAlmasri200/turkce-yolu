@@ -1,0 +1,413 @@
+{
+  "id": "a1-u02-d12",
+  "level": "a1",
+  "unit": 2,
+  "day": 12,
+  "kind": "lesson",
+  "title": "Hangi dilleri biliyorsun?",
+  "canDo": "I can say which languages I speak and how well, and ask someone to slow down.",
+  "maarif": "Maarif Türkçe A1 Unit 1B — Nerelisin? (Dil isimleri)",
+  "estMinutes": 17,
+  "vocab": [
+    {
+      "tr": "dil",
+      "en": "language; tongue",
+      "ar": "لُغة / لِسان",
+      "ipa": "/dil/",
+      "audio": "audio/a1/dil.mp3",
+      "example": {
+        "tr": "Türkçe güzel bir dil.",
+        "en": "Turkish is a beautiful language."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish, and like Arabic لسان it means both 'tongue' and 'language'. The Arabic loan 'lisan' also exists in Turkish but sounds formal.",
+      "verified": true,
+      "freqRank": 4239
+    },
+    {
+      "tr": "Türkçe",
+      "en": "Turkish (the language)",
+      "ar": "التُركِيّة",
+      "ipa": "/tyɾcˈtʃe/",
+      "audio": "audio/a1/turkce.mp3",
+      "example": {
+        "tr": "Türkçe öğreniyorum.",
+        "en": "I'm learning Turkish."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Türk + -çe. Language names are capitalised and need no 'the'.",
+      "verified": true,
+      "freqRank": 17327
+    },
+    {
+      "tr": "Arapça",
+      "en": "Arabic (the language)",
+      "ar": "العَرَبِيّة",
+      "ipa": "/aˈɾap.tʃa/",
+      "audio": "audio/a1/arapca.mp3",
+      "example": {
+        "tr": "Arapça benim ana dilim.",
+        "en": "Arabic is my native language."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Arap + -ça. Note -ça not -çe: Arap has back vowels, so harmony gives a.",
+      "verified": true,
+      "freqRank": 21158
+    },
+    {
+      "tr": "İngilizce",
+      "en": "English (the language)",
+      "ar": "الإنجليزِيّة",
+      "ipa": "/in.ɟi.lizˈdʒe/",
+      "audio": "audio/a1/ingilizce.mp3",
+      "example": {
+        "tr": "İngilizce de biliyorum.",
+        "en": "I know English too."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Capital İ with a dot. İngiliz + -ce.",
+      "verified": true,
+      "freqRank": 23029
+    },
+    {
+      "tr": "bilmek",
+      "en": "to know",
+      "ar": "يَعرِف",
+      "ipa": "/bilˈmek/",
+      "audio": "audio/a1/bilmek.mp3",
+      "example": {
+        "tr": "Türkçe biliyorum.",
+        "en": "I know Turkish."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 628. For languages Turkish says 'I know Turkish', not 'I speak Turkish'.",
+      "verified": true,
+      "freqRank": 628
+    },
+    {
+      "tr": "konuşmak",
+      "en": "to speak, to talk",
+      "ar": "يَتَكَلَّم",
+      "ipa": "/ko.nuʃˈmak/",
+      "audio": "audio/a1/konusmak.mp3",
+      "example": {
+        "tr": "Yavaş konuşun, lütfen.",
+        "en": "Please speak slowly."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 420. 'Yavaş konuşun lütfen' may be the single most useful sentence in your first months.",
+      "verified": true,
+      "freqRank": 420
+    },
+    {
+      "tr": "biraz",
+      "en": "a little, a bit",
+      "ar": "قَليلاً",
+      "ipa": "/biˈɾaz/",
+      "audio": "audio/a1/biraz.mp3",
+      "example": {
+        "tr": "Biraz Türkçe biliyorum.",
+        "en": "I know a little Turkish."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "bir + az, 'one little'. Rank 52 — very common, and it buys you patience.",
+      "verified": true,
+      "freqRank": 52
+    },
+    {
+      "tr": "anlamak",
+      "en": "to understand",
+      "ar": "يَفهَم",
+      "ipa": "/an.laˈmak/",
+      "audio": "audio/a1/anlamak.mp3",
+      "example": {
+        "tr": "Anlamadım, tekrar eder misiniz?",
+        "en": "I didn't understand, could you repeat?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "'Anladım' (I understood) and 'Anlamadım' (I didn't) are two phrases to learn whole, right now.",
+      "verified": true,
+      "freqRank": 2882
+    },
+    {
+      "tr": "az",
+      "en": "little, few",
+      "ar": "قَليل",
+      "ipa": "/az/",
+      "audio": "audio/a1/az.mp3",
+      "example": {
+        "tr": "Çok az Türkçe biliyorum.",
+        "en": "I know very little Turkish."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "The opposite of çok. Rank 245.",
+      "verified": true,
+      "freqRank": 245
+    }
+  ],
+  "grammar": {
+    "point": "-CA makes a language, and 'de' means 'too'",
+    "explain": "Turkish builds language names from the people with -ca/-ce/-ça/-çe. Harmony picks the vowel, and the consonant softens to c after a voiced sound:\n\n  Türk    → Türkçe       Turkish\n  Arap    → Arapça       Arabic     ← back vowels, so -ça\n  İngiliz → İngilizce    English    ← front vowels and a voiced z, so -ce\n  Fransız → Fransızca    French\n  Alman   → Almanca      German\n  Kürt    → Kürtçe       Kurdish\n\nTo say how much you know, put the amount before the language:\n\n  Türkçe biliyorum.          I know Turkish.\n  Biraz Türkçe biliyorum.    I know a little Turkish.\n  Çok az Türkçe biliyorum.   I know very little Turkish.\n  Türkçe bilmiyorum.         I don't know Turkish.\n\nAnd 'de/da' meaning 'too, also' is a separate word, written apart, harmonising like everything else:\n\n  Arapça biliyorum. İngilizce de biliyorum.\n  I know Arabic. I know English too.\n\nThis 'de' written apart is different from the ending -de meaning 'in' (evde = at home). Telling them apart is a real test later — it is Maarif A2's Unit 10 — but the rule is simple: if it means 'too', it stands alone.",
+    "examples": [
+      {
+        "tr": "Biraz Türkçe biliyorum.",
+        "en": "I know a little Turkish.",
+        "note": "Say this early and often; people slow down."
+      },
+      {
+        "tr": "Yavaş konuşun, lütfen.",
+        "en": "Please speak slowly.",
+        "note": "Polite imperative -un."
+      },
+      {
+        "tr": "Ben de Arapça biliyorum.",
+        "en": "I know Arabic too.",
+        "note": "'de' apart = too."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "Why is it 'Arapça' but 'Türkçe'?",
+      "options": [
+        "Arabic is irregular",
+        "vowel harmony: Arap is back, Türk is front",
+        "both spellings are accepted"
+      ],
+      "answer": 1,
+      "explain": "Arap's last vowel is a (back) so the suffix takes a; Türk's is ü (front) so it takes e."
+    }
+  },
+  "dialogue": {
+    "title": "Hangi dilleri biliyorsunuz?",
+    "setting": "A short job interview, opening questions.",
+    "lines": [
+      {
+        "speaker": "İK Müdürü",
+        "voice": "f",
+        "tr": "Hangi dilleri biliyorsunuz?",
+        "en": "Which languages do you know?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Arapça ana dilim. İngilizce de iyi biliyorum.",
+        "en": "Arabic is my native language. I know English well too."
+      },
+      {
+        "speaker": "İK Müdürü",
+        "voice": "f",
+        "tr": "Türkçe biliyor musunuz?",
+        "en": "Do you know Turkish?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Biraz. Her gün çalışıyorum.",
+        "en": "A little. I study every day."
+      },
+      {
+        "speaker": "İK Müdürü",
+        "voice": "f",
+        "tr": "Çok güzel. Türkçe zor mu?",
+        "en": "Very good. Is Turkish hard?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Biraz zor, ama güzel bir dil. Yavaş konuşun, lütfen.",
+        "en": "A little hard, but a beautiful language. Please speak slowly."
+      },
+      {
+        "speaker": "İK Müdürü",
+        "voice": "f",
+        "tr": "Tabii, anladım.",
+        "en": "Of course, I understand."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What is Obada's native language?",
+        "options": [
+          "Türkçe",
+          "Arapça",
+          "İngilizce"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "How much Turkish does he know?",
+        "options": [
+          "none",
+          "a little",
+          "fluent"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What does he ask her to do?",
+        "options": [
+          "repeat",
+          "speak slowly",
+          "speak English"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "suffix",
+      "prompt": "'German': Alman___",
+      "answers": [
+        "ca",
+        "Almanca"
+      ],
+      "options": [
+        "ca",
+        "ce",
+        "ça"
+      ],
+      "explain": "Alman has back vowels and ends in a voiced n, so -ca."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'I know a little Turkish.'",
+      "answers": [
+        "biraz türkçe biliyorum"
+      ]
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'I didn't understand.' (one word)",
+      "answers": [
+        "anlamadım"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "'İngilizce de biliyorum' means...",
+      "options": [
+        "I know English in it",
+        "I know English too",
+        "I don't know English"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'Please speak slowly.'",
+      "tokens": [
+        "Yavaş",
+        "konuşun",
+        "lütfen",
+        "biraz"
+      ],
+      "answer": "Yavaş konuşun lütfen",
+      "loose": true
+    },
+    {
+      "type": "choice",
+      "prompt": "Which means 'a little'?",
+      "options": [
+        "çok",
+        "biraz",
+        "kötü"
+      ],
+      "answer": 1
+    }
+  ],
+  "quiz": [
+    {
+      "type": "type",
+      "prompt": "'language' in Turkish",
+      "answers": [
+        "dil"
+      ],
+      "ref": "dil"
+    },
+    {
+      "type": "choice",
+      "prompt": "'Arabic' as a language",
+      "options": [
+        "Arapçe",
+        "Arapça",
+        "Arabça"
+      ],
+      "answer": 1,
+      "ref": "Arapça"
+    },
+    {
+      "type": "type",
+      "prompt": "'to understand' in Turkish",
+      "answers": [
+        "anlamak"
+      ],
+      "ref": "anlamak"
+    },
+    {
+      "type": "choice",
+      "prompt": "Turkish says 'I ___ Turkish' for languages.",
+      "options": [
+        "speak",
+        "know",
+        "have"
+      ],
+      "answer": 1,
+      "ref": "bilmek"
+    },
+    {
+      "type": "choice",
+      "prompt": "'de' meaning 'too' is...",
+      "options": [
+        "attached to the word",
+        "written separately",
+        "never used"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Biraz Türkçe biliyorum.",
+        "en": "I know a little Turkish."
+      },
+      {
+        "tr": "Arapça ana dilim, İngilizce de biliyorum.",
+        "en": "Arabic is my native language, and I know English too."
+      },
+      {
+        "tr": "Anlamadım. Yavaş konuşun, lütfen.",
+        "en": "I didn't understand. Please speak slowly."
+      }
+    ]
+  }
+}

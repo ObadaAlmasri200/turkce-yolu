@@ -1,0 +1,415 @@
+{
+  "id": "a1-u01-d01",
+  "level": "a1",
+  "unit": 1,
+  "day": 1,
+  "title": "Türk alfabesi",
+  "canDo": "I can read Turkish letters aloud and recognise the six letters that neither English nor Arabic prepares me for.",
+  "maarif": "Maarif Türkçe A1 — MERHABA opener, pp. 8–9 (Alfabe)",
+  "estMinutes": 17,
+  "vocab": [
+    {
+      "tr": "harf",
+      "en": "letter",
+      "ar": "حَرف",
+      "ipa": "/haɾf/",
+      "audio": "audio/a1/harf.mp3",
+      "example": {
+        "tr": "Bu harf ne?",
+        "en": "What is this letter?"
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "حرف",
+      "falseFriend": false,
+      "note": "Same word as Arabic حرف. TDK: Ar. ḥarf. Careful with the suffix: harf → harfi.",
+      "verified": true,
+      "freqRank": 13346
+    },
+    {
+      "tr": "alfabe",
+      "en": "alphabet",
+      "ar": "أَبجَدِيّة",
+      "ipa": "/al.faˈbe/",
+      "audio": "audio/a1/alfabe.mp3",
+      "example": {
+        "tr": "Türk alfabesi 29 harf.",
+        "en": "The Turkish alphabet is 29 letters."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "From French alphabet, not Arabic — TDK says Fr. alphabet. The Arabic word is أبجدية.",
+      "verified": true,
+      "freqRank": null
+    },
+    {
+      "tr": "kelime",
+      "en": "word",
+      "ar": "كَلِمة",
+      "ipa": "/ke.liˈme/",
+      "audio": "audio/a1/kelime.mp3",
+      "example": {
+        "tr": "Bu kelime kolay.",
+        "en": "This word is easy."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "كلمة",
+      "falseFriend": false,
+      "note": "Straight from Arabic كلمة. TDK: Ar. kelime.",
+      "verified": true,
+      "freqRank": 1080
+    },
+    {
+      "tr": "ses",
+      "en": "sound, voice",
+      "ar": "صَوت",
+      "ipa": "/ses/",
+      "audio": "audio/a1/ses.mp3",
+      "example": {
+        "tr": "Bu sesi tekrar et.",
+        "en": "Repeat this sound."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish. No origin label in TDK.",
+      "verified": true,
+      "freqRank": 794
+    },
+    {
+      "tr": "okumak",
+      "en": "to read",
+      "ar": "يَقرَأ",
+      "ipa": "/o.kuˈmak/",
+      "audio": "audio/a1/okumak.mp3",
+      "example": {
+        "tr": "Türkçe okumak istiyorum.",
+        "en": "I want to read Turkish."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Verbs are listed in the -mAk form, the way a dictionary gives them.",
+      "verified": true,
+      "freqRank": 4160
+    },
+    {
+      "tr": "yazmak",
+      "en": "to write",
+      "ar": "يَكتُب",
+      "ipa": "/jazˈmak/",
+      "audio": "audio/a1/yazmak.mp3",
+      "example": {
+        "tr": "Adını yaz.",
+        "en": "Write your name."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish.",
+      "verified": true,
+      "freqRank": 4680
+    },
+    {
+      "tr": "büyük",
+      "en": "big; capital (letter)",
+      "ar": "كَبير",
+      "ipa": "/byˈjyc/",
+      "audio": "audio/a1/buyuk.mp3",
+      "example": {
+        "tr": "Büyük harf ile yaz.",
+        "en": "Write it with a capital letter."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Two ü sounds. Round your lips as if for Arabic و, then say ee.",
+      "verified": true,
+      "freqRank": 79
+    },
+    {
+      "tr": "küçük",
+      "en": "small; lower-case",
+      "ar": "صَغير",
+      "ipa": "/cyˈtʃyc/",
+      "audio": "audio/a1/kucuk.mp3",
+      "example": {
+        "tr": "Küçük harf, büyük harf.",
+        "en": "Lower-case letter, capital letter."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "ç is the Arabic چ sound (as in English 'church').",
+      "verified": true,
+      "freqRank": 132
+    }
+  ],
+  "grammar": {
+    "point": "The 29 letters — and the six that will trip you up",
+    "explain": "Turkish uses the Latin alphabet with 29 letters. It has no q, w or x, and it adds six letters you need to learn properly: ç, ğ, ı, İ, ö, ş, ü. Turkish spelling is phonetic — one letter, one sound, always. Once you know the letters you can read any Turkish word aloud correctly, even one you have never seen.\n\nThe one that matters most is the i/ı pair. They are two different letters, not one letter with a dot:\n\n  i (dotted) → İ when capital — the 'ee' sound, like Arabic ي\n  ı (dotless) → I when capital — a dull sound made at the back of the mouth; Arabic has nothing quite like it\n\nSo 'İstanbul' has a dot and 'Irak' does not. Getting this wrong changes the word.",
+    "examples": [
+      {
+        "tr": "c = ج",
+        "en": "cam = glass. Say 'jam', not 'kam'.",
+        "note": "Turkish c is always the Arabic ج sound."
+      },
+      {
+        "tr": "ç = چ",
+        "en": "çay = tea. Say 'chai' — the same word you already know.",
+        "note": "ç is 'ch'."
+      },
+      {
+        "tr": "ş = ش",
+        "en": "şeker = sugar. Arabic سكر, and the ş is ش.",
+        "note": null
+      },
+      {
+        "tr": "ğ",
+        "en": "dağ = mountain. The ğ is almost silent; it stretches the vowel before it.",
+        "note": "Never a hard g."
+      },
+      {
+        "tr": "ö, ü",
+        "en": "göz = eye, gül = rose. Round your lips, then say 'e' / 'ee'.",
+        "note": "These two are the hardest for an Arabic speaker."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "Which of these is the dotless ı?",
+      "options": [
+        "İstanbul",
+        "Irak",
+        "iyi"
+      ],
+      "answer": 1,
+      "explain": "Irak starts with the dotless I. İstanbul has the dotted İ, and iyi has two dotted i's."
+    }
+  },
+  "dialogue": {
+    "title": "İlk ders",
+    "setting": "A first Turkish lesson. Ayşe is the teacher; Obada is the student.",
+    "lines": [
+      {
+        "speaker": "Ayşe",
+        "voice": "f",
+        "tr": "Merhaba! Ben Ayşe.",
+        "en": "Hello! I'm Ayşe."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Merhaba Ayşe.",
+        "en": "Hello Ayşe."
+      },
+      {
+        "speaker": "Ayşe",
+        "voice": "f",
+        "tr": "Bu harf ne?",
+        "en": "What is this letter?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Bu 'ş'.",
+        "en": "This is 'ş'."
+      },
+      {
+        "speaker": "Ayşe",
+        "voice": "f",
+        "tr": "Çok iyi! Şimdi oku: şeker.",
+        "en": "Very good! Now read: şeker."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Şeker.",
+        "en": "Şeker."
+      },
+      {
+        "speaker": "Ayşe",
+        "voice": "f",
+        "tr": "Harika. Türk alfabesi 29 harf.",
+        "en": "Wonderful. The Turkish alphabet is 29 letters."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What is the teacher's name?",
+        "options": [
+          "Ayşe",
+          "Obada",
+          "Şeker"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "How many letters does the Turkish alphabet have?",
+        "options": [
+          "26",
+          "28",
+          "29"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Which letter did Obada identify?",
+        "options": [
+          "s",
+          "ş",
+          "ç"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Which letter does NOT exist in Turkish?",
+      "options": [
+        "ş",
+        "w",
+        "ğ"
+      ],
+      "answer": 1,
+      "explain": "Turkish has no q, w or x."
+    },
+    {
+      "type": "choice",
+      "prompt": "How do you pronounce the c in 'cam'?",
+      "options": [
+        "like ك",
+        "like ج",
+        "like چ"
+      ],
+      "answer": 1,
+      "explain": "Turkish c is always ج. The چ sound is written ç."
+    },
+    {
+      "type": "type",
+      "prompt": "Type the Turkish word for 'word'.",
+      "answers": [
+        "kelime"
+      ],
+      "hint": "Arabic كلمة"
+    },
+    {
+      "type": "type",
+      "prompt": "Type the Turkish word for 'letter' (of the alphabet).",
+      "answers": [
+        "harf"
+      ],
+      "hint": "Arabic حرف"
+    },
+    {
+      "type": "match",
+      "prompt": "Match the letter to its Arabic sound.",
+      "pairs": [
+        [
+          "c",
+          "ج"
+        ],
+        [
+          "ç",
+          "چ"
+        ],
+        [
+          "ş",
+          "ش"
+        ],
+        [
+          "y",
+          "ي"
+        ]
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "Which word has the DOTLESS ı?",
+      "options": [
+        "iyi",
+        "ılık",
+        "isim"
+      ],
+      "answer": 1,
+      "explain": "ılık (lukewarm) begins with the dotless ı."
+    }
+  ],
+  "quiz": [
+    {
+      "type": "choice",
+      "prompt": "How many letters are in the Turkish alphabet?",
+      "options": [
+        "26",
+        "29",
+        "32"
+      ],
+      "answer": 1,
+      "ref": "alfabe"
+    },
+    {
+      "type": "choice",
+      "prompt": "'ç' sounds like which Arabic letter?",
+      "options": [
+        "ج",
+        "چ",
+        "ش"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'big' in Turkish",
+      "answers": [
+        "büyük"
+      ],
+      "ref": "büyük"
+    },
+    {
+      "type": "type",
+      "prompt": "'to read' in Turkish",
+      "answers": [
+        "okumak"
+      ],
+      "ref": "okumak"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which is correct for the city on the Bosphorus?",
+      "options": [
+        "Istanbul",
+        "İstanbul",
+        "Ístanbul"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Merhaba, ben Obada.",
+        "en": "Hello, I'm Obada."
+      },
+      {
+        "tr": "Bu harf ne?",
+        "en": "What is this letter?"
+      },
+      {
+        "tr": "Şeker, çay, göz, gül.",
+        "en": "Sugar, tea, eye, rose. (the six hard letters)"
+      }
+    ]
+  }
+}

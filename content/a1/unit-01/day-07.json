@@ -1,0 +1,43 @@
+{
+  "id": "a1-u01-d07", "level": "a1", "unit": 1, "day": 7,
+  "kind": "unit-test",
+  "title": "Ünite 1 Tekrar + Test",
+  "canDo": "I can read Turkish aloud, name colours, numbers, days, months, seasons and weather, and predict a or e endings.",
+  "maarif": "Maarif Türkçe A1 — MERHABA opener, review",
+  "estMinutes": 18,
+  "passMark": 0.75,
+  "review": {
+    "instruction": "A quick run through Unit 1 before the test. Tap each card, say it aloud, then reveal.",
+    "grammarRecap": [
+      { "point": "29 letters, phonetic", "detail": "No q, w, x. The six to watch: ç ğ ı ö ş ü. c = ج, ç = چ, ş = ش." },
+      { "point": "i vs ı", "detail": "Two different letters. İstanbul has a dot; Irak does not." },
+      { "point": "Adjectives never change", "detail": "kırmızı araba, kırmızı arabalar. No agreement, unlike Arabic." },
+      { "point": "No plural after a number", "detail": "üç kitap, not üç kitaplar." },
+      { "point": "No verb for 'is'", "detail": "Hava güzel. Bugün Cuma. Çay sıcak." },
+      { "point": "Vowel harmony", "detail": "Back a ı o u → takes a. Front e i ö ü → takes e. Only the LAST vowel counts." }
+    ],
+    "cards": ["harf", "kelime", "renk", "beyaz", "sıfır", "hafta", "sabah", "akşam", "gece", "mevsim", "kış", "hava", "yağmur", "soğuk", "kitap", "masa", "pencere", "su"]
+  },
+  "test": [
+    { "type": "choice", "prompt": "How many letters in the Turkish alphabet?", "options": ["26", "28", "29"], "answer": 2, "unit": 1, "tag": "alfabe" },
+    { "type": "choice", "prompt": "Turkish 'c' is pronounced like...", "options": ["ك", "ج", "چ"], "answer": 1, "unit": 1, "tag": "sesler" },
+    { "type": "choice", "prompt": "Which word starts with the DOTLESS ı?", "options": ["İzmir", "Irak", "iyi"], "answer": 1, "unit": 1, "tag": "sesler" },
+    { "type": "type", "prompt": "'word' in Turkish", "answers": ["kelime"], "unit": 1, "tag": "kelime" },
+    { "type": "type", "prompt": "'letter' (of the alphabet) in Turkish", "answers": ["harf"], "unit": 1, "tag": "harf" },
+    { "type": "choice", "prompt": "Which colour comes from Arabic?", "options": ["siyah", "beyaz", "yeşil"], "answer": 1, "unit": 1, "tag": "arabic-bridge" },
+    { "type": "type", "prompt": "'red' in Turkish", "answers": ["kırmızı"], "unit": 1, "tag": "renkler" },
+    { "type": "choice", "prompt": "'sekiz' is which number?", "options": ["6", "7", "8"], "answer": 2, "unit": 1, "tag": "sayılar" },
+    { "type": "choice", "prompt": "'three red pens'", "options": ["üç kırmızı kalem", "üç kırmızı kalemler", "üç kırmızılar kalem"], "answer": 0, "unit": 1, "tag": "sıfatlar" },
+    { "type": "choice", "prompt": "Which day comes from Arabic جمعة?", "options": ["Salı", "Cuma", "Pazar"], "answer": 1, "unit": 1, "tag": "arabic-bridge" },
+    { "type": "choice", "prompt": "'Pazartesi' literally means...", "options": ["market day", "the day after Sunday", "the first day"], "answer": 1, "unit": 1, "tag": "günler" },
+    { "type": "type", "prompt": "'morning' in Turkish", "answers": ["sabah"], "unit": 1, "tag": "günün bölümleri" },
+    { "type": "choice", "prompt": "Which is NOT borrowed?", "options": ["hafta", "sabah", "akşam"], "answer": 2, "unit": 1, "tag": "arabic-bridge" },
+    { "type": "choice", "prompt": "Which month would a Syrian recognise?", "options": ["Ocak", "Nisan", "Aralık"], "answer": 1, "unit": 1, "tag": "aylar" },
+    { "type": "type", "prompt": "'winter' in Turkish", "answers": ["kış"], "unit": 1, "tag": "mevsimler" },
+    { "type": "listen", "prompt": "Listen and type what you hear.", "audio": "audio/a1/hava-guzel.mp3", "text": "Hava güzel.", "answers": ["hava güzel"], "unit": 1, "tag": "dinleme" },
+    { "type": "listen", "prompt": "Listen and type what you hear.", "audio": "audio/a1/kar-yagiyor.mp3", "text": "Kar yağıyor.", "answers": ["kar yağıyor"], "unit": 1, "tag": "dinleme" },
+    { "type": "choice", "prompt": "Plural of 'pencere'", "options": ["pencerelar", "pencereler", "pencereleri"], "answer": 1, "unit": 1, "tag": "ses uyumu" },
+    { "type": "choice", "prompt": "'at school'", "options": ["okulde", "okulda", "okula"], "answer": 1, "unit": 1, "tag": "ses uyumu" },
+    { "type": "write", "prompt": "Write one sentence in Turkish about today's weather. Use 'hava'.", "sample": "Bugün hava güzel.", "answers": ["bugün hava güzel", "hava güzel", "hava sıcak", "bugün hava sıcak", "hava soğuk", "bugün hava soğuk"], "unit": 1, "tag": "yazma", "lenient": true }
+  ]
+}

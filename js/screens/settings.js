@@ -1,0 +1,224 @@
+/**
+ * Settings (CLAUDE.md §9.5): extra lessons per day, audio speed, show/hide
+ * Arabic, export and import a backup, reset behind a double confirm, and the
+ * credits screen the licences require.
+ */
+
+import { el, clear, button } from '../ui.js';
+import { exportBackup, parseBackup, blankState, APP_VERSION, SCHEMA_VERSION } from '../state.js';
+import { storageEstimate, requestPersistence } from '../store.js';
+import { dayKey } from '../clock.js';
+
+export function renderSettings({ session, player, go, onVersionTap, todayKey = dayKey() }) {
+  const s = session.state;
+  const root = el('div', { class: 'screen settings' });
+  root.appendChild(el('h1', null, 'Ayarlar'));
+
+  /* ------------------------------------------------------------- lessons -- */
+  root.appendChild(
+    el('section', { class: 'card' },
+      el('h2', null, 'Günlük ders'),
+      el('p', { class: 'hint' }, 'Varsayılan: günde bir yeni ders. Fazladan bir ders açabilirsiniz; tekrar her zaman açık.'),
+      toggleRow('Günde bir ekstra ders', s.settings.extraLessonsPerDay > 0, async (on) => {
+        await session.setSettings({ extraLessonsPerDay: on ? 1 : 0 });
+      })),
+  );
+
+  /* --------------------------------------------------------------- audio -- */
+  const speedRow = el('div', { class: 'row' });
+  for (const speed of [0.75, 1]) {
+    const b = button(`${speed}×`, {
+      class: `btn option ${s.settings.audioSpeed === speed ? 'on' : ''}`,
+      onclick: async () => {
+        await session.setSettings({ audioSpeed: speed });
+        player?.setSpeed(speed);
+        speedRow.querySelectorAll('.btn').forEach((n) => n.classList.remove('on'));
+        b.classList.add('on');
+      },
+    });
+    speedRow.appendChild(b);
+  }
+  root.appendChild(
+    el('section', { class: 'card' },
+      el('h2', null, 'Ses'),
+      speedRow,
+      el('p', { class: 'hint' }, 'MP3 dosyaları henüz üretilmedi; şimdilik cihazın Türkçe sesi kullanılıyor.'),
+      button('🔊 Test: Merhaba, nasılsınız?', {
+        class: 'btn',
+        onclick: () => player?.play(null, 'Merhaba, nasılsınız?'),
+      })),
+  );
+
+  /* -------------------------------------------------------------- arabic -- */
+  root.appendChild(
+    el('section', { class: 'card' },
+      el('h2', null, 'Arapça köprü'),
+      toggleRow('Arapça anlamları göster', s.settings.showArabic, async (on) => {
+        await session.setSettings({ showArabic: on });
+      }),
+      el('p', { class: 'hint' }, 'Kapatınca kelime kartlarında Arapça karşılıklar gizlenir; köken etiketleri kalır.')),
+  );
+
+  /* -------------------------------------------------------------- backup -- */
+  const backupBox = el('section', { class: 'card' });
+  backupBox.appendChild(el('h2', null, 'Yedek'));
+  backupBox.appendChild(
+    el('p', { class: 'hint' },
+      'Home Screen uygulamasının deposu Safari sekmesinden ayrıdır. Haftada bir yedek alın.'),
+  );
+  backupBox.appendChild(
+    el('div', { class: 'row' },
+      button('Yedeği paylaş / indir', { class: 'btn primary', onclick: () => doExport(session, backupBox) }),
+      button('Yedeği yükle', { class: 'btn', onclick: () => doImport(session, backupBox) })),
+  );
+  const lastDone = (s.sessionDates || []).slice(-1)[0] || '—';
+  backupBox.appendChild(el('p', { class: 'hint' }, `Son çalışma: ${lastDone} · son yedek hatırlatması: ${s.settings.lastBackupPrompt || '—'}`));
+  root.appendChild(backupBox);
+
+  /* ------------------------------------------------------------- storage -- */
+  const storageBox = el('section', { class: 'card' });
+  storageBox.appendChild(el('h2', null, 'Depolama'));
+  const info = el('p', { class: 'hint' }, 'Hesaplanıyor…');
+  storageBox.appendChild(info);
+  storageBox.appendChild(
+    button('Kalıcı depolama izni iste', {
+      class: 'btn',
+      onclick: async () => {
+        const r = await requestPersistence();
+        info.textContent = r.persisted
+          ? 'Kalıcı: iOS bu veriyi kendi başına silmeyecek.'
+          : 'İzin verilmedi; veri yine de yerelde duruyor.';
+      },
+    }),
+  );
+  storageEstimate().then((e) => {
+    if (!e || !e.quota) { info.textContent = 'Tarayıcı bir tahmin vermiyor.'; return; }
+    info.textContent = `${Math.round((e.usage || 0) / 1024)} KB kullanıldı / ${Math.round(e.quota / 1048576)} MB`;
+  });
+  root.appendChild(storageBox);
+
+  /* --------------------------------------------------------------- reset -- */
+  const resetBox = el('section', { class: 'card danger' });
+  resetBox.appendChild(el('h2', null, 'Sıfırla'));
+  resetBox.appendChild(el('p', { class: 'hint' }, 'Tüm ilerlemeyi siler. Önce yedek alın.'));
+  let armed = false;
+  const resetBtn = button('Sıfırla', {
+    class: 'btn danger',
+    onclick: async () => {
+      if (!armed) {
+        armed = true;
+        resetBtn.textContent = 'Emin misiniz? Tekrar dokunun';
+        setTimeout(() => {
+          armed = false;
+          resetBtn.textContent = 'Sıfırla';
+        }, 5000);
+        return;
+      }
+      await session.update(() => blankState(todayKey));
+      await session.flush();
+      window.location.reload();
+    },
+  });
+  resetBox.appendChild(resetBtn);
+  root.appendChild(resetBox);
+
+  root.appendChild(renderCredits());
+
+  root.appendChild(
+    el('footer', { class: 'home-foot' },
+      el('button', { type: 'button', class: 'version', onclick: () => onVersionTap?.() },
+        `v${APP_VERSION} · schema ${SCHEMA_VERSION}`)),
+  );
+  return root;
+}
+
+function toggleRow(label, value, onChange) {
+  const input = el('input', { type: 'checkbox', class: 'switch' });
+  if (value) input.setAttribute('checked', '');
+  input.addEventListener('change', () => onChange(input.checked));
+  return el('label', { class: 'toggle' }, el('span', null, label), input);
+}
+
+async function doExport(session, box) {
+  const text = exportBackup(session.state);
+  const name = `turkce-yolu-${dayKey()}.json`;
+  await session.setSettings({ lastBackupPrompt: dayKey() });
+  // iOS: a File share sheet is the only way to get it into Files/iCloud.
+  try {
+    if (navigator.canShare && typeof File !== 'undefined') {
+      const file = new File([text], name, { type: 'application/json' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Türkçe Yolu yedek' });
+        return;
+      }
+    }
+  } catch {
+    // Fall through to a download.
+  }
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const a = el('a', { href: url, download: name });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function doImport(session, box) {
+  const input = el('input', { type: 'file', accept: '.json,application/json', style: 'display:none' });
+  document.body.appendChild(input);
+  input.addEventListener('change', async () => {
+    const file = input.files && input.files[0];
+    input.remove();
+    if (!file) return;
+    let state;
+    try {
+      state = parseBackup(await file.text());
+    } catch (err) {
+      box.appendChild(el('p', { class: 'warn' }, err.message));
+      return;
+    }
+    const confirmBox = el('div', { class: 'confirm' });
+    confirmBox.appendChild(
+      el('p', { class: 'warn' },
+        `Bu yedek: Gün ${state.currentDay}, ${state.completedDays.length} ders, ` +
+        `${Object.keys(state.srsCards || {}).length} kart. Mevcut ilerlemenin yerine geçecek.`),
+    );
+    confirmBox.appendChild(
+      el('div', { class: 'row' },
+        button('Yükle', {
+          class: 'btn danger',
+          onclick: async () => {
+            await session.update(() => state);
+            await session.flush();
+            window.location.reload();
+          },
+        }),
+        button('İptal', { class: 'btn ghost', onclick: () => confirmBox.remove() })),
+    );
+    box.appendChild(confirmBox);
+  });
+  input.click();
+}
+
+/**
+ * Credits. Required, not optional: Tatoeba is CC BY 2.0 FR and Wiktionary and
+ * Lingua Libre are CC BY-SA, all of which require attribution.
+ */
+export function renderCredits() {
+  const rows = [
+    ['Türkçe içerik', 'Bu uygulamadaki tüm Türkçe ders metinleri bu proje için yazıldı.'],
+    ['Maarif Türkçe A1–A2–B1', 'Yalnızca tema ve dil bilgisi sırası izlendi. Metin, diyalog veya görsel kopyalanmadı. © Türkiye Maarif Vakfı.'],
+    ['TDK Güncel Türkçe Sözlük', 'Yazım, anlam ve köken etiketlerinin doğrulanması için kullanıldı (sozluk.gov.tr).'],
+    ['Wiktionary / kaikki.org', 'Anlam, IPA ve köken verisi. CC BY-SA 4.0.'],
+    ['Lingua Libre', 'Ana dili konuşurlarının kelime kayıtları. CC BY-SA 4.0.'],
+    ['Tatoeba', 'Örnek cümlelerin doğrulanması. CC BY 2.0 FR — cümle kimlikleri korunur.'],
+    ['hermitdave/FrequencyWords', 'OpenSubtitles tabanlı sıklık listesi. MIT.'],
+    ['Her Şey Bir Merhaba ile Başlar', 'UT Austin, CC BY-SA 4.0 — B1 aşamasında kullanılacak.'],
+    ['FSI Turkish Basic Course (1966)', 'Kamu malı. Bu sürümde kullanılmıyor.'],
+  ];
+  return el('section', { class: 'card credits' },
+    el('h2', null, 'Kaynaklar ve lisanslar'),
+    el('dl', null,
+      rows.flatMap(([k, v]) => [el('dt', null, k), el('dd', null, v)])),
+    el('p', { class: 'hint' }, 'Tam liste: docs/RESEARCH.md'));
+}

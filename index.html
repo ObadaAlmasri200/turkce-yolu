@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Türkçe Yolu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Obada'nın günlük Türkçe dersi — A1'den B1'e.">
+<meta name="theme-color" content="#E30A17">
+<meta name="color-scheme" content="light dark">
+
+<!-- iOS Home Screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Türkçe Yolu">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:2rem;font:16px system-ui">Bu uygulama JavaScript gerektirir.</p></noscript>
+<script type="module">
+  import { boot } from './js/app.js';
+  boot(document.getElementById('app')).catch((err) => {
+    document.getElementById('app').innerHTML =
+      '<div style="padding:2rem;font:16px system-ui"><h1>Başlatılamadı</h1><pre>' +
+      String(err && err.stack ? err.stack : err).replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;')) +
+      '</pre></div>';
+  });
+</script>
+</body>
+</html>

@@ -37,3 +37,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# The frequency list is a build input, not app content.
+tools/tr_50k.txt

@@ -1,0 +1,46 @@
+{
+  "id": "a1-u02-d14", "level": "a1", "unit": 2, "day": 14, "kind": "unit-test",
+  "title": "Ünite 2 Tekrar + Test",
+  "canDo": "I can introduce myself, greet and take leave correctly, say where I'm from and which languages I know, and be polite.",
+  "maarif": "Maarif Türkçe A1 Unit 1 — review (Tanışalım)",
+  "estMinutes": 18,
+  "passMark": 0.75,
+  "review": {
+    "instruction": "A run through Unit 2 before the test. Say each one aloud before you reveal it.",
+    "grammarRecap": [
+      { "point": "Greetings are a clock", "detail": "Günaydın (morning only) · İyi günler (day) · İyi akşamlar (evening) · İyi geceler (night) · Merhaba (any time)." },
+      { "point": "Goodbyes come in pairs", "detail": "Leaving: Hoşça kalın. Staying: Güle güle. Arriving: Hoş geldiniz → Hoş bulduk." },
+      { "point": "'I am a…' is an ending", "detail": "mühendisim · öğretmenim · doktorum (o → -um) · öğrenciyim (vowel → buffer y)." },
+      { "point": "sen or siz", "detail": "siz with every stranger, official and interviewer. Nobody is offended by siz." },
+      { "point": "-lI = from somewhere", "detail": "Suriyeli · Mısırlı · İstanbullu (u rounds the suffix)." },
+      { "point": "-CA = a language", "detail": "Türkçe · Arapça (back vowels → a) · İngilizce." },
+      { "point": "Rica ederim ≠ Görüşürüz", "detail": "Rica ederim answers 'thank you'. Görüşürüz ends a conversation." }
+    ],
+    "cards": ["merhaba", "günaydın", "hoş bulduk", "güle güle", "görüşürüz", "isim", "mühendis", "öğrenci", "nasıl", "siz", "efendim", "nereli", "şehir", "ülke", "dil", "Arapça", "biraz", "anlamak", "lütfen", "rica", "tamam", "yardım", "tekrar", "özür"]
+  },
+  "test": [
+    { "type": "choice", "prompt": "It's 9am. Which greeting?", "options": ["İyi akşamlar", "Günaydın", "İyi geceler"], "answer": 1, "unit": 2, "tag": "selamlaşma" },
+    { "type": "choice", "prompt": "The shopkeeper says 'Hoş geldiniz'. You say...", "options": ["Güle güle", "Hoş bulduk", "Hoşça kal"], "answer": 1, "unit": 2, "tag": "selamlaşma" },
+    { "type": "choice", "prompt": "You are LEAVING a shop. You say...", "options": ["Güle güle", "Hoşça kalın", "Hoş geldiniz"], "answer": 1, "unit": 2, "tag": "vedalaşma" },
+    { "type": "type", "prompt": "'hello' in Turkish", "answers": ["merhaba"], "unit": 2, "tag": "selamlaşma" },
+    { "type": "type", "prompt": "'see you' in Turkish", "answers": ["görüşürüz"], "unit": 2, "tag": "vedalaşma" },
+    { "type": "choice", "prompt": "'I am a doctor'", "options": ["doktorım", "doktorum", "doktoriyim"], "answer": 1, "unit": 2, "tag": "kişi ekleri" },
+    { "type": "choice", "prompt": "'I am a student'", "options": ["öğrencim", "öğrenciyim", "öğrenciim"], "answer": 1, "unit": 2, "tag": "kişi ekleri" },
+    { "type": "type", "prompt": "'engineer' in Turkish", "answers": ["mühendis"], "unit": 2, "tag": "meslekler" },
+    { "type": "choice", "prompt": "Meeting an interviewer, you use...", "options": ["sen", "siz"], "answer": 1, "unit": 2, "tag": "sen/siz" },
+    { "type": "type", "prompt": "'How are you?' (polite, one word)", "answers": ["nasılsınız"], "unit": 2, "tag": "sen/siz" },
+    { "type": "choice", "prompt": "Someone from İstanbul is...", "options": ["İstanbullı", "İstanbullu", "İstanbulli"], "answer": 1, "unit": 2, "tag": "-lI" },
+    { "type": "type", "prompt": "'I am Syrian.' (one word)", "answers": ["suriyeliyim"], "unit": 2, "tag": "-lI" },
+    { "type": "choice", "prompt": "Which is written correctly?", "options": ["Türkiyede", "Türkiye'de", "Türkiye de"], "answer": 1, "unit": 2, "tag": "kesme işareti" },
+    { "type": "choice", "prompt": "'Arabic' as a language", "options": ["Arapçe", "Arapça", "Arabca"], "answer": 1, "unit": 2, "tag": "-CA" },
+    { "type": "type", "prompt": "'I didn't understand.' (one word)", "answers": ["anlamadım"], "unit": 2, "tag": "anlamak" },
+    { "type": "choice", "prompt": "Someone thanks you. You answer...", "options": ["Görüşürüz", "Rica ederim", "Lütfen"], "answer": 1, "unit": 2, "tag": "nezaket" },
+    { "type": "listen", "prompt": "Listen and type what you hear.", "audio": "audio/a1/nasilsiniz.mp3", "text": "Nasılsınız?", "answers": ["nasılsınız"], "unit": 2, "tag": "dinleme" },
+    { "type": "listen", "prompt": "Listen and type what you hear.", "audio": "audio/a1/biraz-turkce.mp3", "text": "Biraz Türkçe biliyorum.", "answers": ["biraz türkçe biliyorum"], "unit": 2, "tag": "dinleme" },
+    { "type": "choice", "prompt": "Which word is NOT from Arabic?", "options": ["lütfen", "tamam", "yavaş"], "answer": 2, "unit": 2, "tag": "arabic-bridge" },
+    { "type": "write", "prompt": "Introduce yourself in Turkish: name, job, where you're from. Two or three short sentences.",
+      "sample": "Merhaba, benim adım Obada. Mühendisim. Suriyeliyim.",
+      "answers": [], "unit": 2, "tag": "yazma", "selfAssessed": true,
+      "rubric": ["Did you use 'Benim adım …' or 'Ben …'?", "Did you use a job word with the -Im ending (mühendisim)?", "Did you use -lI for where you're from (Suriyeliyim)?"] }
+  ]
+}

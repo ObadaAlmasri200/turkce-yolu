@@ -1,0 +1,381 @@
+{
+  "id": "a1-u01-d05",
+  "level": "a1",
+  "unit": 1,
+  "day": 5,
+  "title": "Hava durumu",
+  "canDo": "I can say what the weather is like and understand a simple forecast.",
+  "maarif": "Maarif Türkçe A1 — MERHABA opener (Hava durumu)",
+  "estMinutes": 17,
+  "vocab": [
+    {
+      "tr": "hava",
+      "en": "weather; air",
+      "ar": "هَواء / جَوّ",
+      "ipa": "/haˈva/",
+      "audio": "audio/a1/hava.mp3",
+      "example": {
+        "tr": "Bugün hava güzel.",
+        "en": "The weather is nice today."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "هواء",
+      "falseFriend": false,
+      "note": "TDK: Ar. hevā, from هواء ('air'). Turkish uses it for 'weather' too, where Arabic would say جوّ.",
+      "verified": true,
+      "freqRank": 551
+    },
+    {
+      "tr": "güneş",
+      "en": "sun",
+      "ar": "شَمس",
+      "ipa": "/ɟyˈneʃ/",
+      "audio": "audio/a1/gunes.mp3",
+      "example": {
+        "tr": "Güneş çok güçlü.",
+        "en": "The sun is very strong."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Native Turkish. You'll need this again at B1 for 'güneş enerjisi' — solar energy.",
+      "verified": true,
+      "freqRank": 1010
+    },
+    {
+      "tr": "yağmur",
+      "en": "rain",
+      "ar": "مَطَر",
+      "ipa": "/jaːˈmuɾ/",
+      "audio": "audio/a1/yagmur.mp3",
+      "example": {
+        "tr": "Yağmur yağıyor.",
+        "en": "It's raining."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "The ğ is silent: 'yaa-MUR'. Rain 'rains' in Turkish — yağmur yağıyor.",
+      "verified": true,
+      "freqRank": 1620
+    },
+    {
+      "tr": "kar",
+      "en": "snow",
+      "ar": "ثَلج",
+      "ipa": "/kaɾ/",
+      "audio": "audio/a1/kar.mp3",
+      "example": {
+        "tr": "Kar yağıyor.",
+        "en": "It's snowing."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Careful: 'kâr' with a circumflex means 'profit' (← Persian). Same spelling in casual writing.",
+      "verified": true,
+      "freqRank": 1904
+    },
+    {
+      "tr": "rüzgâr",
+      "en": "wind",
+      "ar": "ريح",
+      "ipa": "/ɾyzˈɟaɾ/",
+      "audio": "audio/a1/ruzgar.mp3",
+      "example": {
+        "tr": "Bugün rüzgâr var.",
+        "en": "It's windy today."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Persian — TDK: Far. rūzgār. Often written 'rüzgar' without the circumflex.",
+      "verified": true,
+      "freqRank": 7746
+    },
+    {
+      "tr": "sıcak",
+      "en": "hot",
+      "ar": "حارّ",
+      "ipa": "/sɯˈdʒak/",
+      "audio": "audio/a1/sicak.mp3",
+      "example": {
+        "tr": "Çay çok sıcak.",
+        "en": "The tea is very hot."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Dotless ı, then c as ج: 'suh-JAK'.",
+      "verified": true,
+      "freqRank": 749
+    },
+    {
+      "tr": "soğuk",
+      "en": "cold",
+      "ar": "بارِد",
+      "ipa": "/soˈuk/",
+      "audio": "audio/a1/soguk.mp3",
+      "example": {
+        "tr": "Hava soğuk, ceket al.",
+        "en": "It's cold, take a jacket."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "The ğ is silent again: 'so-UK'.",
+      "verified": true,
+      "freqRank": 929
+    },
+    {
+      "tr": "bulut",
+      "en": "cloud",
+      "ar": "سَحاب",
+      "ipa": "/buˈlut/",
+      "audio": "audio/a1/bulut.mp3",
+      "example": {
+        "tr": "Gökyüzünde bulut yok.",
+        "en": "There are no clouds in the sky."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Lower frequency (rank ~10,500) but the weather theme needs it.",
+      "verified": true,
+      "freqRank": 10503
+    }
+  ],
+  "grammar": {
+    "point": "Saying what the weather is — with no verb at all",
+    "explain": "Turkish has no equivalent of 'it is' in these sentences. You put the thing and its description side by side and stop:\n\n  Hava güzel.      The weather is nice.\n  Hava sıcak.      It's hot.\n  Çay soğuk.       The tea is cold.\n\nArabic does the same thing in a nominal sentence — الجو جميل — so this should feel natural to you, and it is one reason Arabic speakers get going in Turkish faster than English speakers do.\n\nFor rain and snow, Turkish uses the verb yağmak ('to fall', of precipitation):\n\n  Yağmur yağıyor.  It's raining.   (literally: rain is falling)\n  Kar yağıyor.     It's snowing.\n\nAnd for wind, you use 'var' (there is) — which arrives properly on Day 18:\n\n  Rüzgâr var.      It's windy.",
+    "examples": [
+      {
+        "tr": "Bugün hava çok sıcak.",
+        "en": "The weather is very hot today.",
+        "note": "çok = very. No verb."
+      },
+      {
+        "tr": "Yağmur yağıyor mu?",
+        "en": "Is it raining?",
+        "note": "The question particle mı/mi comes on Day 17."
+      },
+      {
+        "tr": "Hava soğuk değil.",
+        "en": "The weather isn't cold.",
+        "note": "değil = not, for describing things."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "'It's snowing' in Turkish is...",
+      "options": [
+        "Kar var.",
+        "Kar yağıyor.",
+        "Kar soğuk."
+      ],
+      "answer": 1,
+      "explain": "Snow 'falls' — kar yağıyor. 'Kar var' would be 'there is snow (on the ground)'."
+    }
+  },
+  "dialogue": {
+    "title": "Hava durumu",
+    "setting": "A short radio weather bulletin, then a comment.",
+    "lines": [
+      {
+        "speaker": "Spiker",
+        "voice": "f",
+        "tr": "İyi sabahlar. Hava durumu.",
+        "en": "Good morning. The weather."
+      },
+      {
+        "speaker": "Spiker",
+        "voice": "f",
+        "tr": "İstanbul'da bugün hava güzel, güneşli.",
+        "en": "In Istanbul today the weather is nice and sunny."
+      },
+      {
+        "speaker": "Spiker",
+        "voice": "f",
+        "tr": "Ankara'da yağmur var.",
+        "en": "In Ankara there is rain."
+      },
+      {
+        "speaker": "Spiker",
+        "voice": "f",
+        "tr": "Erzurum'da kar yağıyor, hava çok soğuk.",
+        "en": "In Erzurum it's snowing and very cold."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "İstanbul'da hava güzel. Çok iyi!",
+        "en": "The weather's nice in Istanbul. Very good!"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What's the weather in Istanbul?",
+        "options": [
+          "sunny",
+          "raining",
+          "snowing"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Where is it snowing?",
+        "options": [
+          "İstanbul",
+          "Ankara",
+          "Erzurum"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "What's happening in Ankara?",
+        "options": [
+          "yağmur var",
+          "kar yağıyor",
+          "güneşli"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "type",
+      "prompt": "Type 'weather' in Turkish.",
+      "answers": [
+        "hava"
+      ],
+      "hint": "Arabic هواء"
+    },
+    {
+      "type": "choice",
+      "prompt": "'It's raining' is...",
+      "options": [
+        "Yağmur var",
+        "Yağmur yağıyor",
+        "Yağmur soğuk"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'The weather is very cold today.'",
+      "tokens": [
+        "Bugün",
+        "hava",
+        "çok",
+        "soğuk",
+        "var"
+      ],
+      "answer": "Bugün hava çok soğuk",
+      "explain": "No verb, and no 'var' — soğuk describes the weather directly."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which word has a SILENT ğ?",
+      "options": [
+        "güneş",
+        "soğuk",
+        "sıcak"
+      ],
+      "answer": 1,
+      "explain": "soğuk is said 'so-UK'. The ğ just stretches the vowel."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'hot' in Turkish.",
+      "answers": [
+        "sıcak"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "'Rüzgâr var' means...",
+      "options": [
+        "It's windy",
+        "It's raining",
+        "It's sunny"
+      ],
+      "answer": 0
+    }
+  ],
+  "quiz": [
+    {
+      "type": "type",
+      "prompt": "'cold' in Turkish",
+      "answers": [
+        "soğuk"
+      ],
+      "ref": "soğuk"
+    },
+    {
+      "type": "choice",
+      "prompt": "'Hava güzel' has how many verbs?",
+      "options": [
+        "none",
+        "one",
+        "two"
+      ],
+      "answer": 0,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'snow' in Turkish",
+      "answers": [
+        "kar"
+      ],
+      "ref": "kar"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which comes from Arabic?",
+      "options": [
+        "rüzgâr",
+        "hava",
+        "güneş"
+      ],
+      "answer": 1,
+      "ref": "hava"
+    },
+    {
+      "type": "choice",
+      "prompt": "'It's snowing'",
+      "options": [
+        "Kar yağıyor",
+        "Kar var",
+        "Kar soğuk"
+      ],
+      "answer": 0,
+      "ref": "grammar"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Bugün hava güzel.",
+        "en": "The weather is nice today."
+      },
+      {
+        "tr": "Yağmur yağıyor, hava soğuk.",
+        "en": "It's raining and it's cold."
+      },
+      {
+        "tr": "Yazın İstanbul çok sıcak.",
+        "en": "Istanbul is very hot in summer."
+      }
+    ]
+  }
+}

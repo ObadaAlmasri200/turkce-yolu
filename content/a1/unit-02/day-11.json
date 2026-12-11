@@ -209,7 +209,7 @@
     "lines": [
       {
         "speaker": "Mehmet",
-        "voice": "m",
+        "voice": "m2",
         "tr": "Merhaba. Siz nerelisiniz?",
         "en": "Hello. Where are you from?"
       },
@@ -221,7 +221,7 @@
       },
       {
         "speaker": "Mehmet",
-        "voice": "m",
+        "voice": "m2",
         "tr": "Hoş geldiniz. Şimdi nerede oturuyorsunuz?",
         "en": "Welcome. Where do you live now?"
       },
@@ -233,7 +233,7 @@
       },
       {
         "speaker": "Mehmet",
-        "voice": "m",
+        "voice": "m2",
         "tr": "Çok güzel! Ben İstanbulluyum.",
         "en": "Very nice! I'm from Istanbul."
       },
@@ -245,7 +245,7 @@
       },
       {
         "speaker": "Mehmet",
-        "voice": "m",
+        "voice": "m2",
         "tr": "Çok büyük. On altı milyon!",
         "en": "Very big. Sixteen million!"
       }

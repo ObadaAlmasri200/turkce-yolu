@@ -7,6 +7,8 @@
 import { el, clear, button } from '../ui.js';
 import { exportBackup, parseBackup, blankState, APP_VERSION, SCHEMA_VERSION } from '../state.js';
 import { storageEstimate, requestPersistence } from '../store.js';
+import { fallbackStatus } from '../audio.js';
+import { lineAudio } from '../audiokey.js';
 import { dayKey } from '../clock.js';
 
 export function renderSettings({ session, player, go, onVersionTap, todayKey = dayKey() }) {
@@ -38,16 +40,40 @@ export function renderSettings({ session, player, go, onVersionTap, todayKey = d
     });
     speedRow.appendChild(b);
   }
-  root.appendChild(
-    el('section', { class: 'card' },
-      el('h2', null, 'Ses'),
-      speedRow,
-      el('p', { class: 'hint' }, 'MP3 dosyaları henüz üretilmedi; şimdilik cihazın Türkçe sesi kullanılıyor.'),
-      button('🔊 Test: Merhaba, nasılsınız?', {
-        class: 'btn',
-        onclick: () => player?.play(null, 'Merhaba, nasılsınız?'),
-      })),
+  const audioBox = el('section', { class: 'card' });
+  audioBox.appendChild(el('h2', null, 'Ses'));
+  audioBox.appendChild(speedRow);
+  audioBox.appendChild(
+    el('p', { class: 'hint' },
+      '0.75× ayrı kaydedilmiş yavaş dosyaları çalar — aynı dosyanın yavaşlatılmışını değil.'),
   );
+  const audioReport = el('p', { class: 'hint' });
+  audioBox.appendChild(audioReport);
+  const sample = 'Merhaba, nasılsınız?';
+  audioBox.appendChild(
+    button(`🔊 Test: ${sample}`, {
+      class: 'btn',
+      onclick: async () => {
+        const how = await player?.play(lineAudio(sample), sample);
+        const says = {
+          'mp3': 'Kayıtlı Türkçe ses (Emel) çalındı.',
+          'slow-mp3': 'Yavaş kayıt çalındı.',
+          'tts': 'Kayıt bulunamadı; cihazın Türkçe sesi kullanıldı.',
+          'no-turkish-voice': 'Kayıt yok ve cihazda Türkçe ses yok — bu satır sessiz kaldı.',
+          'none': 'Ses çalınamadı.',
+        };
+        audioReport.textContent = says[how] || String(how);
+        audioReport.className = how === 'mp3' || how === 'slow-mp3' ? 'hint right' : 'hint warn';
+      },
+    }),
+  );
+  const fb = fallbackStatus();
+  audioBox.appendChild(
+    el('p', { class: 'hint' },
+      `Kayıt yoksa yedek: ${fb.label}.`,
+      fb.ok ? '' : ' Kayıtlı dosyalar olmadan o satırlar sessiz kalır — yanlış telaffuz öğretmemek için.'),
+  );
+  root.appendChild(audioBox);
 
   /* -------------------------------------------------------------- arabic -- */
   root.appendChild(

@@ -126,10 +126,15 @@ for (const { entry, data } of lessons) {
 
     test(`${where}: the dialogue uses two voices, as §6 asks`, () => {
       const voices = new Set(data.dialogue.lines.map((l) => l.voice));
-      assert.ok(voices.size >= 1);
+      const speakers = new Set(data.dialogue.lines.map((l) => l.speaker));
       for (const line of data.dialogue.lines) {
-        assert.ok(['m', 'f'].includes(line.voice), `bad voice: ${line.voice}`);
+        assert.ok(['m', 'm2', 'f'].includes(line.voice), `bad voice: ${line.voice}`);
         assert.ok(line.speaker && line.tr && line.en);
+      }
+      // Two people must not share a voice, or the dialogue sounds like one
+      // person answering himself.
+      if (speakers.size > 1) {
+        assert.ok(voices.size >= 2, `${where}: ${speakers.size} speakers share one voice`);
       }
     });
 

@@ -8,6 +8,7 @@ import { selectDue, review as reviewCard, isDue, isMastered, GRADE } from '../sr
 import { vocabThrough } from '../content.js';
 import { trLower } from '../turkish.js';
 import { dayKey } from '../clock.js';
+import { lineAudio } from '../audiokey.js';
 
 export function renderReview({ session, player, todayKey = dayKey(), go }) {
   const root = el('div', { class: 'screen review' });
@@ -75,7 +76,12 @@ async function startDrill(mount, { session, player, todayKey, onlyDue }) {
     if (v) {
       back.appendChild(el('p', { class: 'gloss' }, v.en));
       if (session.state.settings.showArabic && v.ar) back.appendChild(el('p', { class: 'ar', dir: 'rtl', lang: 'ar' }, v.ar));
-      if (v.example) back.appendChild(el('p', { class: 'example' }, v.example.tr));
+      if (v.example) {
+        back.appendChild(
+          el('p', { class: 'example' }, v.example.tr, ' ',
+            button('🔊', { class: 'btn audio', onclick: () => player?.play(lineAudio(v.example.tr), v.example.tr) })),
+        );
+      }
     } else {
       back.appendChild(el('p', { class: 'gloss' }, card.kind === 'grammar' ? 'Dil bilgisi noktası' : card.ref || ''));
     }

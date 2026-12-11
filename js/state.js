@@ -7,7 +7,7 @@ import { currentDay as deriveCurrentDay, computeStreak } from './progress.js';
 
 export const SCHEMA_VERSION = 1;
 export const STATE_KEY = 'state';
-export const APP_VERSION = '0.2.0';
+export const APP_VERSION = '0.2.1';
 
 export function defaultSettings() {
   return {

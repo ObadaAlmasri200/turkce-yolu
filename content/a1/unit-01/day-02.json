@@ -208,7 +208,7 @@
     "lines": [
       {
         "speaker": "Satıcı",
-        "voice": "m",
+        "voice": "m2",
         "tr": "Buyurun, hoş geldiniz.",
         "en": "Welcome, how can I help?"
       },
@@ -220,7 +220,7 @@
       },
       {
         "speaker": "Satıcı",
-        "voice": "m",
+        "voice": "m2",
         "tr": "Hangi renk? Mavi, siyah, kırmızı...",
         "en": "Which colour? Blue, black, red..."
       },
@@ -232,7 +232,7 @@
       },
       {
         "speaker": "Satıcı",
-        "voice": "m",
+        "voice": "m2",
         "tr": "Üç mavi kalem. Buyurun.",
         "en": "Three blue pens. Here you are."
       },

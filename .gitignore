@@ -40,3 +40,7 @@ desktop.ini
 
 # The frequency list is a build input, not app content.
 tools/tr_50k.txt
+
+# The TTS virtual environment. Recreate it with:
+#   python -m venv .venv && .venv/Scripts/python -m pip install edge-tts
+.venv/

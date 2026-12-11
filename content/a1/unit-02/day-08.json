@@ -209,7 +209,7 @@
     "lines": [
       {
         "speaker": "Fırıncı",
-        "voice": "m",
+        "voice": "m2",
         "tr": "Günaydın, hoş geldiniz!",
         "en": "Good morning, welcome!"
       },
@@ -221,7 +221,7 @@
       },
       {
         "speaker": "Fırıncı",
-        "voice": "m",
+        "voice": "m2",
         "tr": "Buyurun, ne istiyorsunuz?",
         "en": "Please, what would you like?"
       },
@@ -233,7 +233,7 @@
       },
       {
         "speaker": "Fırıncı",
-        "voice": "m",
+        "voice": "m2",
         "tr": "Buyurun. Afiyet olsun.",
         "en": "Here you are. Enjoy."
       },
@@ -245,7 +245,7 @@
       },
       {
         "speaker": "Fırıncı",
-        "voice": "m",
+        "voice": "m2",
         "tr": "Güle güle!",
         "en": "Goodbye!"
       }

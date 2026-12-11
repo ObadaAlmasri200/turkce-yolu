@@ -13,6 +13,7 @@ import { blocksForLesson, blocksForTest, countItems, normalizeCursor, vocabCardI
 import { newCard, review as reviewCard, registerFailure, GRADE } from './srs.js';
 import { completeLesson, completeNonLesson, unitOfDay } from './progress.js';
 import { dayKey, now } from './clock.js';
+import { lineAudio, speechText } from './audiokey.js';
 
 export function createLessonPlayer(opts) {
   const { mount, session, lesson, plan, player, onFinish, vocabPool = [] } = opts;
@@ -239,8 +240,32 @@ export function createLessonPlayer(opts) {
 
 /* ----------------------------------------------------------- item renders -- */
 
+/**
+ * A speaker button. Returns null when the line has no recording and nothing a
+ * voice should say — the alphabet table's "c = ج", for instance — so no dead
+ * button is drawn.
+ */
 function audioButton(player, src, text, label = '🔊') {
-  return button(label, { class: 'btn audio', onclick: () => player?.play(src, text) });
+  const path = src || lineAudio(text);
+  // No recording AND nothing a voice should say: draw nothing at all.
+  if (!path && (!text || speechText(text) === null)) return null;
+  const b = button(label, {
+    class: 'btn audio',
+    'aria-label': `Dinle: ${text || ''}`,
+    onclick: async () => {
+      const how = await player?.play(path, text);
+      if (how === 'no-turkish-voice' || how === 'none') {
+        b.classList.add('silent');
+        b.title = 'Bu satır için ses dosyası yok ve cihazda Türkçe ses bulunamadı.';
+      }
+    },
+  });
+  return b;
+}
+
+/** The speaker button for a dialogue line, in that line's own voice. */
+function lineAudioButton(player, line, label = '🔊') {
+  return audioButton(player, line.audio || lineAudio(line.tr, line.voice || 'f'), line.tr, label);
 }
 
 /** A due review card: show the Turkish, reveal, then self-grade (SM-2). */
@@ -356,8 +381,9 @@ function renderDialogue(item, ctx) {
         class: 'btn primary big',
         onclick: async () => {
           for (const line of d.lines) {
+            // Sequential on purpose: two voices taking turns, not a chorus.
             // eslint-disable-next-line no-await-in-loop
-            await ctx.player?.play(line.audio, line.tr);
+            await ctx.player?.play(line.audio || lineAudio(line.tr, line.voice || 'f'), line.tr);
           }
         },
       }),
@@ -369,7 +395,7 @@ function renderDialogue(item, ctx) {
       list.appendChild(
         el('div', { class: `line ${line.voice === 'f' ? 'v-f' : 'v-m'}` },
           el('p', { class: 'speaker' }, line.speaker),
-          el('p', { class: 'tr' }, line.tr, ' ', audioButton(ctx.player, line.audio, line.tr)),
+          el('p', { class: 'tr' }, line.tr, ' ', lineAudioButton(ctx.player, line)),
           el('p', { class: 'en' }, line.en)),
       );
     }
@@ -391,7 +417,7 @@ function renderRecap(item, ctx) {
   if (r.cards && r.cards.length) {
     const chips = el('div', { class: 'chips' });
     for (const word of r.cards) {
-      chips.appendChild(button(word, { class: 'btn chip', onclick: () => ctx.player?.play(null, word) }));
+      chips.appendChild(button(word, { class: 'btn chip', onclick: () => ctx.player?.play(lineAudio(word), word) }));
     }
     root.appendChild(el('p', { class: 'hint' }, 'Hepsini sesli okuyun:'));
     root.appendChild(chips);
@@ -409,13 +435,16 @@ function renderSpeak(item, ctx) {
   root.appendChild(el('p', { class: 'example-en' }, item.line.en));
   root.appendChild(
     el('div', { class: 'row' },
-      button('🔊 Dinle', { class: 'btn primary', onclick: () => ctx.player?.play(item.line.audio, item.line.tr) }),
+      button('🔊 Dinle', {
+        class: 'btn primary',
+        onclick: () => ctx.player?.play(item.line.audio || lineAudio(item.line.tr), item.line.tr),
+      }),
       button('🐢 0.75×', {
         class: 'btn ghost',
         onclick: async () => {
           const was = ctx.player?.speed ?? 1;
           ctx.player?.setSpeed(0.75);
-          await ctx.player?.play(item.line.audio, item.line.tr);
+          await ctx.player?.play(item.line.audio || lineAudio(item.line.tr), item.line.tr);
           ctx.player?.setSpeed(was);
         },
       })),

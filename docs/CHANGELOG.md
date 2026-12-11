@@ -1,5 +1,42 @@
 # CHANGELOG.md — Türkçe Yolu
 
+## 2026-12-12 (later) — v0.2.1: real Turkish audio
+
+The `speechSynthesis` fallback was reading Turkish with whatever voice the
+device had. On a machine with no Turkish voice installed — which is most of
+them, and this one — that means English phonetics applied to Turkish spelling:
+no Turkish pronunciation at all, and robotic with it. Fixed by doing step 4's
+audio work now.
+
+- **`tools/make_audio.py`** generates every spoken line with Microsoft's two
+  Turkish neural voices via edge-tts, as §4 asks. 782 files, 12.7 MB, covering
+  every word, example sentence, grammar example, dialogue line, shadowing line
+  and recap card in days 1–14. `--day`, `--force`, `--list` and `--prune`.
+- **Two speakers, two voices.** Three dialogues had two men both voiced by
+  Ahmet, so a conversation sounded like one person answering himself. Added a
+  third voice key, `m2`: Ahmet at −14 Hz and −5%, which reads as an older,
+  heavier man. The content keeps its male baker and male bus neighbour rather
+  than being rewritten around a TTS limitation. The content validator now
+  fails a dialogue whose speakers share a voice.
+- **0.75× is a real recording**, not `playbackRate`. Every line has a `.slow.mp3`
+  twin generated at −22%. Slowing an MP3 down smears the consonants exactly
+  where a learner is listening hardest; genuinely slower speech does not.
+- **`js/audiokey.js`** derives the file name for any line from its text, and
+  `tools/make_audio.py` mirrors it. A test walks the real content and asserts
+  every path the app will ask for exists on disk, which is what catches the two
+  halves drifting apart.
+- **Notation is never spoken.** `speechText()` refuses lines like the alphabet
+  table's `c = ج`, and turns `ev → evde` into "ev, evde" so the progression is
+  audible. Lines with nothing to say draw no speaker button at all.
+- **The fallback refuses to mislead.** With no recording and no Turkish voice
+  on the device, the app stays silent and says so, rather than teaching the
+  wrong sounds. An empty `getVoices()` is still treated as "worth trying",
+  since §4 warns iOS populates it late.
+- Settings now reports what actually happened on the test button: recorded
+  voice, slow recording, device voice, or silent.
+
+19 new tests, 324 in total, all green.
+
 ## 2026-12-12 — v0.2.0: app engine, lesson player, tests
 
 **Build order steps 2 and 3 (CLAUDE.md §11): app engine, lesson player, Home/Progress, and the test suite.**

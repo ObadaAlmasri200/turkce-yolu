@@ -327,3 +327,6 @@ p { margin: 0 0 .6rem; }
   .body { max-width: 620px; margin: 0 auto; }
   .tabs { max-width: 620px; margin: 0 auto; }
 }
+
+/* A speaker button that found neither a recording nor a Turkish voice. */
+.btn.audio.silent { opacity: .4; border-style: dashed; }

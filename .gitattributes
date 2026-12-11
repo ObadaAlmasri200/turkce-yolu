@@ -1,0 +1,10 @@
+# Normalise all text to LF in the repository. Keeps diffs clean and matches
+# what a static site expects when served from GitHub Pages.
+* text=auto eol=lf
+
+# Binary assets the app ships for offline use
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

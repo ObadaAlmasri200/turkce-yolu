@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------------
+# Copyrighted source material — MUST NOT be committed.
+#
+# These are © Türkiye Maarif Vakfı, "bütün hakları saklıdır" (all rights
+# reserved). CLAUDE.md §3 allows us to follow their theme and grammar order
+# only. This repository is destined for GitHub Pages (CLAUDE.md §11 step 5),
+# and anything committed here becomes publicly downloadable, so the books
+# stay out of git entirely. The files remain untouched on disk.
+# ---------------------------------------------------------------------------
+*.pdf
+
+# Large source datasets, downloaded on the laptop at build time and filtered
+# down before anything ships to the phone. See docs/RESEARCH.md §2.
+/data/raw/
+*.jsonl
+*.tsv
+*.tsv.bz2
+*.tar.bz2
+
+# Audio build scratch (the finished MP3s under /content/ DO get committed —
+# the app must work offline)
+/tools/.cache/
+/tools/voices/
+*.onnx
+*.onnx.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

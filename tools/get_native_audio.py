@@ -144,7 +144,7 @@ SELECT ?record ?word ?file WHERE {
             "record": r["record"]["value"].rsplit("/", 1)[-1],
         })
     CACHE.mkdir(parents=True, exist_ok=True)
-    INDEX.write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    INDEX.write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8", newline="\n")
     print("  %d recordings, %d distinct words" % (len(rows), len(index)))
     return index
 
@@ -406,7 +406,7 @@ def main():
 
     CREDITS.parent.mkdir(parents=True, exist_ok=True)
     CREDITS.write_text(json.dumps(credits, ensure_ascii=False, indent=2) + "\n",
-                       encoding="utf-8")
+                       encoding="utf-8", newline="\n")
 
     print("\nmade %d, kept %d, refused %d, failed %d" % (made, skipped, refused, failed))
     for p in problems[:20]:

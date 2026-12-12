@@ -338,3 +338,11 @@ p { margin: 0 0 .6rem; }
 .credit-list { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .85rem; line-height: 1.7; }
 .credit-list li { color: var(--muted); }
 .credit-list b { color: var(--text); font-weight: 600; }
+
+/* Offline download progress, and the update banner. */
+.banner.update { background: var(--tint, #fff4f4); border-left: 3px solid #E30A17; }
+.barwrap { margin: .6rem 0; height: 8px; border-radius: 4px; background: rgba(127,127,127,.25); overflow: hidden; }
+.barwrap.hidden { display: none; }
+.barwrap .bar { height: 100%; }
+.barwrap i { display: block; height: 100%; background: #E30A17; transition: width .2s linear; }
+.card.offline .row { gap: .5rem; flex-wrap: wrap; }

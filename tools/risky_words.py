@@ -139,7 +139,7 @@ def main():
 
     if args.write:
         dest = ROOT / "docs" / "AUDIO-CHECK.md"
-        dest.write_text(text, encoding="utf-8")
+        dest.write_text(text, encoding="utf-8", newline="\n")
         print("wrote docs/AUDIO-CHECK.md — %d line(s) to check" % total)
     else:
         print(text)

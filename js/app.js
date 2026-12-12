@@ -19,6 +19,7 @@ import { renderDebug, versionTapper } from './debug.js';
 import { buildCheck, buildPopQuiz, buildPlacement, daysOfUnit } from './quizgen.js';
 import { dayKey, dayDiff } from './clock.js';
 import { unitOfDay } from './progress.js';
+import { startOffline, warmAhead } from './offline.js';
 
 const TABS = [
   { route: 'home', label: 'Ana sayfa', icon: '🏠' },
@@ -33,6 +34,7 @@ let mount;
 let index;
 let route = 'home';
 let params = {};
+let applyPendingUpdate = null;
 
 export async function boot(rootNode) {
   mount = rootNode;
@@ -58,6 +60,15 @@ export async function boot(rootNode) {
     );
     return;
   }
+
+  // §4: offline, with an "update available, tap to reload" banner. Registered
+  // after the content loads so a broken worker can never stop the app opening.
+  startOffline({
+    onUpdateReady: (apply) => {
+      applyPendingUpdate = apply;
+      if (route === 'home') go('home');     // redraw so the banner appears
+    },
+  }).then(() => warmAhead(session.state.currentDay)).catch(() => {});
 
   window.addEventListener('pagehide', () => { session.flush().catch(() => {}); });
   document.addEventListener('visibilitychange', () => {
@@ -111,6 +122,7 @@ async function render() {
 
   switch (route) {
     case 'home':
+      body.appendChild(updateBannerIfPending());
       body.appendChild(installBannerIfNeeded());
       body.appendChild(backupPromptIfDue(todayKey));
       body.appendChild(await maybePopQuizBanner());
@@ -261,6 +273,26 @@ function tabBar() {
     );
   }
   return nav;
+}
+
+/**
+ * §4: "show an 'Update available, tap to reload' banner when a new version is
+ * deployed". Tapping hands over to the waiting worker; the reload follows from
+ * the controllerchange event, so the page and its assets always come from one
+ * build.
+ */
+function updateBannerIfPending() {
+  if (!applyPendingUpdate) return el('span');
+  return el('div', { class: 'banner update' },
+    el('p', null, el('b', null, 'Güncelleme hazır.'), ' Yenilemek için dokunun.'),
+    button('Yenile', {
+      class: 'btn small primary',
+      onclick: () => {
+        const apply = applyPendingUpdate;
+        applyPendingUpdate = null;
+        apply();
+      },
+    }));
 }
 
 /**

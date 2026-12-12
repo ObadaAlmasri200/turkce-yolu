@@ -8,6 +8,7 @@ import { el, clear, button } from '../ui.js';
 import { exportBackup, parseBackup, blankState, APP_VERSION, SCHEMA_VERSION } from '../state.js';
 import { storageEstimate, requestPersistence } from '../store.js';
 import { fallbackStatus } from '../audio.js';
+import { cacheStatus, downloadDays, megabytes, checkForUpdate, onSlowConnection } from '../offline.js';
 import { lineAudio } from '../audiokey.js';
 import { dayKey } from '../clock.js';
 
@@ -100,6 +101,9 @@ export function renderSettings({ session, player, go, onVersionTap, todayKey = d
   const lastDone = (s.sessionDates || []).slice(-1)[0] || '—';
   backupBox.appendChild(el('p', { class: 'hint' }, `Son çalışma: ${lastDone} · son yedek hatırlatması: ${s.settings.lastBackupPrompt || '—'}`));
   root.appendChild(backupBox);
+
+  /* ------------------------------------------------------------- offline -- */
+  root.appendChild(renderOfflineCard());
 
   /* ------------------------------------------------------------- storage -- */
   const storageBox = el('section', { class: 'card' });
@@ -251,6 +255,89 @@ export function renderCredits() {
       rows.flatMap(([k, v]) => [el('dt', null, k), el('dd', null, v)])),
     audio,
     el('p', { class: 'hint' }, 'Tam liste: docs/RESEARCH.md'));
+}
+
+/**
+ * Offline downloads.
+ *
+ * §2.1 wants the app to work fully offline, and §4 wants the total size kept
+ * reasonable with each level loading lazily. The service worker resolves that
+ * by caching the shell and Day 1 up front and each lesson as it is studied;
+ * this card is the deliberate "pull the lot down now" for the evening before a
+ * trip, with the size stated so the decision is his.
+ */
+function renderOfflineCard() {
+  const box = el('section', { class: 'card offline' });
+  box.appendChild(el('h2', null, 'Çevrimdışı kullanım'));
+  const line = el('p', { class: 'hint' }, 'Kontrol ediliyor…');
+  box.appendChild(line);
+
+  const bar = el('div', { class: 'bar' }, el('i', { style: 'width:0%' }));
+  const barWrap = el('div', { class: 'barwrap hidden' }, bar);
+  box.appendChild(barWrap);
+
+  const row = el('div', { class: 'row' });
+  box.appendChild(row);
+
+  if (!navigator.serviceWorker) {
+    line.textContent = 'Bu tarayıcı çevrimdışı çalışmayı desteklemiyor.';
+    return box;
+  }
+
+  const describe = (status) => {
+    const held = status.days.filter((d) => d.held === d.total).length;
+    const partial = status.days.filter((d) => d.held > 0 && d.held < d.total).length;
+    const total = status.days.length;
+    line.textContent =
+      `${held}/${total} gün tamamen indirildi` +
+      (partial ? `, ${partial} gün kısmen` : '') +
+      ` — toplam ${megabytes(status.bytes.total)}. Sürüm ${status.version} (${status.build}).`;
+    line.className = held === total ? 'hint right' : 'hint';
+  };
+
+  const refresh = () => cacheStatus().then(describe).catch(() => {
+    line.textContent = 'Servis çalışanı henüz devralmadı. Sayfayı bir kez yenileyin.';
+  });
+
+  const download = button('Tüm dersleri indir', {
+    class: 'btn primary',
+    onclick: async () => {
+      download.disabled = true;
+      barWrap.classList.remove('hidden');
+      const slow = onSlowConnection();
+      line.textContent = slow
+        ? 'Bağlantı yavaş görünüyor; indirme uzun sürebilir.'
+        : 'İndiriliyor…';
+      try {
+        await downloadDays(null, ({ done, total }) => {
+          if (!total) return;
+          bar.firstChild.setAttribute('style', `width:${Math.round((done / total) * 100)}%`);
+          line.textContent = `İndiriliyor… ${done}/${total} dosya`;
+        });
+        await refresh();
+      } catch (err) {
+        line.textContent = `İndirme tamamlanamadı: ${err.message}`;
+        line.className = 'hint warn';
+      } finally {
+        download.disabled = false;
+        barWrap.classList.add('hidden');
+      }
+    },
+  });
+  row.appendChild(download);
+
+  row.appendChild(button('Güncelleme ara', {
+    class: 'btn ghost',
+    onclick: async () => {
+      const waiting = await checkForUpdate();
+      line.textContent = waiting
+        ? 'Güncelleme hazır — ana sayfadaki bandı kullanın.'
+        : 'Zaten en son sürümdesiniz.';
+    },
+  }));
+
+  refresh();
+  return box;
 }
 
 /**

@@ -1,5 +1,56 @@
 # CHANGELOG.md — Türkçe Yolu
 
+## 2026-12-12 (fourth pass) — v0.4.0: offline
+
+Step 4 of the build order, minus the audio script which landed earlier.
+
+- **`sw.js`** caches the app shell and Day 1 on install (~1.3 MB), every lesson
+  as it is studied, and the next day quietly in the background. §4 asks for all
+  content and audio to be cached *and* for the total to stay reasonable with
+  lazy loading; at ~17.6 MB those pull against each other, so the resolution is
+  a small install, caching as he goes, and an explicit **"Tüm dersleri indir"**
+  in Settings with the size shown, for the evening before a trip.
+- **`tools/make_cache_manifest.py`** writes `sw-manifest.js`: the file list,
+  grouped by lesson day, and a **build id that is a SHA-256 of every file's
+  bytes**. A service worker only reinstalls when its script — or a script it
+  imports — changes byte for byte, so hashing the content is what makes a new
+  version actually reach the phone. A hand-bumped number would eventually be
+  forgotten, leaving a stale app with no banner and no way to tell.
+- **Update banner**, as §4 requires. Verified end to end in Chrome: a new build
+  installs and waits while the old one keeps serving, the banner appears by
+  itself, tapping it hands over, the page reloads, and the old build's cache is
+  deleted — one cache left, 147 entries, no waiting worker.
+- **Offline verified by killing the server**, not by trusting the code: with
+  `http.server` stopped, the app opened, Day 1's JSON loaded, and the word, its
+  slow twin, the example sentence and a dialogue line all played from cache. A
+  day that was never cached returns a clean 504 instead of hanging.
+- `addAll` caches one file at a time rather than `cache.addAll`, which rejects
+  the whole batch if any single request fails — 50 audio files on a flaky
+  connection would otherwise cache nothing at all.
+- **Two caches, not one.** The shell is versioned and replaced on every build;
+  the lessons are not. A single versioned cache would have meant that shipping
+  a one-line code fix threw away the whole 17.6 MB download and left him
+  without his offline lessons until he noticed and tapped again — on Cairo
+  mobile data that is a real cost. So the media cache is unversioned, and a new
+  build migrates it, refetching only the files whose hash actually changed.
+  Measured against the dev server's own request log: an update that touches one
+  line of JavaScript now costs **330 KB over 35 requests, with zero audio
+  refetched**, where before it cost all 17.6 MB.
+
+Two things found along the way:
+
+- **41 text files were CRLF in the working tree** — my own edits had been
+  writing Windows line endings all session. `.gitattributes` stores LF, so the
+  bytes I was hashing locally were not the bytes GitHub Pages would serve, and
+  the build id would not have matched the deploy. All normalised to LF.
+- The built-in browser pane refuses to register a service worker at all (even
+  an empty one), so this had to be verified in real Chrome. Worth remembering
+  next time offline behaviour needs checking.
+
+366 tests. The new ones check the manifest against the same path helpers the
+app uses, so a file the app plays can never be missing from the cache, and
+recompute the build hash so a stale manifest fails the suite.
+
 ## 2026-12-12 (third pass) — v0.3.0: audio that sounds like a speaker
 
 Obada compared the native Lingua Libre recordings against the neural voice and

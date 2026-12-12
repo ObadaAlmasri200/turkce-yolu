@@ -1,5 +1,28 @@
 # CHANGELOG.md — Türkçe Yolu
 
+## 2026-12-12 (fifth pass) - ready to deploy
+
+Step 5 prepared, up to the point where it needs a GitHub repository to exist.
+
+- **`docs/DEPLOY.md`**, with the subpath case verified rather than assumed. A
+  Pages project site serves from a subdirectory, which is where relative paths
+  and service-worker scopes usually break; the app was served under
+  `/turkce-yolu/` and the worker scoped correctly, the cached URLs came back
+  correctly prefixed, and with that server killed it still opened and played
+  Day 1's audio.
+- **History rewritten to the `@users.noreply.github.com` address.** Pages is
+  free only for public repositories, and GitHub shows commit author emails on
+  public ones, so the six commits would have published a personal address
+  permanently. Tested on a throwaway clone first; the real run left the tree
+  hash byte-identical, so not one file changed. The original history is kept
+  locally at `refs/original` and is not pushed.
+- **Caught my own leak:** the first draft of DEPLOY.md quoted the personal
+  address in its own warning about publishing it, in a tracked file. Removed,
+  and the commit amended so it never existed in history.
+- Confirmed what a public repository would and would not contain: 838 files,
+  23.4 MB, of which 19 MB is audio. The Maarif books are all-rights-reserved
+  and `.gitignore` keeps every PDF out of git; `git ls-files` lists none.
+
 ## 2026-12-12 (fourth pass) — v0.4.0: offline
 
 Step 4 of the build order, minus the audio script which landed earlier.

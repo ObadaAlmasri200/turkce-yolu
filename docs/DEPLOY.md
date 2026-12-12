@@ -32,13 +32,16 @@ Verified afterwards: every commit reachable from `main` carries only that
 address, and the tree hash is byte-identical to before the rewrite, so not one
 file changed.
 
-The original history is kept locally at `refs/original/refs/heads/main` as a
-safety net. `git push -u origin main` does **not** send it — only `refs/heads/*`
-goes. Once the push has gone well, drop it:
+`filter-branch` kept the original history locally at
+`refs/original/refs/heads/main` as a safety net, and `git push` sends only
+`refs/heads/*`, so it was never published. Once the push was verified it was
+dropped, with the reflog expired and the objects pruned — so the old address is
+no longer anywhere in this repository, local or remote. Checked afterwards:
+`git log --all` reports one email and it is the noreply one, no commit contains
+the old address, and `git fsck` finds nothing dangling.
 
-```powershell
-git update-ref -d refs/original/refs/heads/main; if ($?) { git reflog expire --expire=now --all; git gc --prune=now }
-```
+Nothing to run here; this is recorded so the history rewrite is not a mystery
+later.
 
 Two settings worth turning on yourself, at **GitHub → Settings → Emails**
 (changing account settings is yours to do, not mine):
@@ -54,8 +57,8 @@ the link can read the code and the lessons. For this app that is fine — every
 line of content is original or properly licensed (see `docs/RESEARCH.md` and
 the Credits screen) — but it is a decision, not a detail.
 
-What would be published: 837 files, 23 MB, of which 19 MB is the audio.
-What would **not**: the Maarif Türkçe PDFs and the other source books. They are
+What is published: 838 files, 23 MB, of which 19 MB is the audio.
+What is **not**: the Maarif Türkçe PDFs and the other source books. They are
 all-rights-reserved and `.gitignore` keeps them out of git entirely, which is
 why the first line of that file is a copyright warning. Nothing from them has
 ever been committed — verified: `git ls-files` lists no PDF.

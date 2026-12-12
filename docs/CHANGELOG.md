@@ -1,5 +1,44 @@
 # CHANGELOG.md — Türkçe Yolu
 
+## 2026-12-12 (sixth pass) - live on GitHub Pages
+
+Build order step 5 is done: the app is deployed and verified on the real URL.
+
+**https://ObadaAlmasri200.github.io/turkce-yolu/**
+
+- Repository `ObadaAlmasri200/turkce-yolu`, public (Pages is free only for public
+  repositories). 838 files, 23 MB. No source PDF has ever been committed - verified,
+  `git ls-files` lists none, which is what the first line of `.gitignore` is for.
+- Pages serves `main` at `/ (root)`. No workflow: there is no build step, and
+  `.nojekyll` stops Jekyll dropping anything beginning with an underscore.
+
+**Verified against the live site, not assumed**
+
+- Every deployed file's SHA-256 matches the hash the manifest recorded locally -
+  checked across HTML, JS, CSS, JSON, PNG and MP3. This is what the CRLF normalisation
+  of the fifth pass was for: had the bytes differed, the worker would have treated the
+  whole 17.6 MB as changed on first install.
+- The service worker registers at scope `/turkce-yolu/`, activates and takes control.
+  Shell cache `turkce-yolu-shell-208b3b072899` holds 33/33; `turkce-yolu-media` holds
+  Day 1 at 53/53, plus Day 2 pulled in quietly by the warm-ahead.
+- `start_url` and `scope` are relative, so they resolve to `/turkce-yolu/` rather than
+  the domain root - the specific thing that breaks Add to Home Screen on a project site.
+  All three manifest icons and the 180x180 apple-touch-icon return 200.
+- Cached audio was read back out of the cache and checked for real MP3 frame bytes.
+
+**A false alarm worth recording.** The in-app browser pane refused to register the
+worker ("An unknown error occurred when fetching the script") while `sw.js` and
+`sw-manifest.js` both fetched fine at 200 with the right MIME type. That was the pane's
+own sandbox: the same URL in ordinary Chrome registers and caches correctly. Nothing
+was changed in response to it.
+
+**Privacy.** The six commits now carry only `305440490+ObadaAlmasri200@users.noreply.github.com`.
+The rewrite left the tree hash byte-identical, so not one file changed. The pre-rewrite
+history survives only locally at `refs/original/refs/heads/main`; `git push` sends only
+`refs/heads/*`, so it was never published.
+
+**Next** - CLAUDE.md §11 step 6: the rest of A1, then the A1 level exam, then A2, then B1.
+
 ## 2026-12-12 (fifth pass) - ready to deploy
 
 Step 5 prepared, up to the point where it needs a GitHub repository to exist.

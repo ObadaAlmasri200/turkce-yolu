@@ -107,7 +107,11 @@
       "audio": "audio/a1/hos-bulduk.mp3",
       "example": {
         "tr": "— Hoş geldiniz! — Hoş bulduk.",
-        "en": "— Welcome! — Thank you (lit. we found it pleasant)."
+        "en": "— Welcome! — Thank you (lit. we found it pleasant).",
+        "voices": [
+          "f",
+          "m"
+        ]
       },
       "source": "original",
       "arabicOrigin": false,
@@ -161,7 +165,11 @@
       "audio": "audio/a1/gule-gule.mp3",
       "example": {
         "tr": "— Hoşça kalın! — Güle güle!",
-        "en": "— Goodbye! — Goodbye!"
+        "en": "— Goodbye! — Goodbye!",
+        "voices": [
+          "m",
+          "f"
+        ]
       },
       "source": "original",
       "arabicOrigin": false,
@@ -179,12 +187,20 @@
       {
         "tr": "— Hoş geldiniz! — Hoş bulduk.",
         "en": "— Welcome! — (fixed reply)",
-        "note": "Arrival pair."
+        "note": "Arrival pair.",
+        "voices": [
+          "f",
+          "m"
+        ]
       },
       {
         "tr": "— Hoşça kalın! — Güle güle!",
         "en": "— Goodbye! — Goodbye!",
-        "note": "Departure pair. Leaver first."
+        "note": "Departure pair. Leaver first.",
+        "voices": [
+          "m",
+          "f"
+        ]
       },
       {
         "tr": "İyi günler, yarın görüşürüz.",

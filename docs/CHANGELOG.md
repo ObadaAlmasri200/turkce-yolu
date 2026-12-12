@@ -1,5 +1,60 @@
 # CHANGELOG.md — Türkçe Yolu
 
+## 2026-12-12 (third pass) — v0.3.0: audio that sounds like a speaker
+
+Obada compared the native Lingua Libre recordings against the neural voice and
+chose the neural voice: the human recordings "sound very far", being room
+recordings at inconsistent distances, and 87 of the 92 available words came
+from one speaker. **Decision: neural TTS for the whole app.** The fetcher is
+kept and works, but is not part of the build. CLAUDE.md §4 records this.
+
+He also asked for the audio to be phrased the way a Turkish speaker phrases it.
+The endpoint accepts **no SSML** — verified by measurement: a `<break>` tag is
+read aloud, and a longer number inside it makes the file longer. So phrasing
+comes from the text and the voice choice, and these are now the rules:
+
+- **One line, two speakers → two voices.** A written exchange such as
+  `— Hoş geldiniz! — Hoş bulduk.` is synthesised as separate turns, each in its
+  own voice, joined by a 0.40 s gap (0.65 s on the slow file). Who speaks first
+  is declared in the content (`voices: ["f","m"]`) because it is a meaning
+  decision: Obada is the one arriving in *hoş bulduk* and the one leaving in
+  *hoşça kalın*, and alternating blindly would have put him in a woman's voice
+  half the time. A test fails any new exchange that does not say who speaks.
+- **Never splice inside a sentence.** Separate clauses get separate falling
+  contours and the result sounds like a list read aloud. One sentence, one
+  synthesis. Pauses come from punctuation — measured at ≈0.17 s for a comma and
+  ≈1.2 s for a full stop.
+- **Punctuation is prosody.** Vocatives now take their comma — `Merhaba, Ayşe.`,
+  `Günaydın, Fatma Hanım.` — which is both correct per TDK and exactly where a
+  speaker breathes.
+- **A word alone is said more deliberately** than the same word inside a
+  sentence, so isolated vocabulary and recap cards are generated at −8%.
+- **Letter names, not letter noises.** The alphabet lesson's bare `ğ` is spoken
+  "yumuşak ge", as a teacher says it. Vowels are left as themselves, since a
+  vowel's name is its sound.
+- **Syllable hyphens are visual only.** `Şu-ra-da` is spoken "Şurada"; a hyphen
+  between two capitalised words becomes a pause instead, so `Türk-Arap` does not
+  turn into one invented word.
+- **Everything levelled to −16 LUFS.** The synthetic files ranged from −18.8 to
+  −16.3, so the volume jumped between a word and its example sentence.
+
+Two bugs of mine, both found by measuring rather than assuming:
+
+- The silence trim ran at −45 dB, which is *above* the level of a quiet Turkish
+  fricative. It cut "harf" from 0.80 s to 0.30 s, removing the /h/ and the /f/ —
+  a file that sounds fine until you realise it is teaching the wrong word. Now
+  −60 dB keeping 0.12 s, with a guard that re-converts untrimmed if a trim would
+  remove more than 30% of a word, and a test that fails anything under 0.3 s.
+- `ffmpeg` cannot infer a container from a `.part` extension, so the four
+  spliced exchanges failed silently into the log. The concat step now passes
+  `-f mp3`.
+
+And one piece of etiquette I got wrong: the first fetch fired 92 requests at
+Wikimedia with no delay and earned an HTTP 429 with a ten-minute `Retry-After`.
+Worse, a `Retry-After: 1` sent it straight back into the limit every second.
+The fetcher now spaces requests, floors any retry at 15 s, widens the gap for
+the rest of the run after any 429, and resumes where it stopped.
+
 ## 2026-12-12 (later) — v0.2.1: real Turkish audio
 
 The `speechSynthesis` fallback was reading Turkish with whatever voice the

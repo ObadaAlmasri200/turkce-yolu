@@ -330,3 +330,11 @@ p { margin: 0 0 .6rem; }
 
 /* A speaker button that found neither a recording nor a Turkish voice. */
 .btn.audio.silent { opacity: .4; border-style: dashed; }
+
+/* Per-file attribution for the native-speaker recordings. */
+.audio-credits h3 { margin: 1.1rem 0 .35rem; font-size: 1rem; }
+.audio-credits details { margin-top: .5rem; }
+.audio-credits summary { cursor: pointer; padding: .4rem 0; }
+.credit-list { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .85rem; line-height: 1.7; }
+.credit-list li { color: var(--muted); }
+.credit-list b { color: var(--text); font-weight: 600; }

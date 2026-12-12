@@ -27,6 +27,7 @@ line silently falls back to the device voice.
 
 import argparse
 import asyncio
+import subprocess
 import json
 import pathlib
 import re
@@ -93,6 +94,42 @@ def canonical(text):
     return re.sub(r"\s+", " ", str(text)).strip()
 
 
+# Mirrors LETTER_NAMES in js/audiokey.js. A lone consonant is read as its
+# Turkish name by a teacher - "g" with a breve is "yumusak ge" - while the
+# vowels are their own sound and are left alone.
+LETTER_NAMES = {
+    "b": "be", "c": "ce", "ç": "çe", "d": "de", "f": "fe", "g": "ge",
+    "ğ": "yumuşak ge", "h": "he", "j": "je", "k": "ke", "l": "le",
+    "m": "me", "n": "ne", "p": "pe", "r": "re", "s": "se", "ş": "şe",
+    "t": "te", "v": "ve", "y": "ye", "z": "ze",
+}
+
+# A turn change in real conversation, and a little longer when teaching.
+TURN_GAP = 0.40
+TURN_GAP_SLOW = 0.65
+
+# A single vocabulary word said in isolation: a teacher says it a touch more
+# deliberately than the same word inside a sentence. Sentences keep the
+# voice's own pacing, because slowing a whole sentence is what makes TTS
+# sound like an announcement rather than a person.
+WORD_RATE = -8
+
+
+def tr_lower_one(ch):
+    return ch.replace("İ", "i").replace("I", "ı").lower()
+
+
+def unhyphenate(text):
+    """Syllable hyphens are a reading aid, not a pronunciation.
+
+    A hyphen between two capitalised words joins two words, though, so that
+    one becomes a space instead of disappearing.
+    """
+    text = re.sub(r"([A-ZÇĞİÖŞÜ][^\W\d_]*)-(?=[A-ZÇĞİÖŞÜ])", r"\1 ", text,
+                  flags=re.UNICODE)
+    return re.sub(r"(?<=[^\W\d_])-(?=[^\W\d_])", "", text, flags=re.UNICODE)
+
+
 def speech_text(text):
     """What a voice should actually say, or None if the line is notation.
 
@@ -105,10 +142,37 @@ def speech_text(text):
         return None
     if "=" in t:
         return None
-    spoken = re.sub(r"\s+", " ", re.sub(r"\s*(?:→|->|←|<-)\s*", ", ", t)).strip()
+    letter = LETTER_NAMES.get(tr_lower_one(t))
+    if letter:
+        return letter
+    spoken = re.sub(r"\s+", " ",
+                    re.sub(r"\s*(?:→|->|←|<-)\s*", ", ", unhyphenate(t))).strip()
     if not re.search(r"[a-zçğıöşüâîûA-ZÇĞİÖŞÜ]", spoken):
         return None
     return spoken
+
+
+def exchange_turns(text, voices=None):
+    """Split a written exchange into turns. Mirrors exchangeTurns() in JS.
+
+    "- Hos geldiniz! - Hos bulduk." is two people, and one voice reading both
+    halves is what makes a lesson sound like a machine.
+    """
+    t = canonical(text)
+    if not t:
+        return []
+    parts = [x.strip() for x in re.split(r"\s*[—–]\s*", t) if x.strip()]
+    if len(parts) < 2:
+        spoken = speech_text(t)
+        return [] if spoken is None else [
+            {"text": spoken, "voice": (voices or ["f"])[0]}]
+    order = voices if voices else ["f", "m"]
+    turns = []
+    for i, part in enumerate(parts):
+        spoken = speech_text(part)
+        if spoken is not None:
+            turns.append({"text": spoken, "voice": order[i % len(order)]})
+    return turns
 
 
 def line_audio(text, voice="f", slow=False):
@@ -143,20 +207,27 @@ def jobs_for(lesson):
     """Every (path, text, voice) this lesson needs, natural speed only."""
     out = []
 
-    def add(path, text, voice="f", why=""):
-        spoken = speech_text(text)
-        if path and spoken:
-            out.append({"path": path, "text": spoken, "voice": voice, "why": why})
+    def add(path, text, voice="f", why="", voices=None, rate_bias=0):
+        if not path:
+            return
+        turns = exchange_turns(text, voices or ([voice] if voice else None))
+        if not turns:
+            return
+        out.append({"path": path, "text": turns[0]["text"], "turns": turns,
+                    "voice": turns[0]["voice"], "why": why, "rate_bias": rate_bias})
 
     for v in lesson.get("vocab", []):
-        # Vocabulary keeps the readable path written in the content.
-        add(v["audio"], v["tr"], "f", "word")
+        # Vocabulary keeps the readable path written in the content. A word on
+        # its own is said a little more deliberately than one in a sentence.
+        add(v["audio"], v["tr"], "f", "word", rate_bias=WORD_RATE)
         example = v.get("example") or {}
-        add(line_audio(example.get("tr", "")), example.get("tr", ""), "f", "example")
+        add(line_audio(example.get("tr", "")), example.get("tr", ""), "f", "example",
+            voices=example.get("voices"))
 
     grammar = lesson.get("grammar") or {}
     for ex in grammar.get("examples", []):
-        add(line_audio(ex["tr"]), ex["tr"], "f", "grammar example")
+        add(line_audio(ex["tr"]), ex["tr"], "f", "grammar example",
+            voices=ex.get("voices"))
 
     dialogue = lesson.get("dialogue") or {}
     for line in dialogue.get("lines", []):
@@ -165,17 +236,93 @@ def jobs_for(lesson):
 
     speak = lesson.get("speak") or {}
     for line in speak.get("lines", []):
-        add(line_audio(line["tr"]), line["tr"], "f", "shadowing")
+        add(line_audio(line["tr"]), line["tr"], "f", "shadowing",
+            voices=line.get("voices"))
 
     review = lesson.get("review") or {}
     for word in review.get("cards", []):
-        add(line_audio(word), word, "f", "recap card")
+        add(line_audio(word), word, "f", "recap card", rate_bias=WORD_RATE)
 
     for q in lesson.get("test", []):
         # Listening questions carry their own path, like vocabulary does.
         if q.get("type") == "listen" and q.get("audio"):
             add(q["audio"], q.get("text", ""), "f", "listening test")
 
+    return out
+
+
+# Everything the app plays is levelled to the same loudness. Without this the
+# synthetic lines sit anywhere between -19 and -16 LUFS while the native
+# recordings are normalised to -16, so a lesson jumps in volume between a word
+# and its example sentence - very noticeable on a phone at low volume.
+LUFS = "-16"
+TRUE_PEAK = "-1.5"
+
+
+def run_ffmpeg(args):
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + args,
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("ffmpeg: " + r.stderr.strip()[:200])
+
+
+def measure(path):
+    """Integrated loudness and true peak of one file, in LUFS and dBTP."""
+    r = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", str(path),
+         "-af", "loudnorm=I=%s:TP=%s:print_format=json" % (LUFS, TRUE_PEAK),
+         "-f", "null", "-"],
+        capture_output=True, text=True)
+    m = re.search(r"\{[^{}]*input_i[^{}]*\}", r.stdout + r.stderr, re.S)
+    if not m:
+        raise RuntimeError("could not measure loudness")
+    data = json.loads(m.group(0))
+    return float(data["input_i"]), float(data["input_tp"])
+
+
+def normalise(path):
+    """Level one MP3 to exactly LUFS, in place.
+
+    Measure first, then apply a single flat gain. One-pass `loudnorm` is a
+    dynamic normaliser: it only approximates its target, and measured across
+    the library it left a 3.4 dB spread - audible as a jump between a word and
+    its example sentence. A measured gain is exact, and because it is linear it
+    does not squash the dynamics of speech the way a compressor would.
+
+    The gain is capped so the true peak stays under TRUE_PEAK, so a file with
+    loud peaks ends up a little quieter rather than clipped.
+    """
+    loudness, peak = measure(path)
+    gain = float(LUFS) - loudness
+    headroom = float(TRUE_PEAK) - peak
+    gain = min(gain, headroom)
+    tmp = path.with_name(path.name + ".norm.mp3")
+    try:
+        run_ffmpeg(["-i", str(path), "-af", "volume=%.2fdB" % gain,
+                    "-ac", "1", "-ar", "24000", "-b:a", "64k", "-f", "mp3", str(tmp)])
+    except RuntimeError:
+        tmp.unlink(missing_ok=True)
+        raise
+    tmp.replace(path)
+
+
+def native_paths():
+    """Paths now held by native-speaker recordings, which we must not overwrite.
+
+    tools/get_native_audio.py replaces the synthetic word audio with real
+    recordings and records each one in audio/credits.json. Regenerating those
+    paths would silently throw a human voice away, so they are skipped - even
+    under --force. Use get_native_audio.py --revert to hand them back.
+    """
+    credits = ROOT / "audio" / "credits.json"
+    if not credits.exists():
+        return set()
+    files = json.loads(credits.read_text(encoding="utf-8")).get("files", {})
+    out = set()
+    for path in files:
+        out.add(path)
+        if path.endswith(".mp3"):
+            out.add(path[:-4] + ".slow.mp3")
     return out
 
 
@@ -199,32 +346,91 @@ def collect(day_filter=None):
 # --------------------------------------------------------------------------
 
 
+def speak_kwargs(job, turn):
+    """The rate and pitch for one turn of one job."""
+    voice = VOICES[turn["voice"]]
+    extra = job.get("rate_bias", 0)
+    if job.get("slow"):
+        extra += int(SLOW_RATE.rstrip("%"))
+    kwargs = {"pitch": voice["pitch"]}
+    rate = rate_plus(voice["rate"], extra)
+    if rate != "+0%":
+        kwargs["rate"] = rate
+    return voice["id"], kwargs
+
+
+async def say(text, voice_id, kwargs, dest):
+    """One synthesis, with retries. Raises if every attempt fails."""
+    last = None
+    for attempt in range(RETRIES):
+        try:
+            await edge_tts.Communicate(text, voice_id, **kwargs).save(str(dest))
+            if dest.stat().st_size == 0:
+                raise RuntimeError("empty file")
+            return
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            await asyncio.sleep(1.5 * (attempt + 1))
+    raise last
+
+
+def splice(parts, gap, dest):
+    """Join turns with a real silence between them, as speakers hand over."""
+    silence = dest.with_name(dest.name + ".gap.mp3")
+    run_ffmpeg(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                "-t", "%.2f" % gap, "-b:a", "64k", "-f", "mp3", str(silence)])
+    listing = dest.with_name(dest.name + ".list")
+    pieces = []
+    for i, part in enumerate(parts):
+        if i:
+            pieces.append(silence)
+        pieces.append(part)
+    listing.write_text("".join("file '%s'\n" % x.as_posix() for x in pieces),
+                       encoding="utf-8")
+    # -f mp3 because `dest` is a .part file: ffmpeg cannot infer a container
+    # from an extension it does not know.
+    run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(listing),
+                "-c", "copy", "-f", "mp3", str(dest)])
+    for x in [silence, listing]:
+        x.unlink(missing_ok=True)
+
+
 async def synth(job, force):
     target = ROOT / job["path"]
     if target.exists() and not force and target.stat().st_size > 0:
         return "skip"
     target.parent.mkdir(parents=True, exist_ok=True)
-    voice = VOICES[job["voice"]]
-    kwargs = {"pitch": voice["pitch"]}
-    if job.get("slow"):
-        kwargs["rate"] = rate_plus(voice["rate"], int(SLOW_RATE.rstrip("%")))
-    elif voice["rate"] != "+0%":
-        kwargs["rate"] = voice["rate"]
-    last = None
-    for attempt in range(RETRIES):
-        try:
-            tmp = target.with_suffix(".part")
-            comm = edge_tts.Communicate(job["text"], voice["id"], **kwargs)
-            await comm.save(str(tmp))
-            if tmp.stat().st_size == 0:
-                raise RuntimeError("empty file")
-            tmp.replace(target)
-            return "made"
-        except Exception as exc:  # noqa: BLE001 - report and carry on
-            last = exc
-            await asyncio.sleep(1.5 * (attempt + 1))
-    print("  FAILED %s: %s" % (job["path"], last))
-    return "fail"
+    turns = job["turns"]
+    tmp = target.with_suffix(".part")
+    scratch = []
+    try:
+        if len(turns) == 1:
+            voice_id, kwargs = speak_kwargs(job, turns[0])
+            await say(turns[0]["text"], voice_id, kwargs, tmp)
+        else:
+            # Two people: each turn in its own voice, joined by a gap the
+            # length of a real hand-over. Synthesising the halves separately
+            # is right here - they are separate utterances, so nothing is
+            # lost; doing it inside one sentence would flatten its intonation.
+            for i, turn in enumerate(turns):
+                piece = target.with_suffix(".t%d.mp3" % i)
+                scratch.append(piece)
+                voice_id, kwargs = speak_kwargs(job, turn)
+                await say(turn["text"], voice_id, kwargs, piece)
+            gap = TURN_GAP_SLOW if job.get("slow") else TURN_GAP
+            await asyncio.to_thread(splice, scratch, gap, tmp)
+        # Level it before it becomes the real file, so an interrupted run
+        # never leaves an un-normalised file behind looking finished.
+        await asyncio.to_thread(normalise, tmp)
+        tmp.replace(target)
+        return "made"
+    except Exception as exc:  # noqa: BLE001 - report and carry on
+        print("  FAILED %s: %s" % (job["path"], exc))
+        return "fail"
+    finally:
+        for x in scratch:
+            x.unlink(missing_ok=True)
+        tmp.unlink(missing_ok=True)
 
 
 async def run(jobs, force):
@@ -250,6 +456,8 @@ def main():
     ap.add_argument("--list", action="store_true", help="say what is missing and stop")
     ap.add_argument("--prune", action="store_true",
                     help="delete recordings the content no longer asks for")
+    ap.add_argument("--renormalise", action="store_true",
+                    help="level the synthetic files already on disk and stop")
     args = ap.parse_args()
 
     jobs = collect(set(args.day) if args.day else None)
@@ -264,12 +472,39 @@ def main():
         return
 
     if args.prune:
-        wanted = {str((ROOT / j["path"]).resolve()) for j in jobs}
+        wanted = {str((ROOT / p).resolve()) for p in
+                  [j["path"] for j in jobs] + list(native_paths())}
         stale = [f for f in AUDIO.rglob("*.mp3") if str(f.resolve()) not in wanted]
         for f in stale:
             print("  removing %s" % f.relative_to(ROOT).as_posix())
             f.unlink()
         print("pruned %d stale file(s)" % len(stale))
+
+    if args.renormalise:
+        held = native_paths()          # already levelled by the fetcher
+        todo = [j for j in jobs if j["path"] not in held
+                and (ROOT / j["path"]).exists()]
+        print("levelling %d synthetic file(s) to %s LUFS ..." % (len(todo), LUFS))
+        done = 0
+        for j in todo:
+            try:
+                normalise(ROOT / j["path"])
+            except Exception as exc:                      # noqa: BLE001
+                print("  ! %s: %s" % (j["path"], exc))
+                continue
+            done += 1
+            if done % 100 == 0:
+                print("  %d/%d" % (done, len(todo)), flush=True)
+        print("levelled %d of %d" % (done, len(todo)))
+        return
+
+    held = native_paths()
+    if held:
+        before = len(jobs)
+        jobs = [j for j in jobs if j["path"] not in held]
+        missing = [j for j in missing if j["path"] not in held]
+        print("leaving %d native-speaker file(s) alone (audio/credits.json)"
+              % (before - len(jobs)))
 
     todo = jobs if args.force else missing
     if not todo:

@@ -53,9 +53,17 @@ Read this whole file before doing anything. It is the single source of truth for
 - **Turkish characters:** above every text input, show tap buttons for `ç ğ ı İ ö ş ü`. Compare answers with `toLocaleLowerCase('tr-TR')` (the I/ı and İ/i pairs break with normal lowercasing). Accept small typos (Levenshtein ≤ 1 on words of 5+ letters) and mark them "almost — check spelling". Use 16px+ font on inputs so iOS doesn't zoom.
 - **Audio, in priority order:**
   1. Pre-generated MP3s built on my laptop with a neural Turkish TTS (e.g. the `edge-tts` Python package, voices `tr-TR-EmelNeural` / `tr-TR-AhmetNeural`). Write a script `/tools/make_audio.py` that generates audio for every word, sentence and dialogue. Use two voices for dialogues.
-  2. Native recordings from Wiktionary/Lingua Libre where available for single words (credit them).
-  3. Fallback: `speechSynthesis` with `lang = 'tr-TR'`, triggered only by a tap. Do not depend on `getVoices()` listing a Turkish voice; on iOS it can be incomplete.
-  - Add a playback speed toggle (0.75× / 1×).
+  2. ~~Native recordings from Wiktionary/Lingua Libre where available for single words (credit them).~~ **Dropped 2026-12-12, my decision after listening to a sample:** the Lingua Libre recordings sounded distant and room-recorded next to the neural voices, and 87 of the 92 available words came from one speaker. Use the neural TTS for the whole app instead. `tools/get_native_audio.py` still exists and works if we ever change our minds, but it is not part of the build.
+  3. Fallback: `speechSynthesis` with `lang = 'tr-TR'`, triggered only by a tap. Do not depend on `getVoices()` listing a Turkish voice; on iOS it can be incomplete. **If the device has voices but no Turkish one, stay silent and say so** — reading Turkish with an English voice teaches the wrong sounds.
+  - Add a playback speed toggle (0.75× / 1×). The 0.75× files are generated separately at a slower rate, not slowed down with `playbackRate`, which smears the consonants.
+- **Prosody — the audio must sound like a Turkish speaker, not a reader.** The TTS endpoint accepts no SSML (tags get read aloud), so phrasing comes from the text and the voice choice:
+  - **One line, two speakers → two voices.** A written exchange (`— Hoş geldiniz! — Hoş bulduk.`) is synthesised as separate turns, each in its own voice, joined by a 0.40 s gap (0.65 s slow). Which voice speaks first is declared in the content as `voices: ["f","m"]`, because that is a meaning decision. Never let one voice read both halves.
+  - **Never splice inside a sentence.** Synthesising clauses separately gives each its own falling contour and the result sounds like a list. One sentence, one synthesis; commas and full stops carry the pauses (measured: a comma ≈ 0.17 s, a full stop ≈ 1.2 s).
+  - **Punctuation is prosody.** Vocatives take a comma (`Merhaba, Ayşe.`) — correct per TDK and it is also where a speaker pauses.
+  - **A word alone is said more deliberately** than the same word in a sentence: isolated vocabulary and recap cards are generated at −8%, sentences at the voice's own pace.
+  - **Letter names, not letter noises.** A lone consonant is read as its Turkish name (`ğ` → "yumuşak ge"); vowels are left as themselves.
+  - **Syllable hyphens are visual.** `Şu-ra-da` is spoken "Şurada"; a hyphen between two capitalised words becomes a pause instead (`Türk-Arap` → "Türk Arap").
+  - Every file is levelled to **−16 LUFS**, so the volume never jumps mid-lesson.
 - **No push notifications** (on iOS they need a server). I'll set a daily iOS Reminder myself.
 - Keep total size reasonable: lazy-load each level's content and audio.
 
@@ -74,6 +82,7 @@ Read this whole file before doing anything. It is the single source of truth for
 - **Maarif Türkçe alignment:** order each level's themes to follow the matching Maarif Türkçe book's units, so I can open the book for extra reading on the same topic as the day's lesson.
 - Each lesson object (JSON in `/content/<level>/unit-XX/day-YY.json`) must include: `id, level, unit, day, title, canDo` (one CEFR can-do sentence), `vocab[]`, `grammar`, `dialogue`, `exercises[]`, `quiz[]`, `estMinutes`.
 - Each vocab item: `tr, en, ar, ipa, audio, example {tr, en}, source, arabicOrigin (bool), arabicCognate, falseFriend (bool), note`.
+- Any line written as a two-party exchange (`— Hoş geldiniz! — Hoş bulduk.`) also carries `voices: ["f","m"]`, naming who speaks first; see the prosody rules in §4.
 
 ## 6. The daily lesson (target 15–20 min)
 

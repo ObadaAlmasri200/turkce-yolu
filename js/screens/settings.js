@@ -236,15 +236,73 @@ export function renderCredits() {
     ['Maarif Türkçe A1–A2–B1', 'Yalnızca tema ve dil bilgisi sırası izlendi. Metin, diyalog veya görsel kopyalanmadı. © Türkiye Maarif Vakfı.'],
     ['TDK Güncel Türkçe Sözlük', 'Yazım, anlam ve köken etiketlerinin doğrulanması için kullanıldı (sozluk.gov.tr).'],
     ['Wiktionary / kaikki.org', 'Anlam, IPA ve köken verisi. CC BY-SA 4.0.'],
-    ['Lingua Libre', 'Ana dili konuşurlarının kelime kayıtları. CC BY-SA 4.0.'],
+    ['Sesler', 'Tüm sesler Microsoft nöral Türkçe seslerle üretildi: tr-TR-EmelNeural ve tr-TR-AhmetNeural. Diyaloglarda her konuşmacı ayrı bir ses.'],
+    ['Lingua Libre', 'Ana dili konuşurlarının kayıtları incelendi, kullanılmadı. (Uygulamada Lingua Libre sesi yok.)'],
     ['Tatoeba', 'Örnek cümlelerin doğrulanması. CC BY 2.0 FR — cümle kimlikleri korunur.'],
     ['hermitdave/FrequencyWords', 'OpenSubtitles tabanlı sıklık listesi. MIT.'],
     ['Her Şey Bir Merhaba ile Başlar', 'UT Austin, CC BY-SA 4.0 — B1 aşamasında kullanılacak.'],
     ['FSI Turkish Basic Course (1966)', 'Kamu malı. Bu sürümde kullanılmıyor.'],
   ];
+  const audio = el('div', { class: 'audio-credits' });
+  fillAudioCredits(audio);
   return el('section', { class: 'card credits' },
     el('h2', null, 'Kaynaklar ve lisanslar'),
     el('dl', null,
       rows.flatMap(([k, v]) => [el('dt', null, k), el('dd', null, v)])),
+    audio,
     el('p', { class: 'hint' }, 'Tam liste: docs/RESEARCH.md'));
+}
+
+/**
+ * Per-file attribution for the native-speaker recordings.
+ *
+ * CC BY and CC BY-SA both require naming the author, the work and the licence,
+ * linking to the source, and saying what was changed. A blanket "audio from
+ * Lingua Libre" line does not do that, so every file is listed with its own
+ * speaker, licence and Commons page. Written by tools/get_native_audio.py.
+ */
+async function fillAudioCredits(mount) {
+  let data;
+  try {
+    const url = new URL('../../audio/credits.json', import.meta.url).href;
+    const r = await fetch(url);
+    if (!r.ok) return;                       // no native audio installed
+    data = await r.json();
+  } catch {
+    return;
+  }
+  const files = Object.entries(data.files || {});
+  if (!files.length) return;
+
+  const bySpeaker = new Map();
+  const byLicence = new Map();
+  for (const [, f] of files) {
+    bySpeaker.set(f.speaker, (bySpeaker.get(f.speaker) || 0) + 1);
+    byLicence.set(f.license, (byLicence.get(f.license) || 0) + 1);
+  }
+  const speakers = [...bySpeaker.entries()].sort((a, b) => b[1] - a[1]);
+
+  mount.appendChild(el('h3', null, `Ana dili konuşurları — ${files.length} kelime kaydı`));
+  mount.appendChild(el('p', null,
+    'Seslendirenler: ',
+    speakers.map(([name, n]) => `${name} (${n})`).join(', '),
+    '. Kaynak: ',
+    el('a', { href: 'https://lingualibre.org/', target: '_blank', rel: 'noreferrer' }, 'Lingua Libre'),
+    ' / Wikimedia Commons.'));
+  mount.appendChild(el('p', { class: 'hint' },
+    'Lisanslar: ',
+    [...byLicence.entries()].map(([lic, n]) => `${lic} × ${n}`).join(', '),
+    '. Değişiklikler: ', data.changes || '',
+    ' Uyarlamalar aynı lisansla sunulur.'));
+
+  const list = el('ul', { class: 'credit-list' });
+  for (const [, f] of files.sort((a, b) => a[1].word.localeCompare(b[1].word, 'tr'))) {
+    list.appendChild(el('li', null,
+      el('b', null, f.word), ' — ', f.speaker, ', ',
+      f.page
+        ? el('a', { href: f.page, target: '_blank', rel: 'noreferrer' }, f.license)
+        : f.license));
+  }
+  const details = el('details', null, el('summary', null, `Dosya listesi (${files.length})`), list);
+  mount.appendChild(details);
 }

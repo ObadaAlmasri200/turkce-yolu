@@ -213,11 +213,39 @@ Queried the Commons API:
 | `Category:Lingua Libre pronunciation-tur` | **7,571** |
 | `Category:Turkish pronunciation` | 313 (+6 subcategories) |
 
-Licence: **CC BY-SA 4.0** (Lingua Libre's standard), per-file check required. Attribution +
-share-alike, with speaker credit.
+Licence: **varies per file.** Lingua Libre's standard is CC BY-SA 4.0, but it is not universal.
+Attribution and speaker credit are required either way.
 
 7,571 native recordings is enough to cover most single words in the whole 2,700-word plan with a
 real human voice. **This becomes the preferred source for word audio**, ahead of TTS.
+
+#### Measured on 2026-12-12, when the recordings were actually fetched
+
+The Phase 0 figures above came from counting a Commons category. Querying the recordings
+themselves gave a different and more useful picture, so the corrections are recorded here rather
+than left to contradict the implementation:
+
+| Phase 0 estimate | Measured | Note |
+|---|---|---|
+| 7,571 files | **5,784 recordings, 5,405 distinct words** | the category count included non-recording files |
+| "CC BY-SA 4.0 (Lingua Libre's standard)" | **CC BY-SA 4.0, CC BY 4.0 and CC0 all present** | checked per file against the Commons API; `tools/get_native_audio.py` refuses anything not on an allow-list |
+| — | **10 speakers** | ToprakM 4,032, Veravi95 1,153, MustafaCavlak 463, Wreaderick 66, UmutDevrim08 32+5, Basak 27, Kurmanbek 2, Sezgin İbiş 3, Yağız Kart 1 |
+| — | **92 of our first 101 words covered** | the 9 misses are mostly multi-word phrases (*hoş geldiniz*, *sağ olun*), which Lingua Libre does not record |
+
+A SPARQL `COUNT(DISTINCT ?speaker)` returns **1**, which is wrong — every recording points at the
+same speaker item (`Q2`). The real speaker is in the filename (`LL-Q256 (tur)-ToprakM-kitap.wav`),
+which is what `tools/get_native_audio.py` parses.
+
+Endpoint and data model, for next time:
+
+- SPARQL: `https://lingualibre.org/bigdata/namespace/wdq/sparql`, Turkish is `entity:Q297`
+  (found via `prop:P13 = "tur"`).
+- A recording has `P2` speaker, `P3` the Commons file URL, `P4` language, `P7` the transcription.
+
+**Rate limiting — learned the hard way.** `upload.wikimedia.org` answered HTTP 429 to a burst of
+92 downloads and asked for a **600-second** wait in `Retry-After`. Commons is donated
+infrastructure; the fetcher now spaces requests 2.5 s apart, waits exactly as long as the server
+asks, and resumes where it left off.
 
 ### 2.7 Text-to-speech — **this is the one plan that needs changing** ⚠️
 
@@ -413,7 +441,7 @@ Carried into the app's Credits screen (CLAUDE.md §9).
 | Source | Licence | Obligation |
 |---|---|---|
 | Wiktionary via kaikki.org | CC BY-SA 4.0 | Credit + share-alike on derived vocabulary data |
-| Lingua Libre / Commons audio | CC BY-SA 4.0 (per file) | Credit speaker + licence, per clip |
+| Lingua Libre / Commons audio | per file: CC BY-SA 4.0, CC BY 4.0 or CC0 | Credit speaker + licence + source link + changes, per clip. Written to `audio/credits.json` and rendered in Settings → Kaynaklar |
 | Tatoeba sentences | CC BY 2.0 FR | **Credit the author of each sentence** — keep sentence ID + contributor |
 | hermitdave/FrequencyWords | MIT | Include the MIT notice |
 | Piper `tr_TR-dfki-medium` | CC BY-NC-SA 4.0 | Credit; **non-commercial only** |
@@ -477,7 +505,12 @@ One grammar deviation from Maarif is retained and flagged in CURRICULUM.md §1: 
 
 As recommended:
 
-1. **Words:** native **Lingua Libre** recordings first (7,571 available, real human voices, CC BY-SA).
+1. ~~**Words:** native **Lingua Libre** recordings first.~~ **Tried and rejected, 2026-12-12.** 92 of the
+   first 101 words were available and 13 were fetched, converted and levelled before Obada listened
+   to an A/B against the neural voice. His verdict: the human recordings "sound very far" — they are
+   room recordings at varying distances, and 87 of the 92 came from a single speaker, so they gave
+   neither consistency nor variety. Decision: **neural TTS for the whole app.**
+   `tools/get_native_audio.py` is kept, working and opt-in, but is not part of the build.
 2. **Sentences and dialogues:** try `edge-tts` on the laptop — if `tr-TR-EmelNeural` and
    `tr-TR-AhmetNeural` work from Cairo, use them, since two distinct voices is exactly what lesson
    block 4 needs.

@@ -13,7 +13,10 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { lineAudio, slowVariant, slugify, fnv1a, canonical, speechText, VOICES } from '../js/audiokey.js';
+import {
+  lineAudio, slowVariant, slugify, fnv1a, canonical, speechText, VOICES,
+  exchangeTurns, isExchange, LETTER_NAMES,
+} from '../js/audiokey.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const CONTENT = path.join(ROOT, 'content');
@@ -168,3 +171,112 @@ function require_fs() {
 }
 let statSyncRef;
 test.before(async () => { ({ statSync: statSyncRef } = await import('node:fs')); });
+
+/* ------------------------------------------------- Turkish prosody ------- */
+
+test('a lone consonant is read as its Turkish letter name', () => {
+  // The alphabet lesson shows "ğ"; a teacher says "yumuşak ge". A voice given
+  // the bare letter produces a noise, not a model to copy.
+  assert.equal(speechText('ğ'), 'yumuşak ge');
+  assert.equal(speechText('ş'), 'şe');
+  assert.equal(speechText('C'), 'ce');
+});
+
+test('a vowel is left as itself, because its name IS its sound', () => {
+  assert.equal(speechText('ö, ü'), 'ö, ü');
+  assert.equal(speechText('a'), 'a');
+  assert.equal(speechText('ı'), 'ı');
+});
+
+test('letter names cover every Turkish consonant, and no vowel', () => {
+  const vowels = [...'aeıioöuü'];
+  for (const v of vowels) assert.ok(!(v in LETTER_NAMES), `${v} should not be named`);
+  for (const c of [...'bcçdfgğhjklmnprsştvyz']) {
+    assert.ok(LETTER_NAMES[c], `${c} has no letter name`);
+  }
+});
+
+test('syllable hyphens are a reading aid, not a pronunciation', () => {
+  // "Şu-ra-da" is written to show the syllables. Said with the hyphens it
+  // would be three clipped fragments instead of a word.
+  assert.equal(speechText('Şu-ra-da, sağ-da.'), 'Şurada, sağda.');
+  assert.equal(speechText('ka-pı'), 'kapı');
+});
+
+test('a hyphen joining two words becomes a pause, not a join', () => {
+  // "Türk-Arap" is two words. Joining them the way syllables are joined
+  // would invent a word that does not exist.
+  assert.equal(speechText('Türk-Arap ilişkileri'), 'Türk Arap ilişkileri');
+  assert.equal(speechText('İstanbul-Ankara'), 'İstanbul Ankara');
+  // ...while lowercase syllable fragments still join up.
+  assert.equal(speechText('ka-pı'), 'kapı');
+});
+
+test('an exchange on one line becomes two turns', () => {
+  const turns = exchangeTurns('— Hoş geldiniz! — Hoş bulduk.');
+  assert.equal(turns.length, 2);
+  assert.deepEqual(turns.map((t) => t.text), ['Hoş geldiniz!', 'Hoş bulduk.']);
+  assert.notEqual(turns[0].voice, turns[1].voice);
+});
+
+test('the content decides who speaks first', () => {
+  // Who opens an exchange is a meaning question: Obada is the one leaving in
+  // "Hoşça kalın", so his voice goes first there and second in "Hoş geldiniz".
+  const leaving = exchangeTurns('— Hoşça kalın! — Güle güle!', ['m', 'f']);
+  assert.deepEqual(leaving.map((t) => t.voice), ['m', 'f']);
+  const arriving = exchangeTurns('— Hoş geldiniz! — Hoş bulduk.', ['f', 'm']);
+  assert.deepEqual(arriving.map((t) => t.voice), ['f', 'm']);
+});
+
+test('an ordinary sentence is one turn, in one voice', () => {
+  const turns = exchangeTurns('Bugün hava güzel.');
+  assert.equal(turns.length, 1);
+  assert.equal(turns[0].text, 'Bugün hava güzel.');
+  assert.equal(isExchange('Bugün hava güzel.'), false);
+});
+
+test('a dash inside a sentence does not split it into speakers', () => {
+  // Only the em/en dash marks a turn. A hyphen or a minus must not.
+  assert.equal(exchangeTurns('İki-üç gün.').length, 1);
+});
+
+test('notation inside an exchange is dropped, not spoken', () => {
+  const turns = exchangeTurns('— c = ج — Hoş bulduk.');
+  assert.deepEqual(turns.map((t) => t.text), ['Hoş bulduk.']);
+});
+
+test('every exchange in the content has a declared speaker order', () => {
+  // Left to alternate by default, half of them would put Obada's line in the
+  // wrong voice. If a new exchange is written, this fails until it says who
+  // speaks first.
+  const missing = [];
+  for (const L of lessons) {
+    const check = (what, obj) => {
+      if (obj && typeof obj.tr === 'string' && isExchange(obj.tr) && !obj.voices) {
+        missing.push(`day ${L.day} ${what}: ${obj.tr}`);
+      }
+    };
+    for (const v of L.vocab || []) check('example', v.example);
+    for (const g of (L.grammar || {}).examples || []) check('grammar', g);
+    for (const sp of (L.speak || {}).lines || []) check('speak', sp);
+  }
+  assert.deepEqual(missing, [], `exchanges with no voices field:\n${missing.join('\n')}`);
+});
+
+test('a declared speaker order names real voices and matches the turns', () => {
+  for (const L of lessons) {
+    const items = [
+      ...(L.vocab || []).map((v) => v.example).filter(Boolean),
+      ...((L.grammar || {}).examples || []),
+      ...((L.speak || {}).lines || []),
+    ];
+    for (const item of items) {
+      if (!item.voices) continue;
+      for (const v of item.voices) assert.ok(VOICES[v], `day ${L.day}: bad voice ${v}`);
+      const turns = exchangeTurns(item.tr, item.voices);
+      assert.ok(turns.length >= 2, `day ${L.day}: voices on a non-exchange: ${item.tr}`);
+      assert.equal(new Set(turns.map((t) => t.voice)).size, 2,
+        `day ${L.day}: both turns got the same voice: ${item.tr}`);
+    }
+  }
+});

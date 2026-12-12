@@ -161,7 +161,11 @@
       {
         "tr": "— Teşekkür ederim. — Rica ederim.",
         "en": "— Thank you. — You're welcome.",
-        "note": "The standard pair."
+        "note": "The standard pair.",
+        "voices": [
+          "m",
+          "f"
+        ]
       },
       {
         "tr": "Affedersiniz, yardım edebilir misiniz?",
@@ -394,7 +398,11 @@
       },
       {
         "tr": "Çok teşekkür ederim. — Rica ederim.",
-        "en": "Thank you very much. — You're welcome."
+        "en": "Thank you very much. — You're welcome.",
+        "voices": [
+          "m",
+          "f"
+        ]
       }
     ]
   }

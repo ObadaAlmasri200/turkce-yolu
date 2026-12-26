@@ -8,11 +8,12 @@ import { renderProgressBars } from './home.js';
 import { wordsLearned, accuracy, allScores, weakestUnits, TOTAL_DAYS } from '../progress.js';
 import { isMastered } from '../srs.js';
 import { dayKey, parseDayKey, addDays } from '../clock.js';
+import { T } from '../strings.js';
 
 export function renderProgress({ session, todayKey = dayKey() }) {
   const s = session.state;
   const root = el('div', { class: 'screen progress' });
-  root.appendChild(el('h1', null, 'İlerleme'));
+  root.appendChild(el('h1', null, T.progress.title));
 
   root.appendChild(renderProgressBars(s));
   root.appendChild(renderHeatmap(s, todayKey));
@@ -21,21 +22,21 @@ export function renderProgress({ session, todayKey = dayKey() }) {
   const scored = allScores(s);
   root.appendChild(
     el('section', { class: 'card stats wide' },
-      stat(String(wordsLearned(s.srsCards)), 'kelime görüldü'),
-      stat(String(cards.filter(isMastered).length), 'pekişmiş'),
-      stat(String(s.completedDays.length), 'ders bitti'),
-      stat(scored.length ? pct(accuracy(scored)) : '—', 'doğruluk'),
-      stat(String(s.streak || 0), 'gün seri'),
-      stat(`${Math.round((s.completedDays.length / TOTAL_DAYS) * 100)}%`, 'yolun tamamı')),
+      stat(String(wordsLearned(s.srsCards)), T.progress.wordsSeen),
+      stat(String(cards.filter(isMastered).length), T.progress.mastered),
+      stat(String(s.completedDays.length), T.progress.lessonsDone),
+      stat(scored.length ? pct(accuracy(scored)) : '—', T.progress.accuracy),
+      stat(String(s.streak || 0), T.progress.streak),
+      stat(`${Math.round((s.completedDays.length / TOTAL_DAYS) * 100)}%`, T.progress.journey)),
   );
 
   const weak = weakestUnits(scored, 3);
   if (weak.length) {
     root.appendChild(
       el('section', { class: 'card' },
-        el('h2', null, 'En zayıf konular'),
+        el('h2', null, T.progress.weakest),
         el('ul', { class: 'weak' },
-          weak.map((w) => el('li', null, `Ünite ${w.unit}: `, el('b', null, pct(w.ratio ?? 0)))))),
+          weak.map((w) => el('li', null, T.progress.unitLabel(w.unit), el('b', null, pct(w.ratio ?? 0)))))),
     );
   }
 
@@ -43,7 +44,7 @@ export function renderProgress({ session, todayKey = dayKey() }) {
   if (tests.length) {
     root.appendChild(
       el('section', { class: 'card' },
-        el('h2', null, 'Sınav geçmişi'),
+        el('h2', null, T.progress.testHistory),
         el('table', { class: 'history' },
           el('tbody', null,
             tests.slice(0, 30).map((t) =>
@@ -53,7 +54,7 @@ export function renderProgress({ session, todayKey = dayKey() }) {
                 el('td', { class: scoreClass(t) }, scoreText(t)))))))
     );
   } else {
-    root.appendChild(el('p', { class: 'hint' }, 'Henüz sınav yok. İlk ünite testi 7. günde.'));
+    root.appendChild(el('p', { class: 'hint' }, T.progress.noTests));
   }
 
   return root;
@@ -61,16 +62,16 @@ export function renderProgress({ session, todayKey = dayKey() }) {
 
 function label(t) {
   const names = {
-    'unit-test': 'ünite testi',
-    'revision-check': 'tekrar kontrolü',
-    checkpoint: 'kontrol testi',
-    replacement: 'yeniden yerleştirme',
-    placement: 'yerleştirme',
-    'pop-quiz': 'sürpriz sınav',
-    'level-exam': 'seviye sınavı',
+    'unit-test': T.progress.kindUnitTest,
+    'revision-check': T.progress.kindRevision,
+    checkpoint: T.progress.kindCheckpoint,
+    replacement: T.progress.kindReplacement,
+    placement: T.progress.kindPlacement,
+    'pop-quiz': T.progress.kindPopQuiz,
+    'level-exam': T.progress.kindLevelExam,
   };
   const base = names[t.kind] || t.kind;
-  return t.unit ? `${base} · Ünite ${t.unit}` : base;
+  return t.unit ? T.progress.withUnit(base, t.unit) : base;
 }
 
 function ratioOf(t) {
@@ -129,7 +130,7 @@ function renderHeatmap(s, todayKey) {
     grid.appendChild(col);
   }
   return el('section', { class: 'card' },
-    el('h2', null, 'Son 12 hafta'),
+    el('h2', null, T.progress.last12Weeks),
     grid,
-    el('p', { class: 'hint' }, 'Her kare bir gün. Koyu = o gün çalıştınız.'));
+    el('p', { class: 'hint' }, T.progress.heatmapHint));
 }

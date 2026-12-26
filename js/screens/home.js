@@ -10,6 +10,7 @@ import { wordsLearned, accuracy, allScores } from '../progress.js';
 import { isMastered } from '../srs.js';
 import { APP_VERSION } from '../state.js';
 import { isFake } from '../clock.js';
+import { T } from '../strings.js';
 
 const BAND_ACTION = {
   normal: 'lesson',
@@ -35,7 +36,7 @@ export function renderHome({ session, plan, go, todayKey, onVersionTap, contentA
       el('div', { class: 'streak' },
         el('span', { class: 'flame' }, '🔥'),
         el('span', { class: 'n' }, String(s.streak || 0)),
-        el('span', { class: 'unit' }, s.streak === 1 ? 'gün' : 'gün'))),
+        el('span', { class: 'unit' }, s.streak === 1 ? T.home.streakDay : T.home.streakDays))),
   );
 
   const lip = s.lessonInProgress;
@@ -56,36 +57,36 @@ export function renderHome({ session, plan, go, todayKey, onVersionTap, contentA
           `Day ${day} is not written yet — content currently runs to Day ${contentAvailable ? contentAvailable.lastDay : 0}. ` +
           'Review is still available.'),
       );
-      card.appendChild(button('Tekrar yap · Review', { class: 'btn primary big', onclick: () => go('review') }));
+      card.appendChild(button(T.home.reviewNow, { class: 'btn primary big', onclick: () => go('review') }));
     } else if (!gate.ok && !resuming) {
       card.appendChild(el('p', { class: 'warn' }, gateMessage(gate)));
-      card.appendChild(button('Tekrar yap · Review', { class: 'btn primary big', onclick: () => go('review') }));
+      card.appendChild(button(T.home.reviewNow, { class: 'btn primary big', onclick: () => go('review') }));
     } else {
       const label = resuming
-        ? `Gün ${day} devam — ${progressOfLesson(lip)}`
-        : `Gün ${day}'e başla`;
+        ? T.home.continueDay(day, progressOfLesson(lip))
+        : T.home.startDay(day);
       card.appendChild(button(label, { class: 'btn primary big', onclick: () => go('lesson', { day }) }));
       const mins = estimateMinutes(plan, day);
-      card.appendChild(el('p', { class: 'est' }, `≈ ${mins} dakika · ${isUnitTestDay(day) ? 'ünite testi' : 'ders'}`));
+      card.appendChild(el('p', { class: 'est' }, T.home.estimate(mins, isUnitTestDay(day))));
     }
   } else if (action === 'revision') {
-    card.appendChild(button('Tekrar gününe başla', { class: 'btn primary big', onclick: () => go('revision') }));
-    card.appendChild(el('p', { class: 'est' }, '≈ 15 dakika · 10 soruluk kontrol'));
+    card.appendChild(button(T.home.startRevision, { class: 'btn primary big', onclick: () => go('revision') }));
+    card.appendChild(el('p', { class: 'est' }, T.home.revisionEstimate));
   } else if (action === 'checkpoint') {
-    card.appendChild(button('Kontrol testine başla', { class: 'btn primary big', onclick: () => go('checkpoint') }));
-    card.appendChild(el('p', { class: 'est' }, '≈ 18 dakika · 20 soru'));
+    card.appendChild(button(T.home.startCheckpoint, { class: 'btn primary big', onclick: () => go('checkpoint') }));
+    card.appendChild(el('p', { class: 'est' }, T.home.checkpointEstimate));
   } else if (action === 'replacement') {
-    card.appendChild(button('Yeniden yerleştirme testi', { class: 'btn primary big', onclick: () => go('replacement') }));
+    card.appendChild(button(T.home.replacementHead, { class: 'btn primary big', onclick: () => go('replacement') }));
   } else if (action === 'placement') {
-    card.appendChild(button('Yerleştirme testine başla', { class: 'btn primary big', onclick: () => go('placement') }));
-    card.appendChild(el('p', { class: 'est' }, '≈ 10 dakika · nothing is saved as "done" by this'));
+    card.appendChild(button(T.home.startPlacement, { class: 'btn primary big', onclick: () => go('placement') }));
+    card.appendChild(el('p', { class: 'est' }, T.home.placementEstimate));
   }
 
   if (plan.review && plan.review.dueTotal > 0) {
     card.appendChild(
       el('p', { class: 'due' },
-        `${plan.review.queue.length} kart bugün hazır`,
-        plan.review.deferred.length ? ` (+${plan.review.deferred.length} sonraya bırakıldı)` : ''),
+        T.home.cardsReady(plan.review.queue.length),
+        plan.review.deferred.length ? T.home.cardsDeferred(plan.review.deferred.length) : ''),
     );
   }
   root.appendChild(card);
@@ -93,18 +94,18 @@ export function renderHome({ session, plan, go, todayKey, onVersionTap, contentA
   if (s.remedial) {
     root.appendChild(
       el('section', { class: 'card remedial' },
-        el('p', { class: 'kicker' }, 'Telafi · remedial'),
-        el('p', null, `Unit ${s.remedial.unit}'s test came in below 75%. Weakest topics: ${s.remedial.tags.join(', ') || '—'}.`),
-        button('Telafi tekrarı yap', { class: 'btn', onclick: () => go('remedial') })),
+        el('p', { class: 'kicker' }, T.home.remedialKicker),
+        el('p', null, T.home.remedialWhy(s.remedial.unit, s.remedial.tags.join(', '))),
+        button(T.home.doRemedial, { class: 'btn', onclick: () => go('remedial') })),
     );
   }
 
   if (s.replayDay) {
     root.appendChild(
       el('section', { class: 'card remedial' },
-        el('p', { class: 'kicker' }, 'Tekrar · replay'),
+        el('p', { class: 'kicker' }, T.home.replayKicker),
         el('p', null, `Day ${s.replayDay} scored weakest, so it is queued before anything new.`),
-        button(`Gün ${s.replayDay}'i tekrar et`, { class: 'btn', onclick: () => go('lesson', { day: s.replayDay, replay: true }) })),
+        button(T.home.replayDay(s.replayDay), { class: 'btn', onclick: () => go('lesson', { day: s.replayDay, replay: true }) })),
     );
   }
 
@@ -114,10 +115,10 @@ export function renderHome({ session, plan, go, todayKey, onVersionTap, contentA
   const scored = allScores(s);
   root.appendChild(
     el('section', { class: 'card stats' },
-      stat(String(wordsLearned(s.srsCards)), 'kelime'),
-      stat(String(cards.filter(isMastered).length), 'pekişti'),
-      stat(scored.length ? pct(accuracy(scored)) : '—', 'doğruluk'),
-      stat(String(s.completedDays.length), 'ders')),
+      stat(String(wordsLearned(s.srsCards)), T.home.statWords),
+      stat(String(cards.filter(isMastered).length), T.home.statMastered),
+      stat(scored.length ? pct(accuracy(scored)) : '—', T.home.statAccuracy),
+      stat(String(s.completedDays.length), T.home.statLessons)),
   );
 
   root.appendChild(
@@ -144,10 +145,10 @@ function gateMessage(gate) {
 
 function progressOfLesson(lip) {
   if (typeof lip.progress === 'number' && lip.progress > 0) {
-    return `%${Math.round(lip.progress * 100)} bitti`;
+    return T.home.percentDone(Math.round(lip.progress * 100));
   }
   const answered = (lip.answers || []).length;
-  return answered ? `${answered} cevap verildi` : 'başlandı';
+  return answered ? T.home.answersGiven(answered) : T.home.started;
 }
 
 function estimateMinutes(plan, day) {
@@ -172,10 +173,10 @@ export function renderProgressBars(s) {
   }
   box.appendChild(
     el('div', { class: 'levelrow overall' },
-      el('span', { class: 'lvl' }, 'Yol'),
+      el('span', { class: 'lvl' }, T.home.journeyLabel),
       el('div', { class: 'track' }, el('div', { class: 'fill all', style: `width:${pct(overall)}` })),
       el('span', { class: 'val' }, pct(overall))),
   );
-  box.appendChild(el('p', { class: 'hint' }, `Gün ${Math.min(s.currentDay, TOTAL_DAYS)} / ${TOTAL_DAYS} · Ünite ${unitOfDay(Math.min(s.currentDay, TOTAL_DAYS))} / 42`));
+  box.appendChild(el('p', { class: 'hint' }, T.home.journey(Math.min(s.currentDay, TOTAL_DAYS), TOTAL_DAYS, unitOfDay(Math.min(s.currentDay, TOTAL_DAYS)), 42)));
   return box;
 }

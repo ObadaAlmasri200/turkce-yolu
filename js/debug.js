@@ -9,6 +9,7 @@ import { setFakeNow, clearFakeNow, isFake, dayKey, addDays, now } from './clock.
 import { planSession } from './gaps.js';
 import { exportBackup } from './state.js';
 import { forgetMissing } from './audio.js';
+import { T } from './strings.js';
 
 const TAPS_NEEDED = 5;
 const TAP_WINDOW = 2500;
@@ -60,7 +61,7 @@ export function renderDebug({ session, onClose, onReload }) {
           onReload?.();
         },
       }),
-      button('Gerçek saate dön', {
+      button(T.debug.backToRealClock, {
         class: 'btn',
         onclick: () => { clearFakeNow(); onReload?.(); },
       })),
@@ -77,7 +78,7 @@ export function renderDebug({ session, onClose, onReload }) {
       }),
     );
   }
-  clockBox.appendChild(el('p', { class: 'hint' }, 'Son çalışma gününden ileri atla, gap bandını gör:'));
+  clockBox.appendChild(el('p', { class: 'hint' }, T.debug.jumpHint));
   clockBox.appendChild(jumps);
   root.appendChild(clockBox);
 

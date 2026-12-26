@@ -5,7 +5,7 @@
  * change here is what makes a new version reach the phone.
  */
 self.CACHE_MANIFEST = {
- "build": "208b3b072899",
+ "build": "94933a1d78b8",
  "version": "0.4.0",
  "shell": [
   "./",
@@ -27,6 +27,7 @@ self.CACHE_MANIFEST = {
   "js/srs.js",
   "js/state.js",
   "js/store.js",
+  "js/strings.js",
   "js/turkish.js",
   "js/ui.js",
   "js/blocks/items.js",
@@ -913,30 +914,31 @@ self.CACHE_MANIFEST = {
  "hashes": {
   "index.html": "f500de916e",
   "manifest.webmanifest": "776566385d",
-  "css/app.css": "6b3756b787",
-  "js/app.js": "e518dec353",
-  "js/audio.js": "3f755914a6",
+  "css/app.css": "aa44226d07",
+  "js/app.js": "7c8a60cc1a",
+  "js/audio.js": "a465082474",
   "js/audiokey.js": "62c4c014ab",
   "js/clock.js": "55f4c0f8a8",
   "js/content.js": "346d00d67c",
-  "js/debug.js": "b431cc4f55",
-  "js/exercise.js": "9728d4ed91",
-  "js/gaps.js": "1244ce6a80",
-  "js/lesson.js": "fb37caf840",
+  "js/debug.js": "dd99568b88",
+  "js/exercise.js": "02abd6550f",
+  "js/gaps.js": "c1f184d040",
+  "js/lesson.js": "dcf908b0c2",
   "js/offline.js": "495dfce1ab",
   "js/progress.js": "6e44d3c3a2",
-  "js/quizgen.js": "f329747f1c",
+  "js/quizgen.js": "6887ec5a75",
   "js/srs.js": "223baee345",
   "js/state.js": "b4582cc1c1",
   "js/store.js": "5df0feefb1",
+  "js/strings.js": "79e78a6859",
   "js/turkish.js": "c19ee0f507",
-  "js/ui.js": "1336a2f66d",
-  "js/blocks/items.js": "3cedaf1d72",
-  "js/screens/check.js": "785d4a5e70",
-  "js/screens/home.js": "ff322225f2",
-  "js/screens/progress.js": "f4e23cfef5",
-  "js/screens/review.js": "2d02c426f2",
-  "js/screens/settings.js": "8c9819e5d9",
+  "js/ui.js": "8dd12dd08c",
+  "js/blocks/items.js": "ea432d0aa1",
+  "js/screens/check.js": "249166982a",
+  "js/screens/home.js": "4c5b05d534",
+  "js/screens/progress.js": "9fb7b7beb1",
+  "js/screens/review.js": "448eed3106",
+  "js/screens/settings.js": "772ecd48b2",
   "icons/favicon-32.png": "6091e022f5",
   "icons/icon-180.png": "1653befb4f",
   "icons/icon-192.png": "633ca4b083",
@@ -1719,7 +1721,7 @@ self.CACHE_MANIFEST = {
   "audio/line/f-e68135f7-siz.slow.mp3": "294a660db1"
  },
  "bytes": {
-  "shell": 240997,
+  "shell": 268105,
   "days": {
    "1": 1148059,
    "2": 1471709,
@@ -1736,6 +1738,6 @@ self.CACHE_MANIFEST = {
    "13": 1574750,
    "14": 927511
   },
-  "total": 18448721
+  "total": 18475829
  }
 };

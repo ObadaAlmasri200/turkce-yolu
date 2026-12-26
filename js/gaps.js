@@ -6,6 +6,7 @@
 
 import { addDays, dayDiff } from './clock.js';
 import { selectDue } from './srs.js';
+import { T } from './strings.js';
 import {
   currentDay, unitOfDay, firstDayOfUnit, lastDayOfUnit, weakestUnits,
 } from './progress.js';
@@ -78,8 +79,8 @@ export function planSession(state, todayKey) {
       checkpoint: null,
       replacement: null,
       placement: { scope: 'imported', questions: 15, minutes: 15 },
-      headline: 'Yerleştirme testi — placement check',
-      detail: 'A short check over what you already know, so the app starts you in the right place.',
+      headline: T.gaps.placementHead,
+      detail: T.gaps.placementDetail,
     };
   }
 
@@ -109,10 +110,10 @@ export function planSession(state, todayKey) {
 
   if (band === 'normal' || band === 'light') {
     plan.newLesson = day;
-    plan.headline = `Gün ${day}`;
+    plan.headline = T.gaps.dayHead(day);
     plan.detail = band === 'light'
-      ? 'One day missed — a slightly longer warm-up, then today\u2019s lesson.'
-      : 'Today\u2019s lesson.';
+      ? T.gaps.oneDayMissed
+      : T.gaps.todaysLesson;
     return plan;
   }
 
@@ -122,10 +123,10 @@ export function planSession(state, todayKey) {
     plan.recap = {
       minutes: 5,
       lessons: lastCompletedLessons(state, 2),
-      label: 'Geri dönüş',
+      label: T.gaps.recapLabel,
     };
-    plan.headline = 'Geri dönüş';
-    plan.detail = `${gap} days away. A 5-minute recap of your last two lessons, then Day ${day} trimmed so the whole session stays under 20 minutes.`;
+    plan.headline = T.gaps.comebackHead;
+    plan.detail = T.gaps.comebackDetail(gap, day);
     return plan;
   }
 
@@ -141,8 +142,8 @@ export function planSession(state, todayKey) {
       onPass: 'unlock-tomorrow',
       onFail: 'replay-weakest',
     };
-    plan.headline = 'Tekrar günü — revision day';
-    plan.detail = `${gap} days away. 15 minutes revising Unit ${unit}, then a 10-question check. 70% or more unlocks the next new lesson.`;
+    plan.headline = T.gaps.revisionHead;
+    plan.detail = T.gaps.revisionDetail(gap, unit);
     return plan;
   }
 
@@ -158,8 +159,8 @@ export function planSession(state, todayKey) {
       days: units.flatMap((u) => unitDaysCompleted(state, u)),
       onFail: 'offer-rollback',
     };
-    plan.headline = 'Kontrol testi — checkpoint';
-    plan.detail = `${gap} days away. A revision session, then a checkpoint test on Unit${units.length > 1 ? 's' : ''} ${units.join(' and ')}. Below 60% I'll suggest going back, and show you the scores first.`;
+    plan.headline = T.gaps.checkpointHead;
+    plan.detail = T.gaps.checkpointDetail(gap, units);
     return plan;
   }
 
@@ -172,8 +173,8 @@ export function planSession(state, todayKey) {
     units: [...new Set(done.map(unitOfDay))].sort((a, b) => a - b),
     onDone: 'propose-resume-day',
   };
-  plan.headline = 'Yeniden yerleştirme — re-placement test';
-  plan.detail = `${gap} days away. A test across everything you've completed, then I'll propose where to resume and explain why. Nothing moves until you confirm.`;
+  plan.headline = T.gaps.replacementHead;
+  plan.detail = T.gaps.replacementDetail(gap);
   return plan;
 }
 

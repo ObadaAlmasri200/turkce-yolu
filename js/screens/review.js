@@ -9,25 +9,26 @@ import { vocabThrough } from '../content.js';
 import { trLower } from '../turkish.js';
 import { dayKey } from '../clock.js';
 import { lineAudio } from '../audiokey.js';
+import { T } from '../strings.js';
 
 export function renderReview({ session, player, todayKey = dayKey(), go }) {
   const root = el('div', { class: 'screen review' });
-  root.appendChild(el('h1', null, 'Tekrar'));
+  root.appendChild(el('h1', null, T.review.title));
 
   const s = session.state;
   const cards = s.srsCards || {};
   const { queue, dueTotal, deferred } = selectDue(cards, todayKey, 40);
 
   const panel = el('section', { class: 'card' });
-  panel.appendChild(el('p', { class: 'kicker' }, 'Serbest tekrar · free review'));
+  panel.appendChild(el('p', { class: 'kicker' }, T.review.freeReview));
   panel.appendChild(
     el('p', null,
       dueTotal
-        ? `${dueTotal} kart hazır${deferred.length ? `, ${deferred.length} sonraya bırakıldı` : ''}.`
-        : 'Bugün hazır kart yok. İstersen yine de çalışabilirsin.'),
+        ? T.review.cardsReady(dueTotal, deferred.length)
+        : T.review.noneToday),
   );
   panel.appendChild(
-    button(dueTotal ? 'Tekrara başla' : 'Her şeyi karıştır', {
+    button(dueTotal ? T.review.startReview : T.review.shuffleAll, {
       class: 'btn primary big',
       onclick: () => startDrill(root, { session, player, todayKey, onlyDue: dueTotal > 0 }),
     }),
@@ -46,8 +47,8 @@ async function startDrill(mount, { session, player, todayKey, onlyDue }) {
   const byTr = new Map(pool.map((v) => [v.tr, v]));
 
   if (!ids.length) {
-    clear(mount).appendChild(el('p', { class: 'hint' }, 'Hiç kart yok — ilk dersten sonra burada görünecekler.'));
-    mount.appendChild(button('Geri', { class: 'btn', onclick: () => window.location.reload() }));
+    clear(mount).appendChild(el('p', { class: 'hint' }, T.review.noCards));
+    mount.appendChild(button(T.review.back, { class: 'btn', onclick: () => window.location.reload() }));
     return;
   }
 
@@ -59,9 +60,9 @@ async function startDrill(mount, { session, player, todayKey, onlyDue }) {
   function draw() {
     clear(root);
     if (i >= order.length) {
-      root.appendChild(el('h2', null, 'Tekrar bitti ✓'));
-      root.appendChild(el('p', null, `${order.length} kart.`));
-      root.appendChild(button('Ana sayfa', { class: 'btn primary', onclick: () => window.location.reload() }));
+      root.appendChild(el('h2', null, T.review.doneHead));
+      root.appendChild(el('p', null, T.review.doneCount(order.length)));
+      root.appendChild(button(T.common.home, { class: 'btn primary', onclick: () => window.location.reload() }));
       return;
     }
     const id = order[i];
@@ -83,9 +84,9 @@ async function startDrill(mount, { session, player, todayKey, onlyDue }) {
         );
       }
     } else {
-      back.appendChild(el('p', { class: 'gloss' }, card.kind === 'grammar' ? 'Dil bilgisi noktası' : card.ref || ''));
+      back.appendChild(el('p', { class: 'gloss' }, card.kind === 'grammar' ? T.review.grammarPoint : card.ref || ''));
     }
-    back.appendChild(el('p', { class: 'hint' }, `Aralık: ${card.interval} gün · EF ${card.ef.toFixed(2)}`));
+    back.appendChild(el('p', { class: 'hint' }, T.review.interval(card.interval, card.ef.toFixed(2))));
     box.appendChild(back);
 
     const grades = el('div', { class: 'row grades hidden' });
@@ -99,13 +100,13 @@ async function startDrill(mount, { session, player, todayKey, onlyDue }) {
           draw();
         },
       });
-    grades.appendChild(g('Yine', GRADE.AGAIN, 'again'));
-    grades.appendChild(g('Zor', GRADE.HARD, 'hard'));
-    grades.appendChild(g('İyi', GRADE.GOOD, 'good'));
-    grades.appendChild(g('Kolay', GRADE.EASY, 'easy'));
+    grades.appendChild(g(T.lesson.gradeAgain, GRADE.AGAIN, 'again'));
+    grades.appendChild(g(T.lesson.gradeHard, GRADE.HARD, 'hard'));
+    grades.appendChild(g(T.lesson.gradeGood, GRADE.GOOD, 'good'));
+    grades.appendChild(g(T.lesson.gradeEasy, GRADE.EASY, 'easy'));
     box.appendChild(grades);
 
-    const reveal = button('Göster', {
+    const reveal = button(T.common.show, {
       class: 'btn primary',
       onclick: () => { back.classList.remove('hidden'); grades.classList.remove('hidden'); reveal.remove(); },
     });
@@ -118,8 +119,8 @@ async function startDrill(mount, { session, player, todayKey, onlyDue }) {
 /** The searchable word list, with the Arabic-origin filter of §9.4. */
 function renderWordList({ session, player, todayKey }) {
   const section = el('section', { class: 'card wordlist' });
-  section.appendChild(el('h2', null, 'Kelime listesi'));
-  const search = answerField({ placeholder: 'Ara: tr, en veya ar…' });
+  section.appendChild(el('h2', null, T.review.wordList));
+  const search = answerField({ placeholder: T.review.searchPlaceholder });
   section.appendChild(search);
 
   let filter = 'all';
@@ -136,10 +137,10 @@ function renderWordList({ session, player, todayKey }) {
     if (key === 'all') b.classList.add('on');
     return b;
   };
-  chips.appendChild(chip('Hepsi', 'all'));
-  chips.appendChild(chip('Arapça kökenli', 'arabic'));
-  chips.appendChild(chip('False friend', 'ff'));
-  chips.appendChild(chip('Pekişmiş', 'mastered'));
+  chips.appendChild(chip(T.review.all, 'all'));
+  chips.appendChild(chip(T.review.arabicOrigin, 'arabic'));
+  chips.appendChild(chip(T.review.falseFriend, 'ff'));
+  chips.appendChild(chip(T.review.mastered, 'mastered'));
   section.appendChild(chips);
 
   const list = el('div', { class: 'words' });
@@ -163,7 +164,7 @@ function renderWordList({ session, player, todayKey }) {
       return trLower(v.tr).includes(q) || (v.en || '').toLowerCase().includes(q) || (v.ar || '').includes(search.input.value.trim());
     });
     clear(list);
-    list.appendChild(el('p', { class: 'hint' }, `${rows.length} kelime`));
+    list.appendChild(el('p', { class: 'hint' }, T.review.wordCount(rows.length)));
     for (const v of rows.slice(0, 300)) {
       const card = cards[`v:${v.tr}`];
       list.appendChild(

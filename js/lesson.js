@@ -13,6 +13,7 @@ import { blocksForLesson, blocksForTest, countItems, normalizeCursor, vocabCardI
 import { newCard, review as reviewCard, registerFailure, GRADE } from './srs.js';
 import { completeLesson, completeNonLesson, unitOfDay } from './progress.js';
 import { dayKey, now } from './clock.js';
+import { T } from './strings.js';
 import { lineAudio, speechText } from './audiokey.js';
 
 export function createLessonPlayer(opts) {
@@ -74,8 +75,8 @@ export function createLessonPlayer(opts) {
     const block = blocks[cursor.blockIndex];
     head.appendChild(
       el('div', { class: 'head-row' },
-        el('button', { type: 'button', class: 'btn ghost small', onclick: () => leave() }, '‹ Ana sayfa'),
-        el('span', { class: 'head-title' }, `Gün ${lesson.day}`),
+        el('button', { type: 'button', class: 'btn ghost small', onclick: () => leave() }, T.common.back),
+        el('span', { class: 'head-title' }, T.lesson.dayTitle(lesson.day)),
         el('span', { class: 'head-count' }, `${Math.min(doneCount() + 1, total)}/${total}`)),
     );
     head.appendChild(el('h1', { class: 'lesson-title' }, lesson.title));
@@ -83,7 +84,9 @@ export function createLessonPlayer(opts) {
       head.appendChild(
         el('p', { class: 'block-label' },
           `${block.title}`,
-          el('span', { class: 'block-en' }, ` · ${block.label}`)),
+          // At A1 the title is already English, so the second label would only
+          // repeat it. At A2 (§6) the title turns Turkish and this is the gloss.
+          block.label === block.title ? null : el('span', { class: 'block-en' }, ` · ${block.label}`)),
       );
     }
 
@@ -251,12 +254,12 @@ function audioButton(player, src, text, label = '🔊') {
   if (!path && (!text || speechText(text) === null)) return null;
   const b = button(label, {
     class: 'btn audio',
-    'aria-label': `Dinle: ${text || ''}`,
+    'aria-label': T.lesson.listenLabel(text || ''),
     onclick: async () => {
       const how = await player?.play(path, text);
       if (how === 'no-turkish-voice' || how === 'none') {
         b.classList.add('silent');
-        b.title = 'Bu satır için ses dosyası yok ve cihazda Türkçe ses bulunamadı.';
+        b.title = T.lesson.noAudioLine;
       }
     },
   });
@@ -273,7 +276,7 @@ function renderSrsCard(item, ctx, extra) {
   const v = item.vocab;
   const front = v ? v.tr : item.card.ref || item.card.id;
   const root = el('div', { class: 'card srs' });
-  root.appendChild(el('p', { class: 'kicker' }, 'Tekrar · review'));
+  root.appendChild(el('p', { class: 'kicker' }, T.lesson.blockReview));
   root.appendChild(el('p', { class: 'big-tr' }, front, ' ', audioButton(ctx.player, v && v.audio, front)));
   const back = el('div', { class: 'srs-back hidden' });
   if (v) {
@@ -298,13 +301,13 @@ function renderSrsCard(item, ctx, extra) {
         ctx.onNext?.();
       },
     });
-  grades.appendChild(gradeButton('Yine', GRADE.AGAIN, 'again'));
-  grades.appendChild(gradeButton('Zor', GRADE.HARD, 'hard'));
-  grades.appendChild(gradeButton('İyi', GRADE.GOOD, 'good'));
-  grades.appendChild(gradeButton('Kolay', GRADE.EASY, 'easy'));
+  grades.appendChild(gradeButton(T.lesson.gradeAgain, GRADE.AGAIN, 'again'));
+  grades.appendChild(gradeButton(T.lesson.gradeHard, GRADE.HARD, 'hard'));
+  grades.appendChild(gradeButton(T.lesson.gradeGood, GRADE.GOOD, 'good'));
+  grades.appendChild(gradeButton(T.lesson.gradeEasy, GRADE.EASY, 'easy'));
   root.appendChild(grades);
 
-  const reveal = button('Göster', {
+  const reveal = button(T.common.show, {
     class: 'btn primary',
     onclick: () => {
       back.classList.remove('hidden');
@@ -320,7 +323,7 @@ function renderSrsCard(item, ctx, extra) {
 function renderVocabCard(item, ctx) {
   const v = item.vocab;
   const root = el('div', { class: 'card vocab' });
-  root.appendChild(el('p', { class: 'kicker' }, 'Yeni kelime · new word'));
+  root.appendChild(el('p', { class: 'kicker' }, T.lesson.blockNewWord));
   root.appendChild(el('p', { class: 'big-tr' }, v.tr, ' ', audioButton(ctx.player, v.audio, v.tr)));
   if (v.ipa) root.appendChild(el('p', { class: 'ipa' }, v.ipa));
   root.appendChild(el('p', { class: 'gloss' }, v.en));
@@ -329,7 +332,7 @@ function renderVocabCard(item, ctx) {
   if (v.arabicOrigin && v.arabicCognate) {
     root.appendChild(
       el('div', { class: 'bridge' },
-        el('span', { class: 'badge ar-badge' }, 'Arapça'),
+        el('span', { class: 'badge ar-badge' }, T.lesson.arabic),
         el('span', null, ` ${v.tr} ← `),
         el('span', { dir: 'rtl', lang: 'ar' }, v.arabicCognate)),
     );
@@ -345,7 +348,7 @@ function renderVocabCard(item, ctx) {
         el('p', { class: 'example-en' }, v.example.en)),
     );
   }
-  root.appendChild(button('Devam', { class: 'btn primary', onclick: () => ctx.onNext?.() }));
+  root.appendChild(button(T.common.continue, { class: 'btn primary', onclick: () => ctx.onNext?.() }));
   return root;
 }
 
@@ -363,7 +366,7 @@ function renderGrammar(item, ctx) {
         ex.note ? el('p', { class: 'note' }, ex.note) : null),
     );
   }
-  root.appendChild(button('Anladım', { class: 'btn primary', onclick: () => ctx.onNext?.() }));
+  root.appendChild(button(T.common.gotIt, { class: 'btn primary', onclick: () => ctx.onNext?.() }));
   return root;
 }
 
@@ -377,7 +380,7 @@ function renderDialogue(item, ctx) {
 
   if (!item.showTranscript) {
     root.appendChild(
-      button('🔊 Diyaloğu dinle', {
+      button(T.lesson.blockDialogue, {
         class: 'btn primary big',
         onclick: async () => {
           for (const line of d.lines) {
@@ -388,7 +391,7 @@ function renderDialogue(item, ctx) {
         },
       }),
     );
-    root.appendChild(el('p', { class: 'hint' }, 'Birkaç kez dinleyin. Metni sonra göreceksiniz.'));
+    root.appendChild(el('p', { class: 'hint' }, T.lesson.dialogueHint));
   } else {
     const list = el('div', { class: 'transcript' });
     for (const line of d.lines) {
@@ -401,7 +404,7 @@ function renderDialogue(item, ctx) {
     }
     root.appendChild(list);
   }
-  root.appendChild(button('Devam', { class: 'btn primary', onclick: () => ctx.onNext?.() }));
+  root.appendChild(button(T.common.continue, { class: 'btn primary', onclick: () => ctx.onNext?.() }));
   return root;
 }
 
@@ -409,7 +412,7 @@ function renderDialogue(item, ctx) {
 function renderRecap(item, ctx) {
   const r = item.review;
   const root = el('div', { class: 'card recap' });
-  root.appendChild(el('p', { class: 'kicker' }, 'Ünite tekrarı · unit recap'));
+  root.appendChild(el('p', { class: 'kicker' }, T.lesson.unitRecap));
   if (r.instruction) root.appendChild(el('p', { class: 'hint' }, r.instruction));
   for (const g of r.grammarRecap || []) {
     root.appendChild(el('div', { class: 'recap-row' }, el('p', { class: 'recap-point' }, g.point), el('p', { class: 'recap-detail' }, g.detail)));
@@ -419,23 +422,23 @@ function renderRecap(item, ctx) {
     for (const word of r.cards) {
       chips.appendChild(button(word, { class: 'btn chip', onclick: () => ctx.player?.play(lineAudio(word), word) }));
     }
-    root.appendChild(el('p', { class: 'hint' }, 'Hepsini sesli okuyun:'));
+    root.appendChild(el('p', { class: 'hint' }, T.lesson.readAloud));
     root.appendChild(chips);
   }
-  root.appendChild(button('Teste başla', { class: 'btn primary', onclick: () => ctx.onNext?.() }));
+  root.appendChild(button(T.lesson.startTest, { class: 'btn primary', onclick: () => ctx.onNext?.() }));
   return root;
 }
 
 /** Shadowing: play, repeat aloud, self-rate (§6 block 6). */
 function renderSpeak(item, ctx) {
   const root = el('div', { class: 'card speak' });
-  root.appendChild(el('p', { class: 'kicker' }, 'Konuşma · shadowing'));
+  root.appendChild(el('p', { class: 'kicker' }, T.lesson.shadowing));
   if (item.instruction) root.appendChild(el('p', { class: 'hint' }, item.instruction));
   root.appendChild(el('p', { class: 'big-tr' }, item.line.tr));
   root.appendChild(el('p', { class: 'example-en' }, item.line.en));
   root.appendChild(
     el('div', { class: 'row' },
-      button('🔊 Dinle', {
+      button(T.common.listen, {
         class: 'btn primary',
         onclick: () => ctx.player?.play(item.line.audio || lineAudio(item.line.tr), item.line.tr),
       }),
@@ -449,7 +452,7 @@ function renderSpeak(item, ctx) {
         },
       })),
   );
-  root.appendChild(el('p', { class: 'hint' }, 'Yüksek sesle tekrar edin, sonra kendinizi değerlendirin.'));
+  root.appendChild(el('p', { class: 'hint' }, T.lesson.shadowHint));
   const rate = (label, score) =>
     button(label, {
       class: 'btn option',
@@ -458,25 +461,25 @@ function renderSpeak(item, ctx) {
         ctx.onNext?.();
       },
     });
-  root.appendChild(el('div', { class: 'row' }, rate('İyi', 1), rate('Olur', 0.5), rate('Yine', 0)));
+  root.appendChild(el('div', { class: 'row' }, rate(T.lesson.rateGood, 1), rate(T.lesson.rateOkay, 0.5), rate(T.lesson.rateAgain, 0)));
   return root;
 }
 
 function renderDone({ lesson, score, minutes, isTest, passMark, onFinish }) {
   const passed = score === null || score >= passMark;
   const root = el('div', { class: 'card done' });
-  root.appendChild(el('h2', null, isTest ? 'Ünite testi bitti' : `Gün ${lesson.day} tamam ✓`));
+  root.appendChild(el('h2', null, isTest ? T.lesson.unitTestDone : T.lesson.dayDone(lesson.day)));
   if (score !== null) {
-    root.appendChild(el('p', { class: 'score' }, `Skor: ${pct(score)}`));
+    root.appendChild(el('p', { class: 'score' }, T.lesson.score(pct(score))));
   }
-  root.appendChild(el('p', { class: 'minutes' }, `Süre: ${minutes || '<1'} dakika`));
+  root.appendChild(el('p', { class: 'minutes' }, T.lesson.timeSpent(minutes || '<1')));
   if (isTest && !passed) {
     root.appendChild(
       el('p', { class: 'warn' },
         `Below the ${pct(passMark)} pass mark. The app has queued a remedial review of your weakest items before the next unit.`),
     );
   }
-  root.appendChild(el('p', { class: 'next' }, `Yarın görüşürüz — Gün ${lesson.day + 1}.`));
-  root.appendChild(button('Ana sayfa', { class: 'btn primary', onclick: () => onFinish?.({ completed: true, score }) }));
+  root.appendChild(el('p', { class: 'next' }, T.lesson.seeYouTomorrow(lesson.day + 1)));
+  root.appendChild(button(T.common.home, { class: 'btn primary', onclick: () => onFinish?.({ completed: true, score }) }));
   return root;
 }

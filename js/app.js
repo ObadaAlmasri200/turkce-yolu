@@ -20,12 +20,13 @@ import { buildCheck, buildPopQuiz, buildPlacement, daysOfUnit } from './quizgen.
 import { dayKey, dayDiff } from './clock.js';
 import { unitOfDay } from './progress.js';
 import { startOffline, warmAhead } from './offline.js';
+import { T } from './strings.js';
 
 const TABS = [
-  { route: 'home', label: 'Ana sayfa', icon: '🏠' },
-  { route: 'progress', label: 'İlerleme', icon: '📈' },
-  { route: 'review', label: 'Tekrar', icon: '🔁' },
-  { route: 'settings', label: 'Ayarlar', icon: '⚙️' },
+  { route: 'home', label: T.nav.home, icon: '🏠' },
+  { route: 'progress', label: T.nav.progress, icon: '📈' },
+  { route: 'review', label: T.nav.review, icon: '🔁' },
+  { route: 'settings', label: T.nav.settings, icon: '⚙️' },
 ];
 
 let session;
@@ -38,7 +39,7 @@ let applyPendingUpdate = null;
 
 export async function boot(rootNode) {
   mount = rootNode;
-  mount.appendChild(el('p', { class: 'hint loading' }, 'Yükleniyor…'));
+  mount.appendChild(el('p', { class: 'hint loading' }, T.app.loading));
 
   const store = Store.fromEnvironment(globalThis);
   session = await Session.open(store);
@@ -54,9 +55,9 @@ export async function boot(rootNode) {
   } catch (err) {
     clear(mount).appendChild(
       el('div', { class: 'screen' },
-        el('h1', null, 'İçerik yüklenemedi'),
+        el('h1', null, T.app.contentFailed),
         el('p', { class: 'warn' }, String(err.message || err)),
-        el('p', { class: 'hint' }, 'Sayfayı yenileyin. Çevrimdışıysanız servis çalışanı henüz kurulmamış olabilir.')),
+        el('p', { class: 'hint' }, T.app.contentHint)),
     );
     return;
   }
@@ -84,9 +85,9 @@ export function go(next, nextParams = {}) {
   render().catch((err) => {
     clear(mount).appendChild(
       el('div', { class: 'screen' },
-        el('h1', null, 'Hata'),
+        el('h1', null, T.common.error),
         el('pre', { class: 'dump' }, String(err && err.stack ? err.stack : err)),
-        button('Ana sayfa', { class: 'btn primary', onclick: () => go('home') })),
+        button(T.common.home, { class: 'btn primary', onclick: () => go('home') })),
     );
   });
 }
@@ -185,7 +186,7 @@ async function startPlayer(body, plan, todayKey) {
     });
     runCheck({
       mount: body, session, player, questions, plan, todayKey,
-      kind: 'revision-check', title: `Ünite ${plan.check.unit} kontrolü`,
+      kind: 'revision-check', title: T.app.unitCheckTitle(plan.check.unit),
       passMark: plan.check.passMark, onFinish: back,
     });
     return;
@@ -199,7 +200,7 @@ async function startPlayer(body, plan, todayKey) {
     });
     runCheck({
       mount: body, session, player, questions, plan, todayKey,
-      kind: 'checkpoint', title: `Kontrol testi — Ünite ${plan.checkpoint.units.join(', ')}`,
+      kind: 'checkpoint', title: T.app.checkpointTitle(plan.checkpoint.units),
       passMark: plan.checkpoint.passMark, onFinish: back,
     });
     return;
@@ -212,7 +213,7 @@ async function startPlayer(body, plan, todayKey) {
     });
     runCheck({
       mount: body, session, player, questions, plan, todayKey,
-      kind: 'replacement', title: 'Yeniden yerleştirme testi', onFinish: back,
+      kind: 'replacement', title: T.app.replacementTitle, onFinish: back,
     });
     return;
   }
@@ -221,7 +222,7 @@ async function startPlayer(body, plan, todayKey) {
     const questions = await buildPlacement();
     runCheck({
       mount: body, session, player, questions, plan, todayKey,
-      kind: 'placement', title: 'Yerleştirme testi', onFinish: back,
+      kind: 'placement', title: T.app.placementTitle, onFinish: back,
     });
     return;
   }
@@ -235,7 +236,7 @@ async function startPlayer(body, plan, todayKey) {
     });
     runCheck({
       mount: body, session, player, questions, plan, todayKey,
-      kind: 'remedial', title: `Telafi — Ünite ${rem.unit}`, passMark: 0.75,
+      kind: 'remedial', title: T.app.remedialTitle(rem.unit), passMark: 0.75,
       onFinish: async () => {
         await session.update((s) => ({ ...s, remedial: null }));
         back();
@@ -248,7 +249,7 @@ async function startPlayer(body, plan, todayKey) {
     const questions = await buildPopQuiz(session.state.completedDays);
     runCheck({
       mount: body, session, player, questions, plan, todayKey,
-      kind: 'pop-quiz', title: 'Sürpriz sınav', onFinish: back,
+      kind: 'pop-quiz', title: T.app.popQuizTitle, onFinish: back,
     });
   }
 }
@@ -284,8 +285,8 @@ function tabBar() {
 function updateBannerIfPending() {
   if (!applyPendingUpdate) return el('span');
   return el('div', { class: 'banner update' },
-    el('p', null, el('b', null, 'Güncelleme hazır.'), ' Yenilemek için dokunun.'),
-    button('Yenile', {
+    el('p', null, el('b', null, T.app.updateReady), T.app.updateTap),
+    button(T.common.refresh, {
       class: 'btn small primary',
       onclick: () => {
         const apply = applyPendingUpdate;
@@ -304,10 +305,9 @@ function installBannerIfNeeded() {
     window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
   if (standalone) return el('span');
   return el('div', { class: 'banner install' },
-    el('p', null, el('b', null, 'Ana ekrana ekleyin.'), ' Paylaş → Ana Ekrana Ekle.'),
+    el('p', null, el('b', null, T.app.addToHome), T.app.addToHomeSteps),
     el('p', { class: 'hint' },
-      'Ana ekrandaki uygulamanın deposu Safari sekmesinden ayrıdır: ilerleme ana ekran uygulamasında tutulur. ' +
-      'Çevrimdışı çalışması için de kurulum gerekir.'));
+      T.app.standaloneWarning));
 }
 
 /** §9: prompt a backup once a week. */
@@ -316,10 +316,10 @@ function backupPromptIfDue(todayKey) {
   const due = !last || dayDiff(last, todayKey) >= 7;
   if (!due || !session.state.completedDays.length) return el('span');
   return el('div', { class: 'banner backup' },
-    el('p', null, 'Haftalık yedek zamanı.'),
+    el('p', null, T.app.backupDue),
     el('div', { class: 'row' },
-      button('Ayarlardan yedek al', { class: 'btn small', onclick: () => go('settings') }),
-      button('Sonra', {
+      button(T.app.backupFromSettings, { class: 'btn small', onclick: () => go('settings') }),
+      button(T.common.later, {
         class: 'btn ghost small',
         onclick: async () => {
           await session.setSettings({ lastBackupPrompt: todayKey });
@@ -333,6 +333,6 @@ async function maybePopQuizBanner() {
   const s = session.state;
   if (!s.popQuizAt || (s.popQuizCounter || 0) < s.popQuizAt) return el('span');
   return el('div', { class: 'banner pop' },
-    el('p', null, el('b', null, 'Sürpriz sınav.'), ' 3 dakika, her şeyden.'),
-    button('Başla', { class: 'btn small', onclick: () => go('popquiz') }));
+    el('p', null, el('b', null, T.app.popQuiz), T.app.popQuizSub),
+    button(T.common.start, { class: 'btn small', onclick: () => go('popquiz') }));
 }

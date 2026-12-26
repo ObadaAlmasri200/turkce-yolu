@@ -9,6 +9,7 @@
 
 import { loadDay, loadIndex, vocabThrough } from './content.js';
 import { shuffled } from './ui.js';
+import { T } from './strings.js';
 import { firstDayOfUnit, lastDayOfUnit } from './progress.js';
 
 /** Every ready-made question from the given days, tagged with its source. */
@@ -38,7 +39,7 @@ function recallQuestion(item, pool) {
   const options = shuffled([item, ...wrong]).map((v) => v.en);
   return {
     type: 'choice',
-    prompt: `“${item.tr}” ne demek?`,
+    prompt: T.exercise.whatDoesItMean(item.tr),
     options,
     answer: options.indexOf(item.en),
     explain: item.note || null,

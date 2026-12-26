@@ -10,19 +10,20 @@ import { storageEstimate, requestPersistence } from '../store.js';
 import { fallbackStatus } from '../audio.js';
 import { cacheStatus, downloadDays, megabytes, checkForUpdate, onSlowConnection } from '../offline.js';
 import { lineAudio } from '../audiokey.js';
+import { T } from '../strings.js';
 import { dayKey } from '../clock.js';
 
 export function renderSettings({ session, player, go, onVersionTap, todayKey = dayKey() }) {
   const s = session.state;
   const root = el('div', { class: 'screen settings' });
-  root.appendChild(el('h1', null, 'Ayarlar'));
+  root.appendChild(el('h1', null, T.settings.title));
 
   /* ------------------------------------------------------------- lessons -- */
   root.appendChild(
     el('section', { class: 'card' },
-      el('h2', null, 'Günlük ders'),
-      el('p', { class: 'hint' }, 'Varsayılan: günde bir yeni ders. Fazladan bir ders açabilirsiniz; tekrar her zaman açık.'),
-      toggleRow('Günde bir ekstra ders', s.settings.extraLessonsPerDay > 0, async (on) => {
+      el('h2', null, T.settings.dailyLesson),
+      el('p', { class: 'hint' }, T.settings.dailyLessonHint),
+      toggleRow(T.settings.extraLesson, s.settings.extraLessonsPerDay > 0, async (on) => {
         await session.setSettings({ extraLessonsPerDay: on ? 1 : 0 });
       })),
   );
@@ -42,26 +43,26 @@ export function renderSettings({ session, player, go, onVersionTap, todayKey = d
     speedRow.appendChild(b);
   }
   const audioBox = el('section', { class: 'card' });
-  audioBox.appendChild(el('h2', null, 'Ses'));
+  audioBox.appendChild(el('h2', null, T.settings.audio));
   audioBox.appendChild(speedRow);
   audioBox.appendChild(
     el('p', { class: 'hint' },
-      '0.75× ayrı kaydedilmiş yavaş dosyaları çalar — aynı dosyanın yavaşlatılmışını değil.'),
+      T.settings.speedHint),
   );
   const audioReport = el('p', { class: 'hint' });
   audioBox.appendChild(audioReport);
   const sample = 'Merhaba, nasılsınız?';
   audioBox.appendChild(
-    button(`🔊 Test: ${sample}`, {
+    button(T.settings.audioTest(sample), {
       class: 'btn',
       onclick: async () => {
         const how = await player?.play(lineAudio(sample), sample);
         const says = {
-          'mp3': 'Kayıtlı Türkçe ses (Emel) çalındı.',
-          'slow-mp3': 'Yavaş kayıt çalındı.',
-          'tts': 'Kayıt bulunamadı; cihazın Türkçe sesi kullanıldı.',
-          'no-turkish-voice': 'Kayıt yok ve cihazda Türkçe ses yok — bu satır sessiz kaldı.',
-          'none': 'Ses çalınamadı.',
+          'mp3': T.settings.playedNormal,
+          'slow-mp3': T.settings.playedSlow,
+          'tts': T.settings.playedFallback,
+          'no-turkish-voice': T.settings.playedSilent,
+          'none': T.settings.playFailed,
         };
         audioReport.textContent = says[how] || String(how);
         audioReport.className = how === 'mp3' || how === 'slow-mp3' ? 'hint right' : 'hint warn';
@@ -71,35 +72,35 @@ export function renderSettings({ session, player, go, onVersionTap, todayKey = d
   const fb = fallbackStatus();
   audioBox.appendChild(
     el('p', { class: 'hint' },
-      `Kayıt yoksa yedek: ${fb.label}.`,
-      fb.ok ? '' : ' Kayıtlı dosyalar olmadan o satırlar sessiz kalır — yanlış telaffuz öğretmemek için.'),
+      T.settings.fallbackIs(fb.label),
+      fb.ok ? '' : T.settings.fallbackNoneWarning),
   );
   root.appendChild(audioBox);
 
   /* -------------------------------------------------------------- arabic -- */
   root.appendChild(
     el('section', { class: 'card' },
-      el('h2', null, 'Arapça köprü'),
-      toggleRow('Arapça anlamları göster', s.settings.showArabic, async (on) => {
+      el('h2', null, T.settings.arabicBridge),
+      toggleRow(T.settings.showArabic, s.settings.showArabic, async (on) => {
         await session.setSettings({ showArabic: on });
       }),
-      el('p', { class: 'hint' }, 'Kapatınca kelime kartlarında Arapça karşılıklar gizlenir; köken etiketleri kalır.')),
+      el('p', { class: 'hint' }, T.settings.arabicHint)),
   );
 
   /* -------------------------------------------------------------- backup -- */
   const backupBox = el('section', { class: 'card' });
-  backupBox.appendChild(el('h2', null, 'Yedek'));
+  backupBox.appendChild(el('h2', null, T.settings.backup));
   backupBox.appendChild(
     el('p', { class: 'hint' },
-      'Home Screen uygulamasının deposu Safari sekmesinden ayrıdır. Haftada bir yedek alın.'),
+      T.settings.backupHint),
   );
   backupBox.appendChild(
     el('div', { class: 'row' },
-      button('Yedeği paylaş / indir', { class: 'btn primary', onclick: () => doExport(session, backupBox) }),
-      button('Yedeği yükle', { class: 'btn', onclick: () => doImport(session, backupBox) })),
+      button(T.settings.shareBackup, { class: 'btn primary', onclick: () => doExport(session, backupBox) }),
+      button(T.settings.loadBackup, { class: 'btn', onclick: () => doImport(session, backupBox) })),
   );
   const lastDone = (s.sessionDates || []).slice(-1)[0] || '—';
-  backupBox.appendChild(el('p', { class: 'hint' }, `Son çalışma: ${lastDone} · son yedek hatırlatması: ${s.settings.lastBackupPrompt || '—'}`));
+  backupBox.appendChild(el('p', { class: 'hint' }, T.settings.lastStudied(lastDone, s.settings.lastBackupPrompt || '—')));
   root.appendChild(backupBox);
 
   /* ------------------------------------------------------------- offline -- */
@@ -107,40 +108,40 @@ export function renderSettings({ session, player, go, onVersionTap, todayKey = d
 
   /* ------------------------------------------------------------- storage -- */
   const storageBox = el('section', { class: 'card' });
-  storageBox.appendChild(el('h2', null, 'Depolama'));
-  const info = el('p', { class: 'hint' }, 'Hesaplanıyor…');
+  storageBox.appendChild(el('h2', null, T.settings.storage));
+  const info = el('p', { class: 'hint' }, T.settings.calculating);
   storageBox.appendChild(info);
   storageBox.appendChild(
-    button('Kalıcı depolama izni iste', {
+    button(T.settings.askPersistence, {
       class: 'btn',
       onclick: async () => {
         const r = await requestPersistence();
         info.textContent = r.persisted
-          ? 'Kalıcı: iOS bu veriyi kendi başına silmeyecek.'
-          : 'İzin verilmedi; veri yine de yerelde duruyor.';
+          ? T.settings.persistent
+          : T.settings.notPersistent;
       },
     }),
   );
   storageEstimate().then((e) => {
-    if (!e || !e.quota) { info.textContent = 'Tarayıcı bir tahmin vermiyor.'; return; }
-    info.textContent = `${Math.round((e.usage || 0) / 1024)} KB kullanıldı / ${Math.round(e.quota / 1048576)} MB`;
+    if (!e || !e.quota) { info.textContent = T.settings.noEstimate; return; }
+    info.textContent = T.settings.usage(Math.round((e.usage || 0) / 1024), Math.round(e.quota / 1048576));
   });
   root.appendChild(storageBox);
 
   /* --------------------------------------------------------------- reset -- */
   const resetBox = el('section', { class: 'card danger' });
-  resetBox.appendChild(el('h2', null, 'Sıfırla'));
-  resetBox.appendChild(el('p', { class: 'hint' }, 'Tüm ilerlemeyi siler. Önce yedek alın.'));
+  resetBox.appendChild(el('h2', null, T.settings.resetHead));
+  resetBox.appendChild(el('p', { class: 'hint' }, T.settings.resetHint));
   let armed = false;
-  const resetBtn = button('Sıfırla', {
+  const resetBtn = button(T.settings.resetHead, {
     class: 'btn danger',
     onclick: async () => {
       if (!armed) {
         armed = true;
-        resetBtn.textContent = 'Emin misiniz? Tekrar dokunun';
+        resetBtn.textContent = T.settings.resetConfirm;
         setTimeout(() => {
           armed = false;
-          resetBtn.textContent = 'Sıfırla';
+          resetBtn.textContent = T.settings.resetHead;
         }, 5000);
         return;
       }
@@ -178,7 +179,7 @@ async function doExport(session, box) {
     if (navigator.canShare && typeof File !== 'undefined') {
       const file = new File([text], name, { type: 'application/json' });
       if (navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'Türkçe Yolu yedek' });
+        await navigator.share({ files: [file], title: T.settings.backupShareTitle });
         return;
       }
     }
@@ -210,12 +211,12 @@ function doImport(session, box) {
     const confirmBox = el('div', { class: 'confirm' });
     confirmBox.appendChild(
       el('p', { class: 'warn' },
-        `Bu yedek: Gün ${state.currentDay}, ${state.completedDays.length} ders, ` +
-        `${Object.keys(state.srsCards || {}).length} kart. Mevcut ilerlemenin yerine geçecek.`),
+        T.settings.backupDescribes(state.currentDay, state.completedDays.length,
+          Object.keys(state.srsCards || {}).length)),
     );
     confirmBox.appendChild(
       el('div', { class: 'row' },
-        button('Yükle', {
+        button(T.common.load, {
           class: 'btn danger',
           onclick: async () => {
             await session.update(() => state);
@@ -223,7 +224,7 @@ function doImport(session, box) {
             window.location.reload();
           },
         }),
-        button('İptal', { class: 'btn ghost', onclick: () => confirmBox.remove() })),
+        button(T.common.cancel, { class: 'btn ghost', onclick: () => confirmBox.remove() })),
     );
     box.appendChild(confirmBox);
   });
@@ -234,27 +235,32 @@ function doImport(session, box) {
  * Credits. Required, not optional: Tatoeba is CC BY 2.0 FR and Wiktionary and
  * Lingua Libre are CC BY-SA, all of which require attribution.
  */
+/** Named once so the voice change of 2026-12-26 is recorded in one place. */
+const AUDIO_CREDIT_TITLE = 'Sesler · Audio';
+
 export function renderCredits() {
+  // The source titles are proper names and stay as they are; the descriptions
+  // are interface text and follow the UI language (§6).
   const rows = [
-    ['Türkçe içerik', 'Bu uygulamadaki tüm Türkçe ders metinleri bu proje için yazıldı.'],
-    ['Maarif Türkçe A1–A2–B1', 'Yalnızca tema ve dil bilgisi sırası izlendi. Metin, diyalog veya görsel kopyalanmadı. © Türkiye Maarif Vakfı.'],
-    ['TDK Güncel Türkçe Sözlük', 'Yazım, anlam ve köken etiketlerinin doğrulanması için kullanıldı (sozluk.gov.tr).'],
-    ['Wiktionary / kaikki.org', 'Anlam, IPA ve köken verisi. CC BY-SA 4.0.'],
-    ['Sesler', 'Tüm sesler Microsoft nöral Türkçe seslerle üretildi: tr-TR-EmelNeural ve tr-TR-AhmetNeural. Diyaloglarda her konuşmacı ayrı bir ses.'],
-    ['Lingua Libre', 'Ana dili konuşurlarının kayıtları incelendi, kullanılmadı. (Uygulamada Lingua Libre sesi yok.)'],
-    ['Tatoeba', 'Örnek cümlelerin doğrulanması. CC BY 2.0 FR — cümle kimlikleri korunur.'],
-    ['hermitdave/FrequencyWords', 'OpenSubtitles tabanlı sıklık listesi. MIT.'],
-    ['Her Şey Bir Merhaba ile Başlar', 'UT Austin, CC BY-SA 4.0 — B1 aşamasında kullanılacak.'],
-    ['FSI Turkish Basic Course (1966)', 'Kamu malı. Bu sürümde kullanılmıyor.'],
+    ['Türkçe içerik', T.settings.creditOwnContent],
+    ['Maarif Türkçe A1–A2–B1', T.settings.creditMaarif],
+    ['TDK Güncel Türkçe Sözlük', T.settings.creditTdk],
+    ['Wiktionary / kaikki.org', T.settings.creditWiktionary],
+    [AUDIO_CREDIT_TITLE, T.settings.creditAudio],
+    ['Lingua Libre', T.settings.creditLinguaLibre],
+    ['Tatoeba', T.settings.creditTatoeba],
+    ['hermitdave/FrequencyWords', T.settings.creditFrequency],
+    ['Her Şey Bir Merhaba ile Başlar', T.settings.creditOer],
+    ['FSI Turkish Basic Course (1966)', T.settings.creditFsi],
   ];
   const audio = el('div', { class: 'audio-credits' });
   fillAudioCredits(audio);
   return el('section', { class: 'card credits' },
-    el('h2', null, 'Kaynaklar ve lisanslar'),
+    el('h2', null, T.settings.credits),
     el('dl', null,
       rows.flatMap(([k, v]) => [el('dt', null, k), el('dd', null, v)])),
     audio,
-    el('p', { class: 'hint' }, 'Tam liste: docs/RESEARCH.md'));
+    el('p', { class: 'hint' }, T.settings.fullList));
 }
 
 /**
@@ -268,8 +274,8 @@ export function renderCredits() {
  */
 function renderOfflineCard() {
   const box = el('section', { class: 'card offline' });
-  box.appendChild(el('h2', null, 'Çevrimdışı kullanım'));
-  const line = el('p', { class: 'hint' }, 'Kontrol ediliyor…');
+  box.appendChild(el('h2', null, T.settings.offline));
+  const line = el('p', { class: 'hint' }, T.settings.checking);
   box.appendChild(line);
 
   const bar = el('div', { class: 'bar' }, el('i', { style: 'width:0%' }));
@@ -280,7 +286,7 @@ function renderOfflineCard() {
   box.appendChild(row);
 
   if (!navigator.serviceWorker) {
-    line.textContent = 'Bu tarayıcı çevrimdışı çalışmayı desteklemiyor.';
+    line.textContent = T.settings.offlineUnsupported;
     return box;
   }
 
@@ -289,34 +295,34 @@ function renderOfflineCard() {
     const partial = status.days.filter((d) => d.held > 0 && d.held < d.total).length;
     const total = status.days.length;
     line.textContent =
-      `${held}/${total} gün tamamen indirildi` +
-      (partial ? `, ${partial} gün kısmen` : '') +
-      ` — toplam ${megabytes(status.bytes.total)}. Sürüm ${status.version} (${status.build}).`;
+      T.settings.downloaded(held, total) +
+      (partial ? T.settings.partial(partial) : '') +
+      T.settings.totalSize(megabytes(status.bytes.total), status.version, status.build);
     line.className = held === total ? 'hint right' : 'hint';
   };
 
   const refresh = () => cacheStatus().then(describe).catch(() => {
-    line.textContent = 'Servis çalışanı henüz devralmadı. Sayfayı bir kez yenileyin.';
+    line.textContent = T.settings.workerNotReady;
   });
 
-  const download = button('Tüm dersleri indir', {
+  const download = button(T.settings.downloadAll, {
     class: 'btn primary',
     onclick: async () => {
       download.disabled = true;
       barWrap.classList.remove('hidden');
       const slow = onSlowConnection();
       line.textContent = slow
-        ? 'Bağlantı yavaş görünüyor; indirme uzun sürebilir.'
-        : 'İndiriliyor…';
+        ? T.settings.slowConnection
+        : T.settings.downloading;
       try {
         await downloadDays(null, ({ done, total }) => {
           if (!total) return;
           bar.firstChild.setAttribute('style', `width:${Math.round((done / total) * 100)}%`);
-          line.textContent = `İndiriliyor… ${done}/${total} dosya`;
+          line.textContent = T.settings.downloadingN(done, total);
         });
         await refresh();
       } catch (err) {
-        line.textContent = `İndirme tamamlanamadı: ${err.message}`;
+        line.textContent = T.settings.downloadFailed(err.message);
         line.className = 'hint warn';
       } finally {
         download.disabled = false;
@@ -326,13 +332,13 @@ function renderOfflineCard() {
   });
   row.appendChild(download);
 
-  row.appendChild(button('Güncelleme ara', {
+  row.appendChild(button(T.settings.checkUpdate, {
     class: 'btn ghost',
     onclick: async () => {
       const waiting = await checkForUpdate();
       line.textContent = waiting
-        ? 'Güncelleme hazır — ana sayfadaki bandı kullanın.'
-        : 'Zaten en son sürümdesiniz.';
+        ? T.settings.updateWaiting
+        : T.settings.upToDate;
     },
   }));
 
@@ -369,18 +375,18 @@ async function fillAudioCredits(mount) {
   }
   const speakers = [...bySpeaker.entries()].sort((a, b) => b[1] - a[1]);
 
-  mount.appendChild(el('h3', null, `Ana dili konuşurları — ${files.length} kelime kaydı`));
+  mount.appendChild(el('h3', null, T.settings.nativeRecordings(files.length)));
   mount.appendChild(el('p', null,
-    'Seslendirenler: ',
+    T.settings.voicesLabel,
     speakers.map(([name, n]) => `${name} (${n})`).join(', '),
-    '. Kaynak: ',
+    T.settings.sourceLabel,
     el('a', { href: 'https://lingualibre.org/', target: '_blank', rel: 'noreferrer' }, 'Lingua Libre'),
     ' / Wikimedia Commons.'));
   mount.appendChild(el('p', { class: 'hint' },
-    'Lisanslar: ',
+    T.settings.licencesLabel,
     [...byLicence.entries()].map(([lic, n]) => `${lic} × ${n}`).join(', '),
-    '. Değişiklikler: ', data.changes || '',
-    ' Uyarlamalar aynı lisansla sunulur.'));
+    T.settings.changesLabel, data.changes || '',
+    T.settings.shareAlike));
 
   const list = el('ul', { class: 'credit-list' });
   for (const [, f] of files.sort((a, b) => a[1].word.localeCompare(b[1].word, 'tr'))) {

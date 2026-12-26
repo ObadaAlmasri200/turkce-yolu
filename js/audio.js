@@ -15,6 +15,7 @@
  */
 
 import { slowVariant } from './audiokey.js';
+import { T } from './strings.js';
 
 const missing = new Set();
 
@@ -145,9 +146,9 @@ export function turkishVoice() {
 /** For Settings: what will actually happen when there is no MP3. */
 export function fallbackStatus() {
   const v = turkishVoice();
-  if (v === null) return { ok: false, label: 'Cihazda Türkçe ses yok' };
-  if (v === undefined) return { ok: true, label: 'Cihaz sesi (liste henüz yüklenmedi)' };
-  return { ok: true, label: `Cihaz sesi: ${v.name}` };
+  if (v === null) return { ok: false, label: T.audio.noTurkishVoice };
+  if (v === undefined) return { ok: true, label: T.audio.voiceListPending };
+  return { ok: true, label: T.audio.deviceVoice(v.name) };
 }
 
 /** Reset the missing-file memory. Used by the debug panel after a cache update. */

@@ -7,6 +7,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { installDom, uninstallDom, textOf, findButton, allButtons } from './helpers/dom.js';
+// Look buttons up through the strings table, not by their English words: the
+// §6 plan is for this interface to turn Turkish at A2, and a test that hard-
+// codes the copy would fail on a change of language rather than of behaviour.
+import { T } from '../js/strings.js';
 
 let renderExercise;
 
@@ -28,7 +32,7 @@ function run(ex) {
   return { node, calls };
 }
 
-test('a right choice reports correct and offers Devam', () => {
+test('a right choice reports correct and offers Continue', () => {
   const { node, calls } = run({
     type: 'choice', prompt: 'Hangisi doğru?', options: ['bir', 'iki', 'üç'], answer: 1,
     explain: 'iki = 2', keepOrder: true,
@@ -36,10 +40,10 @@ test('a right choice reports correct and offers Devam', () => {
   findButton(node, 'iki').click();
   assert.equal(calls.answers.length, 1);
   assert.equal(calls.answers[0].correct, true);
-  assert.match(textOf(node), /Doğru/);
+  assert.ok(textOf(node).includes(T.exercise.rightBang));
   assert.match(textOf(node), /iki = 2/);
 
-  findButton(node, 'Devam').click();
+  findButton(node, T.common.continue).click();
   assert.equal(calls.next, 1);
 });
 
@@ -50,7 +54,7 @@ test('a wrong choice reports wrong and shows the right answer', () => {
   findButton(node, 'bir').click();
   assert.equal(calls.answers[0].correct, false);
   assert.equal(calls.answers[0].expected, 'iki');
-  assert.match(textOf(node), /Doğru cevap/);
+  assert.ok(textOf(node).includes(T.exercise.theAnswerWas.trim()));
 });
 
 test('answering twice is ignored — the first answer stands', () => {
@@ -67,7 +71,7 @@ test('answering twice is ignored — the first answer stands', () => {
 test('a typed answer is compared the Turkish way', () => {
   const { node, calls } = run({ type: 'type', prompt: 'kış?', answers: ['kış'] });
   node.querySelector('input').value = 'KIŞ';
-  findButton(node, 'Kontrol et').click();
+  findButton(node, T.exercise.check).click();
   assert.equal(calls.answers[0].correct, true);
   assert.equal(Boolean(calls.answers[0].almost), false);
 });
@@ -75,7 +79,7 @@ test('a typed answer is compared the Turkish way', () => {
 test('a one-letter slip is accepted but flagged', () => {
   const { node, calls } = run({ type: 'type', prompt: 'merhaba?', answers: ['merhaba'] });
   node.querySelector('input').value = 'merhba';
-  findButton(node, 'Kontrol et').click();
+  findButton(node, T.exercise.check).click();
   assert.equal(calls.answers[0].correct, true);
   assert.equal(calls.answers[0].almost, true);
   assert.match(textOf(node), /Almost/);
@@ -83,7 +87,7 @@ test('a one-letter slip is accepted but flagged', () => {
 
 test('an empty answer does nothing at all', () => {
   const { node, calls } = run({ type: 'type', prompt: 'x', answers: ['ev'] });
-  findButton(node, 'Kontrol et').click();
+  findButton(node, T.exercise.check).click();
   assert.equal(calls.answers.length, 0);
 });
 
@@ -117,7 +121,7 @@ test('a sentence builder accepts the words tapped in order', () => {
     type: 'build', prompt: 'Build it', tokens: ['Benim', 'adım', 'Obada'], answer: 'Benim adım Obada',
   });
   for (const word of ['Benim', 'adım', 'Obada']) findButton(node, word).click();
-  findButton(node, 'Kontrol et').click();
+  findButton(node, T.exercise.check).click();
   assert.equal(calls.answers[0].correct, true);
   assert.equal(calls.answers[0].given, 'Benim adım Obada');
 });
@@ -131,7 +135,7 @@ test('the builder rejects the wrong order, and undo takes a word back', () => {
   findButton(node, 'Benim').click();
   findButton(node, 'adım').click();
   findButton(node, 'Obada').click();
-  findButton(node, 'Kontrol et').click();
+  findButton(node, T.exercise.check).click();
   assert.equal(calls.answers[0].correct, true);
 });
 
@@ -173,7 +177,7 @@ test('a listening item plays before it will accept anything', () => {
     { type: 'listen', prompt: 'Dinle', audio: 'audio/a1/x.mp3', text: 'Hava güzel.', answers: ['hava güzel'] },
     { player: { play: (src, text) => { played = [src, text]; } }, onAnswer() {}, onNext() {} },
   );
-  findButton(node, '🔊 Dinle').click();
+  findButton(node, T.common.listen).click();
   assert.deepEqual(played, ['audio/a1/x.mp3', 'Hava güzel.']);
 });
 
@@ -183,7 +187,7 @@ test('a listening item grades what was typed, not what was shown', () => {
   });
   assert.doesNotMatch(textOf(node), /yağıyor/, 'the text must not be on screen first');
   node.querySelector('input').value = 'Kar yağıyor';
-  findButton(node, 'Kontrol et').click();
+  findButton(node, T.exercise.check).click();
   assert.equal(calls.answers[0].correct, true);
 });
 
@@ -193,10 +197,10 @@ test('an open writing task is self-assessed against a rubric', () => {
     rubric: ['Adını söyledin mi?'],
   });
   node.querySelector('input').value = 'Merhaba, ben Obada.';
-  findButton(node, 'Gönder').click();
+  findButton(node, T.exercise.submit).click();
   assert.match(textOf(node), /Adını söyledin mi/);
   assert.match(textOf(node), /Ben Obada/);
-  findButton(node, 'Doğru').click();
+  findButton(node, T.common.correct).click();
   assert.equal(calls.answers[0].selfAssessed, true);
   assert.equal(calls.answers[0].correct, true);
 });
@@ -207,7 +211,7 @@ test('a writing task with accepted answers is graded, not self-assessed', () => 
     answers: ['bugün hava güzel', 'hava güzel'], lenient: true,
   });
   node.querySelector('input').value = 'Hava güzel.';
-  findButton(node, 'Kontrol et').click();
+  findButton(node, T.exercise.check).click();
   assert.equal(calls.answers[0].correct, true);
   assert.equal(Boolean(calls.answers[0].selfAssessed), false);
 });

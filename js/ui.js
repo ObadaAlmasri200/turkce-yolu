@@ -4,6 +4,7 @@
  */
 
 import { TR_KEYS } from './turkish.js';
+import { T } from './strings.js';
 
 /** el('div', { class: 'card' }, 'text', otherNode) */
 export function el(tag, props = null, ...children) {
@@ -76,7 +77,7 @@ export function insertAtCaret(input, text) {
 }
 
 /** A text input sized so iOS does not zoom (font-size >= 16px lives in CSS). */
-export function answerField({ placeholder = 'Cevabınız…', onEnter } = {}) {
+export function answerField({ placeholder = T.exercise.yourAnswer, onEnter } = {}) {
   const input = el('input', {
     type: 'text',
     class: 'answer',

@@ -16,6 +16,7 @@
 
 import { el, clear, answerField, button, shuffled } from './ui.js';
 import { checkAnyAnswer, trLower } from './turkish.js';
+import { T } from './strings.js';
 
 export const EXERCISE_TYPES = ['choice', 'type', 'suffix', 'build', 'match', 'listen', 'write'];
 
@@ -64,21 +65,21 @@ function renderFeedback(node, result, ex, ctx) {
   clear(node);
   const cls = result.correct ? (result.almost ? 'almost' : 'right') : 'wrong';
   const headline = result.selfAssessed
-    ? 'Kaydedildi'
+    ? T.exercise.saved
     : result.correct
       ? result.almost
         ? 'Almost — check the spelling'
-        : 'Doğru!'
-      : 'Yanlış';
+        : T.exercise.rightBang
+      : T.exercise.wrong;
   node.className = `ex-feedback ${cls}`;
   node.appendChild(el('p', { class: 'fb-head' }, headline));
   if (result.almost && result.expected) {
     node.appendChild(el('p', { class: 'fb-expected' }, 'You wrote ', el('b', null, result.given), ' — it is ', el('b', null, result.expected)));
   } else if (!result.correct && result.expected) {
-    node.appendChild(el('p', { class: 'fb-expected' }, 'Doğru cevap: ', el('b', null, result.expected)));
+    node.appendChild(el('p', { class: 'fb-expected' }, T.exercise.theAnswerWas, el('b', null, result.expected)));
   }
   if (ex.explain) node.appendChild(el('p', { class: 'fb-explain' }, ex.explain));
-  node.appendChild(button('Devam', { class: 'btn primary', onclick: () => ctx.onNext?.() }));
+  node.appendChild(button(T.common.continue, { class: 'btn primary', onclick: () => ctx.onNext?.() }));
 }
 
 /* ---------------------------------------------------------------- choice -- */
@@ -105,10 +106,10 @@ function buildChoice(body, ex, ctx, settle) {
 /* ------------------------------------------------------------------ type -- */
 
 function buildType(body, ex, ctx, settle) {
-  const field = answerField({ placeholder: 'Yazın…', onEnter: check });
+  const field = answerField({ placeholder: T.exercise.typeHere, onEnter: check });
   body.appendChild(field);
   if (ex.hint) body.appendChild(el('p', { class: 'hint' }, ex.hint));
-  const go = button('Kontrol et', { class: 'btn primary', onclick: check });
+  const go = button(T.exercise.check, { class: 'btn primary', onclick: check });
   body.appendChild(go);
 
   function check() {
@@ -183,7 +184,7 @@ function buildBuild(body, ex, ctx, settle) {
     }
     draw();
   } });
-  const go = button('Kontrol et', { class: 'btn primary', onclick: check });
+  const go = button(T.exercise.check, { class: 'btn primary', onclick: check });
   body.appendChild(el('div', { class: 'row' }, undo, go));
 
   function draw() {
@@ -273,7 +274,7 @@ function buildMatch(body, ex, ctx, settle) {
 /** Hear it, type it. No text shown until the answer is in. */
 function buildListen(body, ex, ctx, settle) {
   let plays = 0;
-  const play = button('🔊 Dinle', {
+  const play = button(T.common.listen, {
     class: 'btn primary big',
     onclick: async () => {
       plays += 1;
@@ -281,9 +282,9 @@ function buildListen(body, ex, ctx, settle) {
     },
   });
   body.appendChild(play);
-  const field = answerField({ placeholder: 'Duyduğunuzu yazın…', onEnter: check });
+  const field = answerField({ placeholder: T.exercise.typeWhatYouHear, onEnter: check });
   body.appendChild(field);
-  body.appendChild(button('Kontrol et', { class: 'btn', onclick: check }));
+  body.appendChild(button(T.exercise.check, { class: 'btn', onclick: check }));
 
   function check() {
     const given = field.input.value.trim();
@@ -308,26 +309,26 @@ function buildListen(body, ex, ctx, settle) {
  * "one short typed sentence").
  */
 function buildWrite(body, ex, ctx, settle) {
-  const field = answerField({ placeholder: 'Bir cümle yazın…' });
+  const field = answerField({ placeholder: T.exercise.writeASentence });
   field.input.setAttribute('enterkeyhint', 'enter');
   body.appendChild(field);
 
   if (ex.selfAssessed || !ex.answers || !ex.answers.length) {
     body.appendChild(
-      button('Gönder', {
+      button(T.exercise.submit, {
         class: 'btn primary',
         onclick: () => {
           const given = field.input.value.trim();
           if (!given) return;
           clear(body);
-          body.appendChild(el('p', { class: 'given' }, 'Yazdığınız: ', el('b', null, given)));
-          if (ex.sample) body.appendChild(el('p', { class: 'sample' }, 'Örnek: ', el('b', null, ex.sample)));
+          body.appendChild(el('p', { class: 'given' }, T.exercise.youWrote, el('b', null, given)));
+          if (ex.sample) body.appendChild(el('p', { class: 'sample' }, T.exercise.example, el('b', null, ex.sample)));
           if (ex.rubric) {
             body.appendChild(
               el('ul', { class: 'rubric' }, ex.rubric.map((r) => el('li', null, r))),
             );
           }
-          body.appendChild(el('p', { class: 'hint' }, 'Kendinizi değerlendirin:'));
+          body.appendChild(el('p', { class: 'hint' }, T.exercise.rateYourself));
           const row = el('div', { class: 'row' });
           const rate = (score, label) =>
             button(label, {
@@ -342,9 +343,9 @@ function buildWrite(body, ex, ctx, settle) {
                   score,
                 }),
             });
-          row.appendChild(rate(1, 'Doğru'));
-          row.appendChild(rate(0.5, 'Yaklaşık'));
-          row.appendChild(rate(0, 'Yanlış'));
+          row.appendChild(rate(1, T.common.correct));
+          row.appendChild(rate(0.5, T.common.almost));
+          row.appendChild(rate(0, T.common.wrong));
           body.appendChild(row);
         },
       }),
@@ -353,7 +354,7 @@ function buildWrite(body, ex, ctx, settle) {
   }
 
   body.appendChild(
-    button('Kontrol et', {
+    button(T.exercise.check, {
       class: 'btn primary',
       onclick: () => {
         const given = field.input.value.trim();

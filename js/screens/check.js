@@ -13,6 +13,7 @@ import { registerFailure } from '../srs.js';
 import { applyRevisionCheck, applyCheckpoint, applyReplacement } from '../gaps.js';
 import { completeNonLesson, firstDayOfUnit, unitOfDay } from '../progress.js';
 import { vocabCardId } from '../blocks/items.js';
+import { T } from '../strings.js';
 import { dayKey } from '../clock.js';
 
 export function runCheck(opts) {
@@ -47,7 +48,7 @@ export function runCheck(opts) {
     clear(head);
     head.appendChild(
       el('div', { class: 'head-row' },
-        el('button', { type: 'button', class: 'btn ghost small', onclick: () => onFinish?.({ left: true }) }, '‹ Ana sayfa'),
+        el('button', { type: 'button', class: 'btn ghost small', onclick: () => onFinish?.({ left: true }) }, T.common.back),
         el('span', { class: 'head-count' }, `${Math.min(index + 1, questions.length)}/${questions.length}`)),
     );
     head.appendChild(el('h1', { class: 'lesson-title' }, title));
@@ -190,22 +191,22 @@ export function runCheck(opts) {
 
 function renderOutcome({ kind, result, passMark, outcome, session, todayKey, onFinish }) {
   const root = el('div', { class: 'card done' });
-  root.appendChild(el('h2', null, 'Sonuç'));
+  root.appendChild(el('h2', null, T.check.result));
   root.appendChild(el('p', { class: 'score' }, `${result.correct}/${result.total} · ${pct(result.ratio)}`));
 
   if (passMark !== null) {
     root.appendChild(
       el('p', { class: result.ratio >= passMark ? 'right' : 'wrong' },
         result.ratio >= passMark
-          ? `Geçtiniz — ${pct(passMark)} gerekiyordu.`
-          : `${pct(passMark)} gerekiyordu.`),
+          ? T.check.passed(pct(passMark))
+          : T.check.needed(pct(passMark))),
     );
   }
   if (outcome.message) root.appendChild(el('p', { class: 'outcome' }, outcome.message));
 
   if (outcome.action === 'unlock-tomorrow' && outcome.canUnlockNow) {
     root.appendChild(
-      button('Yeni dersi bugün aç', {
+      button(T.check.unlockToday, {
         class: 'btn',
         onclick: async () => {
           await session.update((s) => ({ ...s, unlockNewLessonFrom: todayKey }));
@@ -223,14 +224,14 @@ function renderOutcome({ kind, result, passMark, outcome, session, todayKey, onF
       box.appendChild(
         el('ul', { class: 'scores' },
           outcome.scores.map((s) =>
-            el('li', null, s.unit != null ? `Ünite ${s.unit}: ` : `Gün ${s.day}: `, pct(s.ratio ?? 0))),
+            el('li', null, s.unit != null ? T.check.unitScore(s.unit) : T.check.dayScore(s.day), pct(s.ratio ?? 0))),
         ),
       );
     }
     const targetDay = outcome.resumeDay ?? firstDayOfUnit(outcome.proposedUnit);
     const label = outcome.proposedUnit != null
-      ? `Ünite ${outcome.proposedUnit}'e dön (Gün ${targetDay})`
-      : `Gün ${targetDay}'den başla`;
+      ? T.check.rollbackTo(outcome.proposedUnit, targetDay)
+      : T.check.resumeAt(targetDay);
     box.appendChild(
       el('div', { class: 'row' },
         button(label, {
@@ -247,7 +248,7 @@ function renderOutcome({ kind, result, passMark, outcome, session, todayKey, onF
             onFinish?.({ movedTo: targetDay });
           },
         }),
-        button('Hayır, olduğu gibi devam', {
+        button(T.check.keepGoing, {
           class: 'btn ghost',
           onclick: async () => {
             if (kind === 'placement') await session.update((s) => ({ ...s, placementDone: true }));
@@ -259,6 +260,6 @@ function renderOutcome({ kind, result, passMark, outcome, session, todayKey, onF
     return root;
   }
 
-  root.appendChild(button('Ana sayfa', { class: 'btn primary', onclick: () => onFinish?.({ completed: true }) }));
+  root.appendChild(button(T.common.home, { class: 'btn primary', onclick: () => onFinish?.({ completed: true }) }));
   return root;
 }

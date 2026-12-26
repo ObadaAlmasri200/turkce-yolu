@@ -8,20 +8,21 @@
  */
 
 import { shuffled } from '../ui.js';
+import { T } from '../strings.js';
 
 export const BLOCKS = [
-  { id: 'review', title: 'Tekrar', label: 'Warm-up review', minutes: 5 },
-  { id: 'vocab', title: 'Yeni kelimeler', label: 'New words', minutes: 4 },
-  { id: 'grammar', title: 'Dil bilgisi', label: 'Grammar bite', minutes: 3 },
-  { id: 'listening', title: 'Dinleme', label: 'Listening', minutes: 3 },
-  { id: 'practice', title: 'Alıştırma', label: 'Practice', minutes: 3 },
-  { id: 'speak', title: 'Konuşma', label: 'Speak', minutes: 2 },
-  { id: 'quiz', title: 'Küçük sınav', label: 'Exit quiz', minutes: 2 },
+  { id: 'review', title: T.blocks.review, label: 'Warm-up review', minutes: 5 },
+  { id: 'vocab', title: T.blocks.newWords, label: 'New words', minutes: 4 },
+  { id: 'grammar', title: T.blocks.grammar, label: 'Grammar bite', minutes: 3 },
+  { id: 'listening', title: T.blocks.listening, label: 'Listening', minutes: 3 },
+  { id: 'practice', title: T.blocks.practice, label: 'Practice', minutes: 3 },
+  { id: 'speak', title: T.blocks.speaking, label: 'Speak', minutes: 2 },
+  { id: 'quiz', title: T.blocks.quiz, label: 'Exit quiz', minutes: 2 },
 ];
 
 export const TEST_BLOCKS = [
-  { id: 'recap', title: 'Tekrar', label: 'Unit recap', minutes: 5 },
-  { id: 'test', title: 'Ünite testi', label: 'Unit test', minutes: 13 },
+  { id: 'recap', title: T.blocks.recap, label: 'Unit recap', minutes: 5 },
+  { id: 'test', title: T.blocks.unitTest, label: 'Unit test', minutes: 13 },
 ];
 
 export function cardId(kind, ref) {
@@ -73,7 +74,7 @@ export function blocksForLesson(lesson, opts = {}) {
       ref: item.tr,
       ex: {
         type: 'choice',
-        prompt: `“${item.tr}” ne demek?`,
+        prompt: T.exercise.whatDoesItMean(item.tr),
         options,
         answer: options.indexOf(item.en),
         explain: item.note || null,

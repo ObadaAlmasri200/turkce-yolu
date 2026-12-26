@@ -1,5 +1,55 @@
 # CHANGELOG.md — Türkçe Yolu
 
+## 2026-12-26 (seventh pass) - English interface, a real comeback, a problem log
+
+Four of the five things Obada asked for in this update.
+
+**The interface is English.** `js/strings.js` holds every word the interface
+says, in English and Turkish, and the fourteen files that used to hardcode
+Turkish read from it. §6 always planned for English through A1 and Turkish from
+A2; the app did neither, so this was a rewrite waiting to happen twice.
+`test/strings.test.js` reads the source and fails if a key the code uses is
+missing from either table. The Turkish being learned is untouched.
+
+Found while converting: the streak read `s.streak === 1 ? 'gun' : 'gun'`, both
+branches the same; `.levelrow .lvl` was a fixed 32px sized for "Yol", so
+"Journey" ran through its progress bar; and `<html lang="tr">` made the browser
+uppercase English with Turkish rules, rendering "Revision day" as "REVISION
+DAY" with a dotted I.
+
+**A comeback day revises before it tests.** §7 described a 5-minute recap after
+2-3 days and "15 min: review of the current unit, then a 10-question check"
+after 4-7. `planSession` filled in `plan.recap` and nothing read it; the
+revision band went straight to the check. Both are built now, from the lessons
+he was away from: grammar, then his shakiest words by SM-2 ease, then recall.
+
+Also fixed: a revision day landing on a unit boundary quizzed material never
+opened, because `currentDay` is the *next* lesson and the current unit had no
+completed days. `unitToRevise()` walks back.
+
+**Decision changed (Obada, 2026-12-26):** finishing a revision day opens the
+next lesson whatever the score. Under 70% still queues the weakest day and says
+so, but no longer claims to block anything - it never did. CLAUDE.md §7 updated.
+
+**The app records its own problems.** No backend and no analytics (§1) meant a
+fault on the phone left no trace. `js/errors.js` keeps the last 50 distinct
+problems on the device; Settings -> Problem report shows them and shares the
+text through the iOS share sheet. Nothing is sent anywhere. The one that
+mattered: `Session.update` caught save failures into a field only the hidden
+debug panel read.
+
+**Four review findings fixed.** The real one: the warm-up skipped review cards,
+because block 0 is rebuilt from the due set on every open while the saved
+cursor is a number. Also: a Day 7 unit test did not count towards the
+once-a-day gate. Two more (an answer filed against the wrong item, a double tap
+completing a lesson twice) are changed but *not reproduced* - the tests pass
+with and without the fix, so they are hardening, not demonstrated repairs.
+
+Still open: the male voice. Obada picked `en-US-AndrewMultilingualNeural`; the
+caveat about an English-locale voice teaching Turkish sounds (§4) is with him.
+
+404 tests pass.
+
 ## 2026-12-12 (sixth pass) - live on GitHub Pages
 
 Build order step 5 is done: the app is deployed and verified on the real URL.

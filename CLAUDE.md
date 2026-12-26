@@ -2,6 +2,8 @@
 
 Read this whole file before doing anything. It is the single source of truth for this project. If something here conflicts with what you think is best, raise it with me before changing course.
 
+Then read **`PROGRESS.md`** — this file says what to build; that one says how far it got, what is already decided, and what is next.
+
 ---
 
 ## 1. Who the learner is (me)

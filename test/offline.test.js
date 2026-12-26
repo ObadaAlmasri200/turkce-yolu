@@ -206,6 +206,13 @@ test('the worker never caches a failed response', () => {
   assert.match(sw, /fresh\.ok/);
 });
 
+const BINARY = new Set(['.mp3', '.png', '.jpg', '.jpeg', '.ico', '.woff2', '.webp']);
+function servedBytes(full) {
+  const raw = readFileSync(full);
+  if (BINARY.has(path.extname(full).toLowerCase())) return raw;
+  return Buffer.from(raw.toString('binary').split('\r\n').join('\n'), 'binary');
+}
+
 test('the build id matches the bytes it claims to describe', () => {
   // The whole update mechanism hangs on this: if the files change but the
   // build id does not, the browser sees an unchanged worker, never reinstalls,
@@ -222,7 +229,7 @@ test('the build id matches the bytes it claims to describe', () => {
     const full = path.join(ROOT, p);
     if (!existsSync(full)) continue;
     digest.update(Buffer.from(p, 'utf8'));
-    digest.update(readFileSync(full));
+    digest.update(servedBytes(full));   // LF, as the site serves it
   }
   assert.equal(digest.digest('hex').slice(0, 12), manifest.build,
     'sw-manifest.js is stale — run tools/make_cache_manifest.py');
@@ -238,13 +245,35 @@ test('the manifest hashes every file it lists', () => {
   assert.deepEqual(missing, [], `files with no hash:\n${missing.slice(0, 8).join('\n')}`);
 });
 
-test('each hash is the hash of that file', () => {
+// .gitattributes declares `* text=auto eol=lf`, so the repository - and so
+// GitHub Pages - serves text with LF endings, whatever core.autocrlf left in
+// the working copy. The manifest must describe the bytes that are SERVED, not
+// the ones on this disk, or it promises a file nobody can download.
+test('each hash is the hash of that file, as it will be served', () => {
   for (const [rel, hash] of Object.entries(manifest.hashes)) {
     const full = path.join(ROOT, rel);
     if (!existsSync(full)) continue;
-    const actual = createHash('sha256').update(readFileSync(full)).digest('hex').slice(0, 10);
+    const actual = createHash('sha256').update(servedBytes(full)).digest('hex').slice(0, 10);
     assert.equal(actual, hash, `${rel}: hash does not match its bytes`);
   }
+});
+
+test('no text file is hashed with Windows line endings', () => {
+  // Caught 2026-12-26: four files edited by a Python script on Windows were
+  // written back as CRLF, so the manifest described bytes that differed from
+  // the live site on every one of them. Hashing the served form fixes it; this
+  // test fails if that normalisation is ever removed.
+  const offenders = [];
+  for (const rel of Object.keys(manifest.hashes)) {
+    const full = path.join(ROOT, rel);
+    if (!existsSync(full) || BINARY.has(path.extname(full).toLowerCase())) continue;
+    const raw = readFileSync(full);
+    if (!raw.includes('\r\n')) continue;         // already LF on this machine
+    const naive = createHash('sha256').update(raw).digest('hex').slice(0, 10);
+    if (naive === manifest.hashes[rel]) offenders.push(rel);
+  }
+  assert.deepEqual(offenders, [],
+    'hashed as CRLF, but the site serves LF - run tools/make_cache_manifest.py');
 });
 
 test('an unchanged audio file keeps its hash across a rebuild', () => {

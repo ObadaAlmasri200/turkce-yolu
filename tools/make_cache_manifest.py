@@ -87,6 +87,24 @@ def size_of(paths):
     return sum((ROOT / p).stat().st_size for p in paths if (ROOT / p).exists())
 
 
+# .gitattributes declares `* text=auto eol=lf`, so the repository - and so
+# GitHub Pages - always serves text with LF endings. On Windows core.autocrlf
+# hands you CRLF in the working copy, and hashing that gives a manifest that
+# describes bytes nobody will ever download. Caught 2026-12-26: four files
+# edited here disagreed with the live site for exactly this reason. Hashing the
+# served form instead makes the manifest true on any machine, whatever the
+# checkout did. The binary list mirrors .gitattributes.
+BINARY_SUFFIXES = {".mp3", ".png", ".jpg", ".jpeg", ".ico", ".woff2", ".webp"}
+
+
+def served_bytes(path):
+    """The bytes a browser will receive for this file."""
+    raw = path.read_bytes()
+    if path.suffix.lower() in BINARY_SUFFIXES:
+        return raw
+    return raw.replace(b"\r\n", b"\n")
+
+
 def build_id(paths):
     """A hash over the bytes of every file the worker will serve."""
     digest = hashlib.sha256()
@@ -95,7 +113,7 @@ def build_id(paths):
         if not full.exists():
             continue
         digest.update(path.encode("utf-8"))
-        digest.update(full.read_bytes())
+        digest.update(served_bytes(full))
     return digest.hexdigest()[:12]
 
 
@@ -125,7 +143,7 @@ def render():
     for rel in everything:
         full = ROOT / rel
         if full.exists():
-            hashes[rel] = hashlib.sha256(full.read_bytes()).hexdigest()[:10]
+            hashes[rel] = hashlib.sha256(served_bytes(full)).hexdigest()[:10]
 
     manifest = {
         "build": build_id(everything),

@@ -23,9 +23,32 @@ const CONTENT = path.join(ROOT, 'content');
 const index = JSON.parse(readFileSync(path.join(CONTENT, 'index.json'), 'utf8'));
 const lessons = index.days.map((e) => JSON.parse(readFileSync(path.join(CONTENT, e.path), 'utf8')));
 
-test('the two voices are the ones §4 names', () => {
+test('the voices are the ones §4 names', () => {
   assert.equal(VOICES.f.id, 'tr-TR-EmelNeural');
-  assert.equal(VOICES.m.id, 'tr-TR-AhmetNeural');
+  // Changed 2026-12-26 on Obada's decision, after hearing eight candidates.
+  // Andrew is an English-locale multilingual voice, not a Turkish one; §4
+  // records why that was chosen knowingly.
+  assert.equal(VOICES.m.id, 'en-US-AndrewMultilingualNeural');
+  assert.equal(VOICES.m2.id, 'tr-TR-AhmetNeural');
+});
+
+test('the JavaScript and Python voice tables agree', () => {
+  // make_audio.py synthesises with its copy of this table while the app plays
+  // files named from this one. If they drift, the app asks for a path the
+  // generator never wrote, or plays a line in a voice nobody chose - and
+  // nothing else in the suite would notice.
+  const py = readFileSync(path.join(ROOT, 'tools', 'make_audio.py'), 'utf8');
+  // To the dict's own closing brace, not the first inner one.
+  const start = py.indexOf('VOICES = {');
+  const table = py.slice(start, py.indexOf('\n}', start));
+  for (const [slot, voice] of Object.entries(VOICES)) {
+    const row = new RegExp(`"${slot}":\\s*\\{[^}]*"id":\\s*"([^"]+)"[^}]*"pitch":\\s*"([^"]+)"[^}]*"rate":\\s*"([^"]+)"`);
+    const m = table.match(row);
+    assert.ok(m, `tools/make_audio.py has no voice slot "${slot}"`);
+    assert.equal(m[1], voice.id, `voice id for "${slot}"`);
+    assert.equal(m[2], voice.pitch, `pitch for "${slot}"`);
+    assert.equal(m[3], voice.rate, `rate for "${slot}"`);
+  }
 });
 
 test('slugify folds Turkish letters the way they are read', () => {

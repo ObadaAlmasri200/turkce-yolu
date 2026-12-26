@@ -20,7 +20,12 @@
  */
 export const VOICES = {
   f: { id: 'tr-TR-EmelNeural', letter: 'f', pitch: '+0Hz', rate: '+0%' },
-  m: { id: 'tr-TR-AhmetNeural', letter: 'm', pitch: '+0Hz', rate: '+0%' },
+  // Changed 2026-12-26: Ahmet read the male half of the dialogues like a
+  // machine. Andrew is an English-locale multilingual voice rather than a
+  // Turkish one — §4's warning about English voices applies, and Obada chose
+  // it anyway after hearing eight candidates. The filename uses the slot
+  // ('m'), not the voice id, so swapping back costs only a regeneration.
+  m: { id: 'en-US-AndrewMultilingualNeural', letter: 'm', pitch: '+0Hz', rate: '+0%' },
   m2: { id: 'tr-TR-AhmetNeural', letter: 'm2', pitch: '-14Hz', rate: '-5%' },
 };
 

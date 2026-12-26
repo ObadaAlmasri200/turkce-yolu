@@ -49,11 +49,22 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 AUDIO = ROOT / "audio"
 
-# Mirrors VOICES in js/audiokey.js. "m2" is Ahmet pitched down and slowed a
-# little, so a dialogue between two men sounds like two men.
+# Mirrors VOICES in js/audiokey.js. Change both or neither.
+#
+# "m" was tr-TR-AhmetNeural until 2026-12-26. Obada listened to eight
+# candidates reading the same three lines from the app and picked Andrew: Ahmet
+# read his half of the dialogues like a machine. Andrew is an English-locale
+# MULTILINGUAL voice, not a Turkish one - CLAUDE.md section 4 warns that an
+# English voice teaches the wrong sounds, and he took that decision knowingly.
+# To go back, put tr-TR-AhmetNeural here and run:
+#     .venv/Scripts/python tools/make_audio.py --voice m --force
+#
+# "m2" stays Ahmet, pitched down and slowed a little. It is a second male
+# character, not him, and keeping it means two men in a dialogue are now two
+# genuinely different voices rather than one voice pitched twice.
 VOICES = {
     "f": {"id": "tr-TR-EmelNeural", "pitch": "+0Hz", "rate": "+0%"},
-    "m": {"id": "tr-TR-AhmetNeural", "pitch": "+0Hz", "rate": "+0%"},
+    "m": {"id": "en-US-AndrewMultilingualNeural", "pitch": "+0Hz", "rate": "+0%"},
     "m2": {"id": "tr-TR-AhmetNeural", "pitch": "-14Hz", "rate": "-5%"},
 }
 
@@ -289,16 +300,24 @@ def normalise(path):
     its example sentence. A measured gain is exact, and because it is linear it
     does not squash the dynamics of speech the way a compressor would.
 
-    The gain is capped so the true peak stays under TRUE_PEAK, so a file with
-    loud peaks ends up a little quieter rather than clipped.
+    The full gain is applied and a true-peak limiter catches what would clip.
+    Capping the gain at the headroom instead (which is what this did until
+    2026-12-26) means a file with loud peaks never reaches the target at all:
+    Andrew has a wider crest factor than Ahmet, so after the voice change the
+    male lines sat between -16.4 and -19.8 LUFS - a 3.4 dB jump between lines,
+    which is exactly what section 4's "levelled to -16 LUFS" is there to
+    prevent. With the limiter the same files land inside about 1 dB, and it is
+    still one encode, so no extra generation loss.
     """
-    loudness, peak = measure(path)
+    loudness, _peak = measure(path)
     gain = float(LUFS) - loudness
-    headroom = float(TRUE_PEAK) - peak
-    gain = min(gain, headroom)
+    limit = 10 ** (float(TRUE_PEAK) / 20.0)      # dBTP -> linear, for alimiter
     tmp = path.with_name(path.name + ".norm.mp3")
     try:
-        run_ffmpeg(["-i", str(path), "-af", "volume=%.2fdB" % gain,
+        run_ffmpeg(["-i", str(path),
+                    "-af", "volume=%.2fdB,alimiter=level_in=1:level_out=1:"
+                           "limit=%.4f:attack=5:release=50:level=disabled"
+                           % (gain, limit),
                     "-ac", "1", "-ar", "24000", "-b:a", "64k", "-f", "mp3", str(tmp)])
     except RuntimeError:
         tmp.unlink(missing_ok=True)
@@ -453,6 +472,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--day", type=int, action="append", help="only this day; repeatable")
     ap.add_argument("--force", action="store_true", help="rebuild files that exist")
+    ap.add_argument("--voice", action="append", choices=sorted(VOICES),
+                    help="only lines spoken by this voice slot; repeatable")
     ap.add_argument("--list", action="store_true", help="say what is missing and stop")
     ap.add_argument("--prune", action="store_true",
                     help="delete recordings the content no longer asks for")
@@ -461,6 +482,15 @@ def main():
     args = ap.parse_args()
 
     jobs = collect(set(args.day) if args.day else None)
+    if args.voice:
+        # A job can be an exchange, so keep it if ANY of its turns is spoken by
+        # one of the wanted slots. Used to swap a single voice without
+        # resynthesising the other 300-odd files.
+        wanted_voices = set(args.voice)
+        jobs = [j for j in jobs
+                if wanted_voices & {t["voice"] for t in j["turns"]}]
+        print("filtered to %d job(s) spoken by %s"
+              % (len(jobs), ", ".join(sorted(wanted_voices))))
     missing = [j for j in jobs if not (ROOT / j["path"]).exists()]
 
     print("%d files wanted, %d missing" % (len(jobs), len(missing)))

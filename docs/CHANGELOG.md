@@ -1,5 +1,46 @@
 # CHANGELOG.md — Türkçe Yolu
 
+## 2026-12-26 (eighth pass) - Unit 3: the classroom
+
+Build order step 6 begins. Days 15-21 are written, so the app now holds three
+units of the twelve A1 needs.
+
+**What Unit 3 teaches.** Day 15 bu/su/o with ne and kim; Day 16 everyday
+objects and `bir` doing duty as "a"; Day 17 the mI question particle; Day 18
+var and yok; Day 19 the plural -lAr; Day 20 classroom language. Day 21 is the
+review and its 20-question test.
+
+**Fifty new words, each one checked before it was written in.** Origin came
+from TDK's `gts` endpoint (RESEARCH.md 2.2 - queried on the laptop at build
+time, nothing from TDK ships) and frequency from `tools/tr_50k.txt`. Twelve
+are Arabic-origin, 24% of the unit, a little above the 18-20% CURRICULUM.md
+plans for A1 but these are the words the frequency list actually puts first.
+
+Three claims were checked rather than assumed, and all three came back against
+what the spelling suggests: **tahta** is Persian, **para** is Persian, and
+**sandalye** is Arabic but not the word Obada would use (he says كرسي). Each
+note says so instead of claiming a bridge that is not there.
+
+**hayir is a false friend, and now says so.** It is خير, "good", but everyday
+Turkish uses it for "no". The badge is red and the note explains that the
+Arabic sense survives only in `hayirli olsun`.
+
+**var and yok are taught through Syrian Arabic.** They do the work of فيه and
+ما فيه, which makes this the cheapest grammar in the unit for this learner.
+Day 18 says that outright.
+
+**Two fixes the checks caught.** Day 17 had two vocabulary examples written as
+two-party exchanges with no `voices`, which CLAUDE.md section 5 requires -
+without it one voice reads both halves. Day 21 had 21 questions, not 20, and
+the extra one asked whether something "across the room" was su or o, which is
+genuinely ambiguous; dropping it fixed the count and the question.
+
+**`su` collides with `su`.** The demonstrative folds to the same filename as
+"water", already recorded in Unit 1. It is written to `audio/a1/shu.mp3`.
+
+`content/index.json` now lists Unit 3 and days 15-21. The word-count test was
+widened from 101 to 151 words and says what the next unit should do to it.
+
 ## 2026-12-26 (seventh pass) - English interface, a real comeback, a problem log
 
 Four of the five things Obada asked for in this update.

@@ -200,8 +200,8 @@
       {
         "speaker": "Öğretmen",
         "voice": "f",
-        "tr": "Kitapları açın ve on beşinci sayfaya bakın.",
-        "en": "Open your books and look at page fifteen."
+        "tr": "Kitapları açın. Sayfa on beş.",
+        "en": "Open your books. Page fifteen."
       },
       {
         "speaker": "Obada",
@@ -212,8 +212,8 @@
       {
         "speaker": "Öğretmen",
         "voice": "f",
-        "tr": "Tabii. Kitapları açın. Sayfa on beş.",
-        "en": "Of course. Open your books. Page fifteen."
+        "tr": "Tabii. Kitapları açın, lütfen. Sayfa on beş.",
+        "en": "Of course. Open your books, please. Page fifteen."
       },
       {
         "speaker": "Obada",

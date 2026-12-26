@@ -249,8 +249,9 @@ test('a word is introduced in exactly one lesson', () => {
 
 test('the written word count is in the range CURRICULUM.md plans', () => {
   const total = lessons.reduce((n, { data }) => n + (data.vocab ? data.vocab.length : 0), 0);
-  // Units 1-2 are planned at 49 + 52 = 101 words, test days excluded.
-  assert.ok(total >= 90 && total <= 110, `${total} words across days 1-14`);
+  // CURRICULUM.md plans 49 + 52 + 50 = 151 words for Units 1-3, test days
+  // excluded. Widen this when a unit is added, and say what it is planned at.
+  assert.ok(total >= 140 && total <= 162, `${total} words across days 1-21`);
 });
 
 test('every lesson points at the Maarif unit it follows', () => {

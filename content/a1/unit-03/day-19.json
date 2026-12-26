@@ -250,8 +250,8 @@
       {
         "speaker": "Öğretmen",
         "voice": "f",
-        "tr": "Kitaplar burada. Herkese iki kitap var.",
-        "en": "The books are here. There are two books for everyone."
+        "tr": "Kitaplar burada. Her öğrenciye iki kitap.",
+        "en": "The books are here. Two books per student."
       },
       {
         "speaker": "Obada",

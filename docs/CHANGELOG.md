@@ -1,5 +1,46 @@
 # CHANGELOG.md — Türkçe Yolu
 
+## 2026-12-26 (ninth pass) - Readable grammar, and one command to ship
+
+**Grammar tables keep their columns on a phone.** An explanation mixes prose,
+which must wrap, with small space-aligned tables, which must not — wrapping
+destroys the columns that carry the meaning. They shared one `<pre>` in a
+proportional font, so at 375px nothing lined up and rows broke mid-phrase:
+"just there, where you are / pointing". `explainParts()` in `ui.js` now splits
+an explanation and the grammar block renders each run in its own element.
+
+A table is recognised by its **columns**, not its indent. Day 1 indents two
+long sentences about the i / dotless-i pair; boxing those would mean scrolling
+109 characters to finish a sentence, so they stay prose. A row wrapped by hand
+onto a deeper indent still belongs to its table, which is how Day 10's sen/siz
+block survives. This repaired the fourteen days already written without
+touching their content. Measured at 375px: 44 characters fit, the widest table
+scrolls inside its own box, and the page itself does not scroll sideways.
+
+**Adding a unit is now content, not code.** `content/index.json` is how the app
+finds its lessons, and it was edited by hand — the step easiest to forget, and
+the one that makes a finished unit invisible. `tools/make_index.py` generates
+it from the day files plus the `### Unit N — Title · Days A–B` headings in
+CURRICULUM.md. It reproduces the hand-made file exactly: all 21 day rows
+identical, with Units 1-2 gaining the fuller Maarif reference.
+
+`tools/release.py` runs the four steps that must all happen and must happen in
+order — index, audio, manifest, tests — and prints `=== ready ===` only if
+every one passed. `--check` reports staleness without changing anything.
+
+It also works around a bug that has cost this project twice: **make_audio.py
+exits 0 even when recordings failed**, because the speech service drops
+connections at random under load. release.py reads the printed summary instead
+of the exit code and retries the gaps rather than leaving silent lines.
+
+Six tests in `test/index.test.js` fail if the index was not regenerated, and
+name the day the app cannot see. Verified not to be vacuous: adding an
+unregistered day-22 file failed two of them and `make_index.py --check` named
+day 22. 503 tests pass.
+
+`docs/DEPLOY.md` now documents adding a unit end to end, and CLAUDE.md §12
+records both decisions.
+
 ## 2026-12-26 (eighth pass) - Unit 3: the classroom
 
 Build order step 6 begins. Days 15-21 are written, so the app now holds three

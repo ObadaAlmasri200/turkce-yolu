@@ -140,13 +140,25 @@ wifi.
 
 ## Shipping a change later
 
-```powershell
-python tools/make_cache_manifest.py
-```
+**One command does the whole build.** From the project root:
 
 ```powershell
-npm test
+.venv/Scripts/python tools/release.py
 ```
+
+That runs the four steps that must all happen, in the order they must happen in:
+
+| Step | Tool | Why it cannot be skipped |
+|---|---|---|
+| 1. Index | `make_index.py` | The app finds lessons through `content/index.json`. A day missing from it is invisible, however good its JSON is. |
+| 2. Audio | `make_audio.py` | Any line without a recording falls back to the device voice — or stays silent, which §4 prefers to a wrong accent. |
+| 3. Manifest | `make_cache_manifest.py` | This is what tells the phone there is a new version at all. |
+| 4. Tests | `npm test` | Catches a stale index or manifest, broken content, and bad answer keys. |
+
+When it finishes it prints **=== ready ===**. If it stops instead, it says which
+step failed and nothing has been published.
+
+Then publish:
 
 ```powershell
 git add -A; if ($?) { git commit -m "what changed" }
@@ -156,19 +168,50 @@ git add -A; if ($?) { git commit -m "what changed" }
 git push
 ```
 
-Regenerating the manifest is not optional — it is what tells the phone there is
-a new version. `npm test` fails if you forget, by recomputing the build hash
-and comparing.
+GitHub Pages serves the repository directly, so **the push is the release.**
 
-Within a minute or two of the push, the app shows **"Güncelleme hazır.
-Yenilemek için dokunun."** the next time it is opened. Tapping it hands over to
-the new version and reloads.
+To see whether anything is out of date without changing a file:
+
+```powershell
+.venv/Scripts/python tools/release.py --check
+```
+
+## Adding a unit — what actually has to be written
+
+Adding Unit 4 and beyond is **content, not code**. Nothing in `/js` has to
+change to teach new material.
+
+1. Write `content/a1/unit-04/day-22.json` … `day-28.json`, following the shape
+   of an existing day and the plan in `docs/CURRICULUM.md`.
+2. Run `tools/release.py`.
+3. Commit and push.
+
+The unit's title and day range are read from the `### Unit N — Title · Days A–B`
+heading in `docs/CURRICULUM.md`, so the index needs no hand-editing. If you
+forget to re-run the tool, `npm test` fails and names the day it cannot see.
+
+Two things that have gone wrong before, now handled for you:
+
+- **`make_audio.py` exits 0 even when recordings failed.** The speech service
+  drops connections at random under load, and the exit code does not show it.
+  `release.py` reads the printed summary instead and retries the gaps, up to
+  three times, rather than leaving silent lines in a lesson.
+- **A filename collision.** Vocabulary audio is named after the word with the
+  Turkish letters folded away, so `şu` and `su` want the same file. `şu` is
+  written to `shu.mp3`. If a new word collides with one already recorded, give
+  it its own `audio` path in the content.
+
+## What the update costs your phone
+
+Within a minute or two of the push, the app shows **"Update ready. Tap to
+reload."** the next time it is opened. Tapping it hands over to the new version
+and reloads.
 
 An update does **not** re-download the audio. The lessons live in their own
 cache that each new build migrates, refetching only files whose content
 actually changed; measured against a local server's request log, a code-only
-change costs **330 KB**, not 17.6 MB. That matters on mobile data, and it means
-an update never leaves you without the lessons you had already downloaded.
+change costs **330 KB**, not the whole library. Adding a unit costs only that
+unit's new recordings.
 
-If the banner never appears, it is almost always a stale manifest — regenerate
-it and push again.
+If the banner never appears, it is almost always a stale manifest — run
+`tools/release.py` and push again.

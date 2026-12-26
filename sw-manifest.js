@@ -5,7 +5,7 @@
  * change here is what makes a new version reach the phone.
  */
 self.CACHE_MANIFEST = {
- "build": "5bb64a3fd42a",
+ "build": "e3931db2341e",
  "version": "0.4.0",
  "shell": [
   "./",
@@ -1445,7 +1445,7 @@ self.CACHE_MANIFEST = {
   "icons/icon-192.png": "633ca4b083",
   "icons/icon-512-maskable.png": "5f525307b4",
   "icons/icon-512.png": "679b024197",
-  "content/index.json": "fd5e16f9c5",
+  "content/index.json": "50c13cb99b",
   "content/a1/unit-01/day-01.json": "6f61d8d61f",
   "audio/a1/alfabe.mp3": "050d7ea4a0",
   "audio/a1/alfabe.slow.mp3": "e859358440",
@@ -2667,7 +2667,7 @@ self.CACHE_MANIFEST = {
   "audio/line/f-fc7d8e99-evet.slow.mp3": "a373b38121"
  },
  "bytes": {
-  "shell": 301047,
+  "shell": 301140,
   "days": {
    "1": 1131547,
    "2": 1393757,
@@ -2691,6 +2691,6 @@ self.CACHE_MANIFEST = {
    "20": 1569752,
    "21": 1797796
   },
-  "total": 27815933
+  "total": 27816026
  }
 };

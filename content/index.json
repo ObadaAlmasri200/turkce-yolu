@@ -6,7 +6,7 @@
     "firstDay": 1,
     "lastDay": 21
   },
-  "note": "Only A1 Units 1-3 are written so far (CLAUDE.md §11 step 6). Days 22+ load as 'not written yet'.",
+  "note": "Only A1 Units 1-3 are written so far. Days 22+ load as 'not written yet'.",
   "levels": [
     {
       "id": "a1",
@@ -35,7 +35,7 @@
       "unit": 1,
       "level": "a1",
       "title": "Başlangıç: Merhaba",
-      "maarif": "Maarif A1 — MERHABA opener",
+      "maarif": "Maarif A1: the MERHABA opener, pp. 8–9 (alfabe, renkler, sayılar, günler, aylar, mevsimler, hava, sınıf dili)",
       "firstDay": 1,
       "lastDay": 7,
       "written": true
@@ -44,7 +44,7 @@
       "unit": 2,
       "level": "a1",
       "title": "Tanışalım",
-      "maarif": "Maarif A1 Unit 1",
+      "maarif": "Maarif A1 Unit 1 (A. Merhaba · B. Nerelisin?)",
       "firstDay": 8,
       "lastDay": 14,
       "written": true

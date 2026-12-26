@@ -168,3 +168,5 @@ Read this whole file before doing anything. It is the single source of truth for
 - Before deleting, renaming or overwriting any of my original files, show me what will change and wait for my OK.
 - Keep a `/docs/CHANGELOG.md` and keep this file updated if we change a decision.
 - When you finish a phase, tell me in under 10 lines: what's done, what to test on the iPhone, and what's next.
+- **After any content change, run `.venv/Scripts/python tools/release.py`** and push only if it prints `=== ready ===`. It rebuilds `content/index.json`, the audio and `sw-manifest.js`, then runs the tests, in that order. Decided 2026-12-26: adding a unit must be writing JSON, not writing code, so the index is generated from the day files plus the `### Unit N — Title · Days A–B` headings in CURRICULUM.md, never edited by hand. `npm test` fails and names the day if it was not re-run.
+- `make_audio.py` exits 0 even when recordings failed — the speech service drops connections under load. Never trust its exit code; read its `made N, skipped N, failed N` line. `release.py` does this and retries.

@@ -258,6 +258,26 @@ p { margin: 0 0 .6rem; }
 .example-en { color: var(--muted); font-size: .92rem; margin: 0; }
 .explain { white-space: pre-wrap; font: inherit; font-size: .97rem; margin: 0 0 12px; }
 
+/* The aligned tables inside a grammar explanation (see explainParts in ui.js).
+   Columns are made of spaces, so they only line up in a monospace font, and
+   they must not wrap: a wrapped row loses the alignment that carries the
+   meaning. Long rows scroll sideways inside this box instead, which keeps the
+   page itself from scrolling on a 375px phone. */
+.explain-table {
+  white-space: pre;
+  overflow-x: auto;
+  max-width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .76rem;
+  line-height: 1.6;
+  margin: 0 0 14px;
+  padding: 8px 10px;
+  background: var(--card-2, rgba(255, 255, 255, .04));
+  border-radius: 8px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
 .bridge { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 8px 0; font-size: 1.05rem; }
 .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: .72rem; font-weight: 700; margin-left: 6px; }
 .ar-badge { background: var(--right-bg); color: var(--right); }

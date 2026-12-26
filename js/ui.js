@@ -133,3 +133,68 @@ export function scrollTop() {
   try { window.scrollTo({ top: 0, behavior: 'instant' }); }
   catch { window.scrollTo(0, 0); }
 }
+
+/**
+ * Split a grammar explanation into runs of prose and runs of aligned table.
+ *
+ * The content writes its little tables as indented, space-aligned lines:
+ *
+ *     bu    this    - here, within reach
+ *     su    that    - just there, where you are pointing
+ *
+ * Those two kinds of text want opposite things. Prose wants to wrap to the
+ * screen. A table wants to keep its columns and scroll sideways instead,
+ * because wrapping destroys the alignment that carries the meaning. They were
+ * sharing one <pre> in a proportional font, so on a 375px phone the columns
+ * never lined up and long rows broke mid-phrase ("just there, where you are /
+ * pointing"). Splitting them here lets each get the element it needs, and it
+ * fixes the units already written without touching their content.
+ *
+ * A line belongs to a table when it starts with two or more spaces followed by
+ * something. Blank lines end whichever run is open; the margins put the gap
+ * back, so nothing is lost.
+ *
+ * @param {string} text
+ * @returns {{kind: 'prose'|'table', text: string}[]}
+ */
+export function explainParts(text) {
+  const lines = String(text ?? '').split('\n');
+
+  // Indented, yes - but a table is recognised by its COLUMNS, not its indent.
+  // Day 1 indents two long sentences about the i/dotless-i pair; forcing those
+  // into a non-wrapping monospace box would make the reader scroll 109
+  // characters to finish a sentence. A real table row has a gap of two or more
+  // spaces INSIDE it, holding the columns apart.
+  const indented = (l) => /^ {2,}\S/.test(l);
+  const hasColumns = (l) => /\S {2,}\S/.test(l);
+
+  const runs = [];
+  let open = null;
+  for (const line of lines) {
+    if (line.trim() === '') { if (open) open.lines.push(line); continue; }
+    const cls = indented(line) ? 'indented' : 'flat';
+    if (!open || open.cls !== cls) { open = { cls, lines: [] }; runs.push(open); }
+    open.lines.push(line);
+  }
+
+  const parts = [];
+  for (const run of runs) {
+    // Drop blank lines at either end: the CSS margin supplies the spacing.
+    const body = run.lines.slice();
+    while (body.length && body[0].trim() === '') body.shift();
+    while (body.length && body[body.length - 1].trim() === '') body.pop();
+    if (!body.length) continue;
+
+    const isTable = run.cls === 'indented' && body.some(hasColumns);
+    const kind = isTable ? 'table' : 'prose';
+    const prev = parts[parts.length - 1];
+    // Indented prose is still prose: fold it back into the paragraph before it
+    // so it wraps and reads exactly as it did.
+    if (prev && prev.kind === 'prose' && kind === 'prose') {
+      prev.text += '\n\n' + body.join('\n');
+    } else {
+      parts.push({ kind, text: body.join('\n') });
+    }
+  }
+  return parts;
+}

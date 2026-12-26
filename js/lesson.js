@@ -7,7 +7,7 @@
  * mid-lesson close lives in session.state.lessonInProgress.
  */
 
-import { el, clear, button, scrollTop, pct } from './ui.js';
+import { el, clear, button, scrollTop, pct, explainParts } from './ui.js';
 import { renderExercise } from './exercise.js';
 import { blocksForLesson, blocksForTest, blocksForComeback, countItems, normalizeCursor, vocabCardId } from './blocks/items.js';
 import { newCard, review as reviewCard, registerFailure, GRADE } from './srs.js';
@@ -419,7 +419,11 @@ function renderGrammar(item, ctx) {
   const root = el('div', { class: 'card grammar' });
   root.appendChild(el('p', { class: 'kicker' }, T.lesson.grammarKicker));
   root.appendChild(el('h2', null, g.point || ''));
-  if (g.explain) root.appendChild(el('pre', { class: 'explain' }, g.explain));
+  for (const part of explainParts(g.explain)) {
+    root.appendChild(el('pre', {
+      class: part.kind === 'table' ? 'explain explain-table' : 'explain',
+    }, part.text));
+  }
   for (const ex of g.examples || []) {
     root.appendChild(
       el('div', { class: 'example-box' },

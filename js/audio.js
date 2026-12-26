@@ -16,6 +16,7 @@
 
 import { slowVariant } from './audiokey.js';
 import { T } from './strings.js';
+import { recordProblem } from './errors.js';
 
 const missing = new Set();
 
@@ -74,6 +75,7 @@ export class Player {
           } catch (err) {
             missing.add(slow);
             this.lastError = err;
+            recordProblem('audio', `slow recording would not play`, slow);
           }
         }
       }
@@ -84,6 +86,7 @@ export class Player {
         } catch (err) {
           missing.add(src);
           this.lastError = err;
+          recordProblem('audio', `recording would not play`, src);
         }
       }
     }

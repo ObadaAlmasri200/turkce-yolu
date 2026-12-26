@@ -3,6 +3,7 @@
 // Shape follows CLAUDE.md §7 and adds the bookkeeping the gap rules need.
 
 import { dayKey, now } from './clock.js';
+import { recordProblem } from './errors.js';
 import { currentDay as deriveCurrentDay, computeStreak } from './progress.js';
 
 export const SCHEMA_VERSION = 1;
@@ -111,6 +112,10 @@ export class Session {
       this.lastSaveError = null;
     } catch (e) {
       this.lastSaveError = e;
+      // Progress that could not be written is the worst thing that can happen
+      // here (§2.2), and until now it was swallowed: lastSaveError was only
+      // ever read by the hidden debug panel.
+      recordProblem('save', e, `day ${this.state && this.state.currentDay}`);
     }
     return this.state;
   }

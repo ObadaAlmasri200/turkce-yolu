@@ -5,6 +5,7 @@
 
 import { el, clear, button } from './ui.js';
 import { Store, requestPersistence } from './store.js';
+import { startRecording, recordProblem } from './errors.js';
 import { Session, APP_VERSION } from './state.js';
 import { Player } from './audio.js';
 import { planSession, spreadDeferred } from './gaps.js';
@@ -42,6 +43,8 @@ export async function boot(rootNode) {
   mount.appendChild(el('p', { class: 'hint loading' }, T.app.loading));
 
   const store = Store.fromEnvironment(globalThis);
+  // Before the session, so a failure opening it is itself recorded.
+  await startRecording({ store, version: APP_VERSION });
   session = await Session.open(store);
   player = new Player({ speed: session.state.settings.audioSpeed || 1 });
 
@@ -53,6 +56,7 @@ export async function boot(rootNode) {
   try {
     index = await loadIndex();
   } catch (err) {
+    recordProblem('content', 'the lesson index would not load', err && err.message);
     clear(mount).appendChild(
       el('div', { class: 'screen' },
         el('h1', null, T.app.contentFailed),

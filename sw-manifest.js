@@ -5,7 +5,7 @@
  * change here is what makes a new version reach the phone.
  */
 self.CACHE_MANIFEST = {
- "build": "1a8e66f743dd",
+ "build": "6be4f72edcc1",
  "version": "0.4.0",
  "shell": [
   "./",
@@ -18,6 +18,7 @@ self.CACHE_MANIFEST = {
   "js/clock.js",
   "js/content.js",
   "js/debug.js",
+  "js/errors.js",
   "js/exercise.js",
   "js/gaps.js",
   "js/lesson.js",
@@ -914,23 +915,24 @@ self.CACHE_MANIFEST = {
  "hashes": {
   "index.html": "a42e22b468",
   "manifest.webmanifest": "776566385d",
-  "css/app.css": "aa44226d07",
-  "js/app.js": "74a8943f89",
-  "js/audio.js": "a465082474",
+  "css/app.css": "36413b6e3a",
+  "js/app.js": "febbddaaf1",
+  "js/audio.js": "2954dcc192",
   "js/audiokey.js": "62c4c014ab",
   "js/clock.js": "55f4c0f8a8",
-  "js/content.js": "346d00d67c",
+  "js/content.js": "c39e18d0a1",
   "js/debug.js": "c732ded547",
+  "js/errors.js": "e678acfed5",
   "js/exercise.js": "dd4d0d3f0a",
   "js/gaps.js": "dd7cfa5610",
   "js/lesson.js": "a54d4bb26a",
-  "js/offline.js": "495dfce1ab",
+  "js/offline.js": "db23b65a0c",
   "js/progress.js": "6e44d3c3a2",
   "js/quizgen.js": "6887ec5a75",
   "js/srs.js": "223baee345",
-  "js/state.js": "b4582cc1c1",
+  "js/state.js": "66f12eb9e8",
   "js/store.js": "5df0feefb1",
-  "js/strings.js": "a8dc5239ff",
+  "js/strings.js": "5dc9484353",
   "js/turkish.js": "c19ee0f507",
   "js/ui.js": "96dfd9aa6e",
   "js/blocks/items.js": "273d53f457",
@@ -938,7 +940,7 @@ self.CACHE_MANIFEST = {
   "js/screens/home.js": "bd4162591a",
   "js/screens/progress.js": "9fb7b7beb1",
   "js/screens/review.js": "448eed3106",
-  "js/screens/settings.js": "82ee02b8c5",
+  "js/screens/settings.js": "e0b9b532ae",
   "icons/favicon-32.png": "6091e022f5",
   "icons/icon-180.png": "1653befb4f",
   "icons/icon-192.png": "633ca4b083",
@@ -1721,7 +1723,7 @@ self.CACHE_MANIFEST = {
   "audio/line/f-e68135f7-siz.slow.mp3": "294a660db1"
  },
  "bytes": {
-  "shell": 279506,
+  "shell": 290678,
   "days": {
    "1": 1148059,
    "2": 1471709,
@@ -1738,6 +1740,6 @@ self.CACHE_MANIFEST = {
    "13": 1574750,
    "14": 927511
   },
-  "total": 18487230
+  "total": 18498402
  }
 };

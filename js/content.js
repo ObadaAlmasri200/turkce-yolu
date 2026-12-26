@@ -4,6 +4,8 @@
  * (CLAUDE.md §4: "lazy-load each level's content and audio").
  */
 
+import { recordProblem } from './errors.js';
+
 const dayCache = new Map();
 let indexPromise = null;
 
@@ -52,6 +54,7 @@ export async function loadDay(day) {
     })
     .catch((err) => {
       dayCache.delete(day);
+      recordProblem('content', `Day ${day} would not load`, err && err.message);
       throw err;
     });
   dayCache.set(day, promise);

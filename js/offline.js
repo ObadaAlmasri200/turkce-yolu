@@ -7,6 +7,8 @@
  * to keep working without them. They are how it goes offline, not how it runs.
  */
 
+import { recordProblem } from './errors.js';
+
 let registration = null;
 let reloading = false;
 
@@ -25,6 +27,7 @@ export async function startOffline({ onUpdateReady } = {}) {
   } catch (err) {
     // A file:// page or a sandboxed context. Not fatal: no offline, that's all.
     console.warn('service worker did not register:', err.message);
+    recordProblem('sw', 'offline support did not switch on', err && err.message);
     return null;
   }
 

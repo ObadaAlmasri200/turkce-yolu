@@ -9,6 +9,7 @@ import { exportBackup, parseBackup, blankState, APP_VERSION, SCHEMA_VERSION } fr
 import { storageEstimate, requestPersistence } from '../store.js';
 import { fallbackStatus } from '../audio.js';
 import { cacheStatus, downloadDays, megabytes, checkForUpdate, onSlowConnection } from '../offline.js';
+import { problems, clearProblems, problemReportText } from '../errors.js';
 import { lineAudio } from '../audiokey.js';
 import { T } from '../strings.js';
 import { dayKey } from '../clock.js';
@@ -106,6 +107,8 @@ export function renderSettings({ session, player, go, onVersionTap, todayKey = d
   /* ------------------------------------------------------------- offline -- */
   root.appendChild(renderOfflineCard());
 
+  root.appendChild(renderProblemCard(session));
+
   /* ------------------------------------------------------------- storage -- */
   const storageBox = el('section', { class: 'card' });
   storageBox.appendChild(el('h2', null, T.settings.storage));
@@ -168,6 +171,77 @@ function toggleRow(label, value, onChange) {
   if (value) input.setAttribute('checked', '');
   input.addEventListener('change', () => onChange(input.checked));
   return el('label', { class: 'toggle' }, el('span', null, label), input);
+}
+
+/* ------------------------------------------------------- problem report -- */
+
+/**
+ * What the app noticed going wrong, on this phone only.
+ *
+ * There is no backend and no analytics, so without this a fault on the phone
+ * leaves no trace at all. Nothing here is sent anywhere: the share button
+ * hands the text to the iOS share sheet and Obada decides where it goes.
+ */
+function renderProblemCard(session) {
+  const box = el('section', { class: 'card' });
+  box.appendChild(el('h2', null, T.settings.problemsHead));
+
+  const list = el('div', { class: 'problems' });
+  const draw = () => {
+    clear(list);
+    const found = problems();
+    if (!found.length) {
+      list.appendChild(el('p', { class: 'hint' }, T.settings.problemsNone));
+      return;
+    }
+    for (const p of found.slice(0, 20)) {
+      list.appendChild(
+        el('div', { class: 'problem' },
+          el('p', { class: 'problem-head' },
+            el('span', { class: `tag tag-${p.kind}` }, p.kind),
+            ' ',
+            p.first.slice(0, 16).replace('T', ' '),
+            p.count > 1 ? el('span', { class: 'problem-count' }, ` ×${p.count}`) : null),
+          el('p', { class: 'problem-msg' }, p.message),
+          p.detail ? el('p', { class: 'problem-detail' }, p.detail) : null),
+      );
+    }
+  };
+  draw();
+  box.appendChild(el('p', { class: 'hint' }, T.settings.problemsHint));
+  box.appendChild(list);
+  box.appendChild(
+    el('div', { class: 'row' },
+      button(T.settings.problemsShare, {
+        class: 'btn', onclick: () => shareProblems(session),
+      }),
+      button(T.settings.problemsClear, {
+        class: 'btn ghost', onclick: async () => { await clearProblems(); draw(); },
+      })),
+  );
+  return box;
+}
+
+async function shareProblems(session) {
+  const text = problemReportText(session.state);
+  const name = `turkce-yolu-problems-${dayKey()}.txt`;
+  try {
+    if (navigator.canShare && typeof File !== 'undefined') {
+      const file = new File([text], name, { type: 'text/plain' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: T.settings.problemsShareTitle });
+        return;
+      }
+    }
+  } catch {
+    // Fall through to a download.
+  }
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+  const a = el('a', { href: url, download: name });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 async function doExport(session, box) {

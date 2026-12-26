@@ -45,10 +45,29 @@ once-a-day gate. Two more (an answer filed against the wrong item, a double tap
 completing a lesson twice) are changed but *not reproduced* - the tests pass
 with and without the fix, so they are hardening, not demonstrated repairs.
 
-Still open: the male voice. Obada picked `en-US-AndrewMultilingualNeural`; the
-caveat about an English-locale voice teaching Turkish sounds (§4) is with him.
+**The male voice is Andrew.** `en-US-AndrewMultilingualNeural` replaces
+`tr-TR-AhmetNeural` for the "m" slot; 78 files regenerated. `m2` stays Ahmet
+pitched down, so two men in a dialogue are now two different voices rather than
+one voice pitched twice. Obada chose this after hearing eight candidates, and
+knowing §4's warning that an English-locale voice teaches the wrong sounds -
+the reasoning and the way back are recorded in §4 itself.
 
-404 tests pass.
+`make_audio.py --voice m` is new: rebuild one voice without touching the other
+300-odd files.
+
+Levelling fixed in the process. `normalise()` capped its gain at the available
+headroom, so a peaky file never reached the target. Andrew has a wider crest
+factor than Ahmet and the first run left the male lines at -16.4 to -19.8 LUFS,
+a 3.4 dB jump between lines. It now applies the full gain and limits the true
+peak instead. Measured over all 78: -16.1 to -17.2, spread 1.1 dB, mean -16.6.
+The untouched female files are -16.4 to -18.2, so the speakers are within
+0.6 dB of each other.
+
+Noted, not changed: short clips carry up to ~1.2 s of trailing silence (a
+one-word file is 1.872 s whatever the word). Pre-existing - the female files
+built weeks ago have the same floor - and harmless; the speech is complete.
+
+405 tests pass.
 
 ## 2026-12-12 (sixth pass) - live on GitHub Pages
 

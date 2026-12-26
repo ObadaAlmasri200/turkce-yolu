@@ -1,0 +1,421 @@
+{
+  "id": "a1-u03-d19",
+  "level": "a1",
+  "unit": 3,
+  "day": 19,
+  "kind": "lesson",
+  "title": "Çokluk eki -lAr",
+  "canDo": "I can make any noun plural, and I know when Turkish leaves the plural off.",
+  "maarif": "Maarif Türkçe A1 Unit 2 — Çokluk eki",
+  "estMinutes": 18,
+  "vocab": [
+    {
+      "tr": "insan",
+      "en": "human, person",
+      "ar": "إنسان",
+      "ipa": "/inˈsan/",
+      "audio": "audio/a1/insan.mp3",
+      "example": {
+        "tr": "İstanbul'da çok insan var.",
+        "en": "There are a lot of people in Istanbul."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "إنسان",
+      "falseFriend": false,
+      "note": "TDK: Ar. insān. Identical to yours. The plural insanlar means 'people' in general.",
+      "verified": true,
+      "freqRank": 320
+    },
+    {
+      "tr": "kardeş",
+      "en": "sibling; brother or sister",
+      "ar": "أَخ / أُخت",
+      "ipa": "/kaɾˈdeʃ/",
+      "audio": "audio/a1/kardes.mp3",
+      "example": {
+        "tr": "İki kardeşim var.",
+        "en": "I have two siblings."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "One word for brother AND sister — Turkish does not split them. For the sex, say erkek kardeş or kız kardeş.",
+      "verified": true,
+      "freqRank": 1659
+    },
+    {
+      "tr": "kız",
+      "en": "girl; daughter",
+      "ar": "بِنت",
+      "ipa": "/kɯz/",
+      "audio": "audio/a1/kiz.mp3",
+      "example": {
+        "tr": "Bu kız benim kardeşim.",
+        "en": "This girl is my sister."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Like بنت, it means both 'girl' and 'daughter'. Undotted ı.",
+      "verified": true,
+      "freqRank": 143
+    },
+    {
+      "tr": "erkek",
+      "en": "man, male",
+      "ar": "ذَكَر / رَجُل",
+      "ipa": "/eɾˈcec/",
+      "audio": "audio/a1/erkek.mp3",
+      "example": {
+        "tr": "Erkek kardeşim mühendis.",
+        "en": "My brother is an engineer."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Used as an adjective to mark the sex: erkek kardeş = brother. Both k's are soft, like the c in 'cute'.",
+      "verified": true,
+      "freqRank": 327
+    },
+    {
+      "tr": "sınıf",
+      "en": "class; classroom",
+      "ar": "صَفّ",
+      "ipa": "/sɯˈnɯf/",
+      "audio": "audio/a1/sinif.mp3",
+      "example": {
+        "tr": "Sınıfta on öğrenci var.",
+        "en": "There are ten students in the class."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "صنف",
+      "falseFriend": false,
+      "note": "TDK: Ar. ṣinf — صنف, 'kind, category'. Turkish narrowed it to a school class. The everyday Arabic for classroom is صف, so the meaning shifted a little.",
+      "verified": true,
+      "freqRank": 1652
+    },
+    {
+      "tr": "ders",
+      "en": "lesson",
+      "ar": "دَرس",
+      "ipa": "/deɾs/",
+      "audio": "audio/a1/ders.mp3",
+      "example": {
+        "tr": "Bugün üç ders var.",
+        "en": "There are three lessons today."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "درس",
+      "falseFriend": false,
+      "note": "TDK: Ar. ders. Same word, same meaning. Ders çalışmak = to study.",
+      "verified": true,
+      "freqRank": 1285
+    },
+    {
+      "tr": "şey",
+      "en": "thing",
+      "ar": "شَيء",
+      "ipa": "/ʃej/",
+      "audio": "audio/a1/sey.mp3",
+      "example": {
+        "tr": "Bir şey sorabilir miyim?",
+        "en": "May I ask something?"
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "شيء",
+      "falseFriend": false,
+      "note": "TDK: Ar. şeyʾ. Rank 17 — the highest-ranked Arabic word in spoken Turkish. 'Bir şey değil' (it's nothing) you already know.",
+      "verified": true,
+      "freqRank": 17
+    },
+    {
+      "tr": "yer",
+      "en": "place; seat; ground",
+      "ar": "مَكان",
+      "ipa": "/jeɾ/",
+      "audio": "audio/a1/yer.mp3",
+      "example": {
+        "tr": "Yer var mı?",
+        "en": "Is there room (a seat)?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 220. 'Yer var mı?' on a bus means 'is there a seat?' — pair it with yesterday's var.",
+      "verified": true,
+      "freqRank": 220
+    },
+    {
+      "tr": "tane",
+      "en": "piece, item (counter)",
+      "ar": "حَبّة",
+      "ipa": "/taˈne/",
+      "audio": "audio/a1/tane.mp3",
+      "example": {
+        "tr": "Üç tane simit, lütfen.",
+        "en": "Three simits, please."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "TDK gives Persian dāne. It works like حبة when you buy things: üç tane = three of them. Optional, but very common in shops.",
+      "verified": true,
+      "freqRank": 262
+    }
+  ],
+  "grammar": {
+    "point": "-lAr: two endings, and that is the entire plural system",
+    "explain": "Arabic plurals have to be learned one word at a time. كتاب becomes كُتُب, رجل becomes رِجال, بيت becomes بُيوت — broken plurals, no rule you can trust. Turkish has nothing like that.\n\nThere are **two endings**, and vowel harmony picks between them:\n\n  last vowel of the word     ending     example\n  a, ı, o, u   (back)        -lar       kitap  → kitaplar\n  e, i, ö, ü   (front)       -ler       ev     → evler\n\nThat is the whole rule. It never breaks.\n\n  kız      → kızlar        girls\n  insan    → insanlar      people\n  sınıf    → sınıflar      classes\n  soru     → sorular       questions\n  erkek    → erkekler      men\n  ders     → dersler       lessons\n  şey      → şeyler        things\n  öğrenci  → öğrenciler    students\n\nLook at the last vowel only. In kitap the last vowel is a → -lar. In öğrenci the last vowel is i → -ler. The earlier vowels do not matter.\n\n**Now the rule that catches everyone.** After a number, Turkish does NOT use the plural:\n\n  iki kitap          two books       NOT iki kitaplar\n  beş öğrenci        five students   NOT beş öğrenciler\n  on gün             ten days        NOT on günler\n\nThe number already says there is more than one, so the ending would be repeating itself. Arabic does mark the plural after numbers (ثلاثة كتب), so this one needs real attention. Say it to yourself a few times: **iki kitap, iki kitap.**\n\nThe same goes after çok (many):\n\n  çok insan var      there are many people\n\n**tane**, the counter. In shops you will hear a counting word between the number and the thing, much like حبة:\n\n  üç tane simit      three simits\n  iki tane çay       two teas\n\nIt is optional — üç simit is also correct — but it sounds natural and buys you a moment to think.",
+    "examples": [
+      {
+        "tr": "Sınıfta on öğrenci var.",
+        "en": "There are ten students in the class.",
+        "note": "A number, so öğrenci stays singular."
+      },
+      {
+        "tr": "Öğrenciler sınıfta.",
+        "en": "The students are in the class.",
+        "note": "No number, so the plural ending appears."
+      },
+      {
+        "tr": "— Kaç kardeşin var? — İki kardeşim var.",
+        "en": "— How many siblings do you have? — I have two siblings.",
+        "note": "iki kardeş, never iki kardeşler.",
+        "voices": [
+          "f",
+          "m"
+        ]
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "Which is correct Turkish for 'five books'?",
+      "options": [
+        "beş kitaplar",
+        "beş kitap",
+        "beşler kitap"
+      ],
+      "answer": 1,
+      "explain": "A number is already plural enough. The noun stays singular: beş kitap."
+    }
+  },
+  "dialogue": {
+    "title": "Yeni sınıf",
+    "setting": "Obada's teacher introduces the class on the first week of the course.",
+    "lines": [
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Hoş geldiniz. Bu sınıfta on öğrenci var.",
+        "en": "Welcome. There are ten students in this class."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "On öğrenci mi? Çok güzel.",
+        "en": "Ten students? Very nice."
+      },
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Evet. Öğrenciler çok iyi insanlar.",
+        "en": "Yes. The students are very good people."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Günde kaç ders var?",
+        "en": "How many lessons are there a day?"
+      },
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Üç ders. Dersler sabah.",
+        "en": "Three lessons. The lessons are in the morning."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Bir sorum var. Kitaplar nerede?",
+        "en": "I have a question. Where are the books?"
+      },
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Kitaplar burada. Herkese iki kitap var.",
+        "en": "The books are here. There are two books for everyone."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Anladım. Teşekkür ederim!",
+        "en": "I understand. Thank you!"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "How many students are in the class?",
+        "options": [
+          "three",
+          "ten",
+          "two"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "When are the lessons?",
+        "options": [
+          "in the morning",
+          "in the evening",
+          "at night"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "The teacher says 'iki kitap', not 'iki kitaplar'. Why?",
+        "options": [
+          "kitap has no plural",
+          "a number is already plural",
+          "it is a mistake"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "type",
+      "prompt": "Make it plural: ev →",
+      "answers": [
+        "evler"
+      ],
+      "hint": "last vowel e"
+    },
+    {
+      "type": "type",
+      "prompt": "Make it plural: kitap →",
+      "answers": [
+        "kitaplar"
+      ],
+      "hint": "last vowel a"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which is correct for 'three lessons'?",
+      "options": [
+        "üç dersler",
+        "üç ders",
+        "üçler ders"
+      ],
+      "answer": 1,
+      "explain": "No plural ending after a number."
+    },
+    {
+      "type": "type",
+      "prompt": "Make it plural: öğrenci →",
+      "answers": [
+        "öğrenciler"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "Compared to Arabic, the Turkish plural is...",
+      "options": [
+        "also irregular, learn each one",
+        "two endings, chosen by vowel harmony",
+        "always -lar"
+      ],
+      "answer": 1,
+      "explain": "-lar after a/ı/o/u, -ler after e/i/ö/ü. No broken plurals at all."
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'Three simits, please.'",
+      "tokens": [
+        "Üç",
+        "tane",
+        "simit",
+        "lütfen"
+      ],
+      "answer": "Üç tane simit lütfen",
+      "loose": true
+    }
+  ],
+  "quiz": [
+    {
+      "type": "type",
+      "prompt": "Plural of 'insan'",
+      "answers": [
+        "insanlar"
+      ],
+      "ref": "insan"
+    },
+    {
+      "type": "choice",
+      "prompt": "'two books' in Turkish",
+      "options": [
+        "iki kitaplar",
+        "iki kitap",
+        "ikiler kitap"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'thing' in Turkish",
+      "answers": [
+        "şey"
+      ],
+      "ref": "şey"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which ending does 'göz' take?",
+      "options": [
+        "-lar",
+        "-ler",
+        "either"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'lesson' in Turkish",
+      "answers": [
+        "ders"
+      ],
+      "ref": "ders"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Sınıfta on öğrenci var.",
+        "en": "There are ten students in the class."
+      },
+      {
+        "tr": "Üç tane simit, lütfen.",
+        "en": "Three simits, please."
+      },
+      {
+        "tr": "— Kaç kardeşin var? — İki kardeşim var.",
+        "en": "— How many siblings do you have? — I have two siblings.",
+        "voices": [
+          "f",
+          "m"
+        ]
+      }
+    ]
+  }
+}

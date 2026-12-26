@@ -1,0 +1,410 @@
+{
+  "id": "a1-u03-d20",
+  "level": "a1",
+  "unit": 3,
+  "day": 20,
+  "kind": "lesson",
+  "title": "Sınıf dili",
+  "canDo": "I can follow the instructions a teacher gives, and ask for help when I'm lost.",
+  "maarif": "Maarif Türkçe A1 Unit 2 — Sınıf dili",
+  "estMinutes": 18,
+  "vocab": [
+    {
+      "tr": "açmak",
+      "en": "to open; to turn on",
+      "ar": "فَتَحَ",
+      "ipa": "/atʃˈmak/",
+      "audio": "audio/a1/acmak.mp3",
+      "example": {
+        "tr": "Kitapları açın.",
+        "en": "Open your books."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Also 'to turn on' — ışığı aç (turn on the light), telefonu aç (answer the phone).",
+      "verified": true,
+      "freqRank": 3315
+    },
+    {
+      "tr": "kapatmak",
+      "en": "to close; to turn off",
+      "ar": "أَغلَقَ",
+      "ipa": "/kapatˈmak/",
+      "audio": "audio/a1/kapatmak.mp3",
+      "example": {
+        "tr": "Defterleri kapatın.",
+        "en": "Close your notebooks."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "The pair of açmak. Related to kapı, 'door', which you already know.",
+      "verified": true,
+      "freqRank": 6264
+    },
+    {
+      "tr": "dinlemek",
+      "en": "to listen",
+      "ar": "اِستَمَعَ",
+      "ipa": "/dinleˈmec/",
+      "audio": "audio/a1/dinlemek.mp3",
+      "example": {
+        "tr": "Lütfen dinleyin.",
+        "en": "Please listen."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Listening on purpose, as opposed to duymak (to hear by accident) — the same split as استمع / سمع.",
+      "verified": true,
+      "freqRank": 2587
+    },
+    {
+      "tr": "bakmak",
+      "en": "to look",
+      "ar": "نَظَرَ",
+      "ipa": "/bakˈmak/",
+      "audio": "audio/a1/bakmak.mp3",
+      "example": {
+        "tr": "Tahtaya bakın.",
+        "en": "Look at the board."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "'Bakar mısınız?' is how you call a waiter — literally 'would you look?', the Turkish 'excuse me!'",
+      "verified": true,
+      "freqRank": 1625
+    },
+    {
+      "tr": "söylemek",
+      "en": "to say, to tell",
+      "ar": "قالَ",
+      "ipa": "/søjleˈmec/",
+      "audio": "audio/a1/soylemek.mp3",
+      "example": {
+        "tr": "Tekrar söyleyin, lütfen.",
+        "en": "Say it again, please."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 451. 'Nasıl söylenir?' = how do you say it?",
+      "verified": true,
+      "freqRank": 451
+    },
+    {
+      "tr": "sormak",
+      "en": "to ask",
+      "ar": "سَأَلَ",
+      "ipa": "/soɾˈmak/",
+      "audio": "audio/a1/sormak.mp3",
+      "example": {
+        "tr": "Bir şey sormak istiyorum.",
+        "en": "I want to ask something."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "The family you now know: sormak (ask) → soru (question) → sorun (problem). Watch out: 'Sorun!' as an instruction means 'Ask!', the same letters as sorun, 'problem'.",
+      "verified": true,
+      "freqRank": 1791
+    },
+    {
+      "tr": "cevap",
+      "en": "answer",
+      "ar": "جَواب",
+      "ipa": "/dʒeˈvap/",
+      "audio": "audio/a1/cevap.mp3",
+      "example": {
+        "tr": "Cevap doğru mu?",
+        "en": "Is the answer correct?"
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "جواب",
+      "falseFriend": false,
+      "note": "TDK: Ar. cevāb. Yours already. 'Cevap vermek' = to give an answer, to answer. The p softens when an ending follows: cevabı.",
+      "verified": true,
+      "freqRank": 430
+    },
+    {
+      "tr": "beklemek",
+      "en": "to wait",
+      "ar": "اِنتَظَرَ",
+      "ipa": "/becleˈmec/",
+      "audio": "audio/a1/beklemek.mp3",
+      "example": {
+        "tr": "Bir dakika bekleyin.",
+        "en": "Wait a minute."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "'Bir dakika' (one minute) goes with it constantly. You will also hear 'Bekle!' from friends — the sen form.",
+      "verified": true,
+      "freqRank": 2933
+    }
+  ],
+  "grammar": {
+    "point": "Two shapes of a verb: the dictionary form, and the instruction",
+    "explain": "Every verb today ends in **-mAk**. That is the dictionary form, Turkish's مصدر:\n\n  açmak      to open\n  dinlemek   to listen\n  sormak     to ask\n\n-mak after a, ı, o, u · -mek after e, i, ö, ü. The same harmony as everything else. When you look a verb up, this is the form you will find.\n\nTo give an instruction, drop **-mAk** and add **-In**. This is the polite form a teacher uses with the class, and the one you should use with strangers:\n\n  aç-        + ın   → Açın.        Open.\n  kapat-     + ın   → Kapatın.     Close.\n  bak-       + ın   → Bakın.       Look.\n  sor-       + un   → Sorun.       Ask.\n  yaz-       + ın   → Yazın.       Write.\n\nFour forms, by harmony: -ın / -in / -un / -ün.\n\nIf the stem ends in a vowel, a buffer **y** slides in so two vowels never collide:\n\n  dinle-  + y + in  → Dinleyin.    Listen.\n  söyle-  + y + in  → Söyleyin.    Say it.\n  bekle-  + y + in  → Bekleyin.    Wait.\n  oku-    + y + un  → Okuyun.      Read.\n\nYou met this buffer already in öğrenciyim. Turkish does it everywhere.\n\n**What your teacher will actually say:**\n\n  Kitapları açın.          Open your books.\n  Defterleri kapatın.      Close your notebooks.\n  Dinleyin.                Listen.\n  Tahtaya bakın.           Look at the board.\n  Tekrar edin.             Repeat.\n  Yazın.                   Write.\n  Okuyun.                  Read.\n  Cevap verin.             Answer.\n\n**What you say back.** Learn these four whole — they are your lifeline in any classroom or shop:\n\n  Anlamadım.               I didn't understand.\n  Tekrar eder misiniz?     Could you repeat?\n  Bir sorum var.           I have a question.\n  Yavaş söyleyin, lütfen.  Please say it slowly.\n\nThe full imperative, including the friendly sen form, comes in Unit 4. For now, recognising -In when you hear it is enough.",
+    "examples": [
+      {
+        "tr": "— Kitapları açın, lütfen. — Tamam.",
+        "en": "— Open your books, please. — OK.",
+        "note": "aç- → açın, the polite instruction.",
+        "voices": [
+          "f",
+          "m"
+        ]
+      },
+      {
+        "tr": "Dinleyin ve tekrar edin.",
+        "en": "Listen and repeat.",
+        "note": "dinle- ends in a vowel, so the y buffer appears: dinleyin."
+      },
+      {
+        "tr": "— Anlamadım. Tekrar eder misiniz? — Tabii.",
+        "en": "— I didn't understand. Could you repeat? — Of course.",
+        "note": "The sentence to have ready at all times.",
+        "voices": [
+          "m",
+          "f"
+        ]
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "The verb is 'beklemek' (to wait). How does the teacher say 'Wait'?",
+      "options": [
+        "Beklin.",
+        "Bekleyin.",
+        "Beklemekin."
+      ],
+      "answer": 1,
+      "explain": "Drop -mek to get bekle-. It ends in a vowel, so a buffer y goes in before -in: bekleyin."
+    }
+  },
+  "dialogue": {
+    "title": "Anlamadım",
+    "setting": "Mid-lesson. The teacher is giving instructions faster than Obada can follow.",
+    "lines": [
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Kitapları açın ve on beşinci sayfaya bakın.",
+        "en": "Open your books and look at page fifteen."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Affedersiniz, anlamadım. Tekrar eder misiniz?",
+        "en": "Sorry, I didn't understand. Could you repeat?"
+      },
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Tabii. Kitapları açın. Sayfa on beş.",
+        "en": "Of course. Open your books. Page fifteen."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Anladım, teşekkürler. Bir sorum var.",
+        "en": "I understand, thanks. I have a question."
+      },
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Buyurun, sorun.",
+        "en": "Go ahead, ask."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Bu kelime ne demek?",
+        "en": "What does this word mean?"
+      },
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Güzel soru. Dinleyin ve tekrar edin.",
+        "en": "Good question. Listen and repeat."
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Yavaş söyleyin, lütfen!",
+        "en": "Please say it slowly!"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What does the teacher ask the class to do first?",
+        "options": [
+          "close their notebooks",
+          "open their books",
+          "listen to a recording"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What does Obada say when he is lost?",
+        "options": [
+          "Anladım",
+          "Anlamadım",
+          "Tamam"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "'Buyurun, sorun' means...",
+        "options": [
+          "Go ahead, ask",
+          "There is a problem",
+          "Please wait"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "type",
+      "prompt": "The verb is 'açmak'. Type the polite instruction 'Open.'",
+      "answers": [
+        "açın",
+        "açın."
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "'dinlemek' → the instruction is...",
+      "options": [
+        "dinlin",
+        "dinleyin",
+        "dinlemekin"
+      ],
+      "answer": 1,
+      "explain": "The stem dinle- ends in a vowel, so the buffer y goes in: dinleyin."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'I didn't understand.'",
+      "answers": [
+        "anlamadım",
+        "anlamadım."
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "Your teacher says 'Sorun!'. She means...",
+      "options": [
+        "There's a problem!",
+        "Ask!",
+        "Sit down!"
+      ],
+      "answer": 1,
+      "explain": "Same letters, two words: sorun the noun (problem) and sorun the instruction from sormak (ask). Context tells them apart."
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'Could you repeat?'",
+      "tokens": [
+        "Tekrar",
+        "eder",
+        "misiniz"
+      ],
+      "answer": "Tekrar eder misiniz",
+      "loose": true
+    },
+    {
+      "type": "type",
+      "prompt": "'answer' (the noun) in Turkish",
+      "answers": [
+        "cevap"
+      ],
+      "hint": "Arabic جواب"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "choice",
+      "prompt": "Every dictionary form of a Turkish verb ends in...",
+      "options": [
+        "-mAk",
+        "-In",
+        "-lAr"
+      ],
+      "answer": 0,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'to wait' (dictionary form)",
+      "answers": [
+        "beklemek"
+      ],
+      "ref": "beklemek"
+    },
+    {
+      "type": "choice",
+      "prompt": "Why is it 'söyleyin' and not 'söylein'?",
+      "options": [
+        "it is irregular",
+        "a buffer y stops two vowels colliding",
+        "the stress moves"
+      ],
+      "answer": 1,
+      "ref": "söylemek"
+    },
+    {
+      "type": "type",
+      "prompt": "'to listen' (dictionary form)",
+      "answers": [
+        "dinlemek"
+      ],
+      "ref": "dinlemek"
+    },
+    {
+      "type": "choice",
+      "prompt": "'Bakar mısınız?' in a restaurant means...",
+      "options": [
+        "Are you looking?",
+        "Excuse me! (calling the waiter)",
+        "May I look?"
+      ],
+      "answer": 1,
+      "ref": "bakmak"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Anlamadım. Tekrar eder misiniz?",
+        "en": "I didn't understand. Could you repeat?"
+      },
+      {
+        "tr": "Bir sorum var.",
+        "en": "I have a question."
+      },
+      {
+        "tr": "— Buyurun, sorun. — Bu kelime ne demek?",
+        "en": "— Go ahead, ask. — What does this word mean?",
+        "voices": [
+          "f",
+          "m"
+        ]
+      }
+    ]
+  }
+}

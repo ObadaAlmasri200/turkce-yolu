@@ -1,0 +1,421 @@
+{
+  "id": "a1-u03-d17",
+  "level": "a1",
+  "unit": 3,
+  "day": 17,
+  "kind": "lesson",
+  "title": "Soru eki: mı mi mu mü",
+  "canDo": "I can turn any sentence into a yes/no question, and answer one.",
+  "maarif": "Maarif Türkçe A1 Unit 2 — Soru eki mI",
+  "estMinutes": 18,
+  "vocab": [
+    {
+      "tr": "evet",
+      "en": "yes",
+      "ar": "نَعَم",
+      "ipa": "/eˈvet/",
+      "audio": "audio/a1/evet.mp3",
+      "example": {
+        "tr": "— Bu kalem mi? — Evet.",
+        "en": "— Is this a pen? — Yes.",
+        "voices": [
+          "f",
+          "m"
+        ]
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 12. Native Turkish, no relation to Arabic نعم.",
+      "verified": true,
+      "freqRank": 12
+    },
+    {
+      "tr": "hayır",
+      "en": "no",
+      "ar": "لا",
+      "ipa": "/haˈjɯɾ/",
+      "audio": "audio/a1/hayir.mp3",
+      "example": {
+        "tr": "— Türk müsünüz? — Hayır, Suriyeliyim.",
+        "en": "— Are you Turkish? — No, I'm Syrian.",
+        "voices": [
+          "f",
+          "m"
+        ]
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "خير",
+      "falseFriend": true,
+      "note": "FALSE FRIEND. TDK: Ar. ḫayr — خير, 'good'. In Turkish the everyday meaning is NO. It began as a polite refusal ('may it be for the good') and hardened into plain 'no'. The Arabic sense survives only in set phrases: hayırlı olsun, hayır kurumu (a charity). Hearing 'Hayır!' as 'good!' is the mistake to avoid.",
+      "verified": true,
+      "freqRank": 18
+    },
+    {
+      "tr": "doğru",
+      "en": "correct, true; straight",
+      "ar": "صَحيح",
+      "ipa": "/doːˈɾu/",
+      "audio": "audio/a1/dogru.mp3",
+      "example": {
+        "tr": "Cevap doğru.",
+        "en": "The answer is correct."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "The ğ is not a consonant here — it stretches the o. Say DOO-ru, never 'dog-ru'.",
+      "verified": true,
+      "freqRank": 78
+    },
+    {
+      "tr": "yanlış",
+      "en": "wrong, incorrect",
+      "ar": "خَطَأ",
+      "ipa": "/janˈlɯʃ/",
+      "audio": "audio/a1/yanlis.mp3",
+      "example": {
+        "tr": "Bu cevap yanlış.",
+        "en": "This answer is wrong."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Both vowels are the undotted ı: yan-LISH.",
+      "verified": true,
+      "freqRank": 286
+    },
+    {
+      "tr": "belki",
+      "en": "maybe, perhaps",
+      "ar": "رُبَّما",
+      "ipa": "/ˈbelci/",
+      "audio": "audio/a1/belki.mp3",
+      "example": {
+        "tr": "Belki yarın.",
+        "en": "Maybe tomorrow."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "TDK gives a mixed origin: Arabic bel (بل) + Persian ki. Because the Arabic half is only a particle, it is no help as a bridge, so it gets no badge. Stressed on the FIRST syllable, unusually: BEL-ki.",
+      "verified": true,
+      "freqRank": 76
+    },
+    {
+      "tr": "değil",
+      "en": "not (it is not)",
+      "ar": "لَيسَ",
+      "ipa": "/deˈil/",
+      "audio": "audio/a1/degil.mp3",
+      "example": {
+        "tr": "Bu kalem değil, defter.",
+        "en": "This isn't a pen, it's a notebook."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 16. The ğ is silent: say de-IL, two syllables, no g. This is Turkish's ليس.",
+      "verified": true,
+      "freqRank": 16
+    },
+    {
+      "tr": "soru",
+      "en": "question",
+      "ar": "سُؤال",
+      "ipa": "/soˈɾu/",
+      "audio": "audio/a1/soru.mp3",
+      "example": {
+        "tr": "Bir sorum var.",
+        "en": "I have a question."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "From sormak, to ask. 'Bir sorum var' is the sentence to raise your hand with.",
+      "verified": true,
+      "freqRank": 549
+    },
+    {
+      "tr": "öğrenmek",
+      "en": "to learn",
+      "ar": "تَعَلَّمَ",
+      "ipa": "/øːɾenˈmec/",
+      "audio": "audio/a1/ogrenmek.mp3",
+      "example": {
+        "tr": "Türkçe öğreniyorum.",
+        "en": "I'm learning Turkish."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Same family as öğrenci (student) and öğretmen (teacher), which you already know. öğ stretches the ö: EU-ren-mek.",
+      "verified": true,
+      "freqRank": 1028
+    }
+  ],
+  "grammar": {
+    "point": "mI — the question word that is never optional",
+    "explain": "In Arabic you can ask a yes/no question with your voice alone: أنت طالب؟ Turkish cannot. It needs a particle, and leaving it out is the single most common mistake an Arabic speaker makes.\n\nThe particle is mI, and it harmonises with the last vowel of the word in front of it:\n\n  last vowel   particle     example\n  a, ı         mı           Bu çanta mı?       Is this a bag?\n  e, i         mi           Bu kalem mi?       Is this a pen?\n  o, u         mu           O doktor mu?       Is he a doctor?\n  ö, ü         mü           Bu büyük mü?       Is this big?\n\nThree rules that matter:\n\n**1. It is written as a separate word, but said joined on.** This is the one spelling rule Turks themselves get wrong. 'Bu kalem mi?' — space before mi, always.\n\n**2. Person endings go ON the particle, not before it.**\n\n  Öğrenci misin?        Are you a student?       (sen)\n  Öğrenci misiniz?      Are you a student?       (siz)\n  Türk müsünüz?         Are you Turkish?         (siz)\n  Doktor muyum?         Am I a doctor?           (ben)\n\n**3. It sits after the word you are actually asking about.** Move it and you change the question:\n\n  Bu kalem mi?       Is this a PEN?        (or is it something else)\n  Bu mu kalem?       Is THIS the pen?      (or is it that one)\n\nAnswering:\n\n  Evet.                    Yes.\n  Hayır.                   No.\n  Evet, bu bir kalem.      Yes, this is a pen.\n  Hayır, bu kalem değil.   No, this isn't a pen.\n\nAnd the tag question you will hear a hundred times a day:\n\n  Güzel, değil mi?         Nice, isn't it?",
+    "examples": [
+      {
+        "tr": "— Bu senin çantan mı? — Evet, benim.",
+        "en": "— Is this your bag? — Yes, it's mine.",
+        "note": "çanta ends in a, so mı.",
+        "voices": [
+          "f",
+          "m"
+        ]
+      },
+      {
+        "tr": "— Öğrenci misiniz? — Hayır, mühendisim.",
+        "en": "— Are you a student? — No, I'm an engineer.",
+        "note": "The siz ending rides on the particle: mi + siniz.",
+        "voices": [
+          "f",
+          "m"
+        ]
+      },
+      {
+        "tr": "Bu doğru değil mi?",
+        "en": "This is right, isn't it?",
+        "note": "değil mi — the all-purpose tag."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "Which is the correct question for 'Are you Turkish?' (siz)",
+      "options": [
+        "Türk mi siniz?",
+        "Türk müsünüz?",
+        "Türksünüz mü?"
+      ],
+      "answer": 1,
+      "explain": "Türk ends in ü-coloured k, so the particle is mü, and the siz ending goes onto the particle: mü + sünüz."
+    }
+  },
+  "dialogue": {
+    "title": "Yeni komşu",
+    "setting": "Obada meets a neighbour on the stairs of his building in Istanbul.",
+    "lines": [
+      {
+        "speaker": "Komşu",
+        "voice": "f",
+        "tr": "Merhaba. Yeni komşu musunuz?",
+        "en": "Hello. Are you the new neighbour?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Evet, benim. Adım Obada.",
+        "en": "Yes, that's me. My name is Obada."
+      },
+      {
+        "speaker": "Komşu",
+        "voice": "f",
+        "tr": "Hoş geldiniz! Türk müsünüz?",
+        "en": "Welcome! Are you Turkish?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Hayır, Suriyeliyim. Ama Kahire'de yaşadım.",
+        "en": "No, I'm Syrian. But I lived in Cairo."
+      },
+      {
+        "speaker": "Komşu",
+        "voice": "f",
+        "tr": "Türkçe biliyor musunuz?",
+        "en": "Do you know Turkish?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Biraz. Öğreniyorum.",
+        "en": "A little. I'm learning."
+      },
+      {
+        "speaker": "Komşu",
+        "voice": "f",
+        "tr": "Çok güzel. Zor değil mi?",
+        "en": "Very good. It's hard, isn't it?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Biraz zor, ama güzel bir dil.",
+        "en": "A bit hard, but a beautiful language."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What does the neighbour ask first?",
+        "options": [
+          "whether he is Turkish",
+          "whether he is the new neighbour",
+          "whether he knows Turkish"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "How does Obada answer 'Türk müsünüz?'",
+        "options": [
+          "Evet",
+          "Hayır",
+          "Belki"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What does 'Zor değil mi?' mean?",
+        "options": [
+          "Is it not hard?",
+          "It's hard, isn't it?",
+          "It isn't hard."
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "'Bu çanta ___?' — which particle?",
+      "options": [
+        "mi",
+        "mı",
+        "mu"
+      ],
+      "answer": 1,
+      "explain": "çanta ends in a, so mı."
+    },
+    {
+      "type": "choice",
+      "prompt": "'O doktor ___?' — which particle?",
+      "options": [
+        "mı",
+        "mu",
+        "mü"
+      ],
+      "answer": 1,
+      "explain": "doktor ends in o, so mu."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'Is this a pen?'",
+      "answers": [
+        "bu kalem mi",
+        "bu kalem mi?"
+      ],
+      "hint": "mi is a separate word"
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'Are you a student?' (siz)",
+      "tokens": [
+        "Öğrenci",
+        "misiniz"
+      ],
+      "answer": "Öğrenci misiniz",
+      "loose": true
+    },
+    {
+      "type": "choice",
+      "prompt": "An Arabic speaker sees 'Hayır!'. What does it mean in Turkish?",
+      "options": [
+        "Good!",
+        "No!",
+        "Welcome!"
+      ],
+      "answer": 1,
+      "explain": "It is خير, but in everyday Turkish it means NO. The 'good' sense only survives in hayırlı olsun."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'This isn't a pen.'",
+      "answers": [
+        "bu kalem değil",
+        "bu kalem değil."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "choice",
+      "prompt": "Can you ask a yes/no question in Turkish with tone alone?",
+      "options": [
+        "Yes, like Arabic",
+        "No — mI is required",
+        "Only with siz"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'no' in Turkish",
+      "answers": [
+        "hayır"
+      ],
+      "ref": "hayır"
+    },
+    {
+      "type": "choice",
+      "prompt": "'Türk ___?' (siz)",
+      "options": [
+        "müsünüz",
+        "mısınız",
+        "misiniz"
+      ],
+      "answer": 0,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'wrong, incorrect' in Turkish",
+      "answers": [
+        "yanlış"
+      ],
+      "ref": "yanlış"
+    },
+    {
+      "type": "choice",
+      "prompt": "'değil' is pronounced...",
+      "options": [
+        "de-gil",
+        "de-il",
+        "dey-gil"
+      ],
+      "answer": 1,
+      "ref": "değil"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Bu kalem mi?",
+        "en": "Is this a pen?"
+      },
+      {
+        "tr": "Türkçe biliyor musunuz?",
+        "en": "Do you know Turkish?"
+      },
+      {
+        "tr": "— Türk müsünüz? — Hayır, Suriyeliyim.",
+        "en": "— Are you Turkish? — No, I'm Syrian.",
+        "voices": [
+          "f",
+          "m"
+        ]
+      }
+    ]
+  }
+}

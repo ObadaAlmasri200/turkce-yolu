@@ -1,0 +1,421 @@
+{
+  "id": "a1-u03-d16",
+  "level": "a1",
+  "unit": 3,
+  "day": 16,
+  "kind": "lesson",
+  "title": "Bu bir kalem",
+  "canDo": "I can name the everyday objects around me and say what something is.",
+  "maarif": "Maarif Türkçe A1 Unit 2 — Sınıf eşyaları",
+  "estMinutes": 17,
+  "vocab": [
+    {
+      "tr": "bir",
+      "en": "one; a, an",
+      "ar": "واحِد",
+      "ipa": "/biɾ/",
+      "audio": "audio/a1/bir.mp3",
+      "example": {
+        "tr": "Bu bir kalem.",
+        "en": "This is a pen."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 1 — the commonest word in spoken Turkish, because it is both the number one and the word 'a'.",
+      "verified": true,
+      "freqRank": 1
+    },
+    {
+      "tr": "kalem",
+      "en": "pen, pencil",
+      "ar": "قَلَم",
+      "ipa": "/kaˈlem/",
+      "audio": "audio/a1/kalem.mp3",
+      "example": {
+        "tr": "Bu kalem mavi.",
+        "en": "This pen is blue."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "قلم",
+      "falseFriend": false,
+      "note": "TDK: Ar. ḳalem. The same word you already use, same meaning. Turkish does not separate pen from pencil.",
+      "verified": true,
+      "freqRank": 4558
+    },
+    {
+      "tr": "defter",
+      "en": "notebook",
+      "ar": "دَفتَر",
+      "ipa": "/defˈteɾ/",
+      "audio": "audio/a1/defter.mp3",
+      "example": {
+        "tr": "Defter çantada.",
+        "en": "The notebook is in the bag."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "دفتر",
+      "falseFriend": false,
+      "note": "TDK: Ar. defter. Yours already.",
+      "verified": true,
+      "freqRank": 14163
+    },
+    {
+      "tr": "çanta",
+      "en": "bag",
+      "ar": "حَقيبة",
+      "ipa": "/tʃanˈta/",
+      "audio": "audio/a1/canta.mp3",
+      "example": {
+        "tr": "Bu çanta çok büyük.",
+        "en": "This bag is very big."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "ç is the 'ch' of 'chair'. CHAN-ta.",
+      "verified": true,
+      "freqRank": 3957
+    },
+    {
+      "tr": "sandalye",
+      "en": "chair",
+      "ar": "كُرسي",
+      "ipa": "/sanˈdalje/",
+      "audio": "audio/a1/sandalye.mp3",
+      "example": {
+        "tr": "Şu sandalye boş.",
+        "en": "That chair is empty."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "صندلية",
+      "falseFriend": false,
+      "note": "TDK: Ar. ṣandaliyye. Not the everyday Arabic word for chair — كرسي is — so this one may be new to you even though it is Arabic.",
+      "verified": true,
+      "freqRank": 5036
+    },
+    {
+      "tr": "tahta",
+      "en": "board; wood",
+      "ar": "سَبّورة / خَشَب",
+      "ipa": "/tahˈta/",
+      "audio": "audio/a1/tahta.mp3",
+      "example": {
+        "tr": "Öğretmen tahtada yazıyor.",
+        "en": "The teacher is writing on the board."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "TDK gives this as Persian (taḫte), not Arabic — so no badge, even though it looks like it could be one.",
+      "verified": true,
+      "freqRank": 4749
+    },
+    {
+      "tr": "telefon",
+      "en": "telephone",
+      "ar": "هاتِف",
+      "ipa": "/teleˈfon/",
+      "audio": "audio/a1/telefon.mp3",
+      "example": {
+        "tr": "Telefon masada.",
+        "en": "The phone is on the table."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "TDK: from French téléphone. Turkish spells foreign words as they are said, so you can always read them aloud.",
+      "verified": true,
+      "freqRank": 572
+    },
+    {
+      "tr": "saat",
+      "en": "hour; clock, watch",
+      "ar": "ساعة",
+      "ipa": "/saˈat/",
+      "audio": "audio/a1/saat.mp3",
+      "example": {
+        "tr": "Saat kaç?",
+        "en": "What time is it?"
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "ساعة",
+      "falseFriend": false,
+      "note": "TDK: Ar. sāʿat. Both meanings, exactly as in Arabic. Two a's, said apart: sa-at.",
+      "verified": true,
+      "freqRank": 214
+    },
+    {
+      "tr": "anahtar",
+      "en": "key",
+      "ar": "مِفتاح",
+      "ipa": "/anahˈtaɾ/",
+      "audio": "audio/a1/anahtar.mp3",
+      "example": {
+        "tr": "Anahtar nerede?",
+        "en": "Where is the key?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "TDK gives this as Greek. Worth knowing early — you will need it the day you rent a flat.",
+      "verified": true,
+      "freqRank": 2349
+    }
+  ],
+  "grammar": {
+    "point": "bir — the number one, doing a second job",
+    "explain": "Turkish has no word that only means 'a' or 'an'. It uses bir, the number one.\n\n  Bu bir kalem.      This is a pen.\n  Bu bir çanta.      This is a bag.\n\nIt goes straight in front of the noun, as in English.\n\nNow the part that surprises people: you can usually leave it out.\n\n  Bu kalem.          This is a pen.   ← perfectly normal\n  Bu bir kalem.      This is a pen.   ← also normal, slightly more 'a pen, one of several'\n\nBoth are correct. Arabic has no indefinite article either — هذا قلم — so the version without bir is the one that will feel natural to you, and it is the one you will hear most.\n\nUse bir when the 'one-ness' matters:\n\n  Bir çay, lütfen.             One tea, please.\n  Bir arkadaşım İstanbul'da.   A friend of mine is in Istanbul.\n\nOne caution. 'Bu kalem' can also mean 'this pen' — the two words side by side, no 'is'. Context separates them, and in speech the difference is heard in the pause:\n\n  Bu, kalem.    This | is a pen.     (a tiny pause after bu)\n  Bu kalem...   This pen...          (said as one phrase, and the sentence continues)",
+    "examples": [
+      {
+        "tr": "Bu bir defter.",
+        "en": "This is a notebook.",
+        "note": "With bir."
+      },
+      {
+        "tr": "Bu defter mavi.",
+        "en": "This notebook is blue.",
+        "note": "No bir — now 'bu defter' is one phrase, 'this notebook'."
+      },
+      {
+        "tr": "— Bu ne? — Bir anahtar.",
+        "en": "— What is this? — A key.",
+        "note": "A short answer keeps bir.",
+        "voices": [
+          "f",
+          "m"
+        ]
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "Which sentence means 'This notebook is blue' rather than 'This is a blue notebook'?",
+      "options": [
+        "Bu bir mavi defter.",
+        "Bu defter mavi.",
+        "Bu mavi bir defter."
+      ],
+      "answer": 1,
+      "explain": "Without bir, 'bu defter' sticks together as 'this notebook', and mavi becomes what is being said about it."
+    }
+  },
+  "dialogue": {
+    "title": "Çantada ne var?",
+    "setting": "Obada has just arrived at class and the teacher asks him to unpack his bag.",
+    "lines": [
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Obada, bu senin çantan mı?",
+        "en": "Obada, is this your bag?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Evet, benim çantam.",
+        "en": "Yes, it's my bag."
+      },
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Peki bu ne?",
+        "en": "And what is this?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Bu bir defter. Ve bu bir kalem.",
+        "en": "This is a notebook. And this is a pen."
+      },
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Çok güzel. Şu ne?",
+        "en": "Very good. What's that?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Şu bir telefon. Ve şu bir anahtar.",
+        "en": "That's a phone. And that's a key."
+      },
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Anahtar mı? Ev anahtarı mı?",
+        "en": "A key? A house key?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Evet. Yeni ev, yeni anahtar!",
+        "en": "Yes. New house, new key!"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What is in Obada's bag?",
+        "options": [
+          "a notebook and a pen",
+          "a book and a chair",
+          "a board and a clock"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What does the teacher ask about at the end?",
+        "options": [
+          "the telephone",
+          "the key",
+          "the notebook"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "How does Obada say 'yes'?",
+        "options": [
+          "Evet",
+          "Hayır",
+          "Tamam"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "type",
+      "prompt": "Type 'This is a pen.'",
+      "answers": [
+        "bu bir kalem",
+        "bu bir kalem.",
+        "bu kalem"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "Which word is NOT from Arabic?",
+      "options": [
+        "kalem",
+        "defter",
+        "tahta"
+      ],
+      "answer": 2,
+      "explain": "tahta is Persian (taḫte). kalem and defter are both Arabic."
+    },
+    {
+      "type": "type",
+      "prompt": "'key' in Turkish",
+      "answers": [
+        "anahtar"
+      ]
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'That chair is empty.'",
+      "tokens": [
+        "Şu",
+        "sandalye",
+        "boş"
+      ],
+      "answer": "Şu sandalye boş",
+      "loose": true
+    },
+    {
+      "type": "choice",
+      "prompt": "'Saat kaç?' means...",
+      "options": [
+        "How many clocks?",
+        "What time is it?",
+        "Where is the clock?"
+      ],
+      "answer": 1,
+      "explain": "saat is both 'hour' and 'clock', exactly as ساعة is."
+    },
+    {
+      "type": "type",
+      "prompt": "'notebook' in Turkish",
+      "answers": [
+        "defter"
+      ],
+      "hint": "Arabic دفتر"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "type",
+      "prompt": "'pen' in Turkish",
+      "answers": [
+        "kalem"
+      ],
+      "ref": "kalem"
+    },
+    {
+      "type": "choice",
+      "prompt": "bir means...",
+      "options": [
+        "only 'one'",
+        "only 'a/an'",
+        "both 'one' and 'a/an'"
+      ],
+      "answer": 2,
+      "ref": "bir"
+    },
+    {
+      "type": "type",
+      "prompt": "'bag' in Turkish",
+      "answers": [
+        "çanta"
+      ],
+      "ref": "çanta"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which means 'This notebook is blue'?",
+      "options": [
+        "Bu bir defter mavi.",
+        "Bu defter mavi.",
+        "Bu mavi defter."
+      ],
+      "answer": 1,
+      "ref": "defter"
+    },
+    {
+      "type": "type",
+      "prompt": "'chair' in Turkish",
+      "answers": [
+        "sandalye"
+      ],
+      "ref": "sandalye"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Bu bir kalem.",
+        "en": "This is a pen."
+      },
+      {
+        "tr": "Anahtar nerede?",
+        "en": "Where is the key?"
+      },
+      {
+        "tr": "— Bu ne? — Bir defter.",
+        "en": "— What is this? — A notebook.",
+        "voices": [
+          "f",
+          "m"
+        ]
+      }
+    ]
+  }
+}

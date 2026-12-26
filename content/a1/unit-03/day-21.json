@@ -1,0 +1,317 @@
+{
+  "id": "a1-u03-d21",
+  "level": "a1",
+  "unit": 3,
+  "day": 21,
+  "kind": "unit-test",
+  "title": "Ünite 3 Tekrar + Test",
+  "canDo": "I can point things out, ask a yes/no question, say what exists, make plurals, and follow classroom instructions.",
+  "maarif": "Maarif Türkçe A1 Unit 2 — review (Sınıftayız)",
+  "estMinutes": 18,
+  "passMark": 0.75,
+  "review": {
+    "instruction": "A run through Unit 3 before the test. Say each one aloud before you reveal it.",
+    "grammarRecap": [
+      {
+        "point": "Three distances, not two",
+        "detail": "bu (here, in reach) · şu (just there, where you point) · o (over there, or already known). Arabic has only هذا / ذلك, so şu is the new one."
+      },
+      {
+        "point": "There is no word for 'is'",
+        "detail": "Bu kalem. = This is a pen. Two things side by side, exactly like هذا قلم. And ne / kim go at the END: Bu ne? Bu kim?"
+      },
+      {
+        "point": "mI is never optional",
+        "detail": "Tone alone cannot ask a question. mı / mi / mu / mü by the last vowel, written as a separate word, and person endings ride ON it: Öğrenci misiniz? Türk müsünüz?"
+      },
+      {
+        "point": "var and yok are your فيه / ما فيه",
+        "detail": "Same job, but at the end of the sentence: Kalem var. Kalem yok. There is no verb 'to have' — Turkish says 'my X exists': Zamanım yok."
+      },
+      {
+        "point": "The plural is two endings and no exceptions",
+        "detail": "-lar after a/ı/o/u, -ler after e/i/ö/ü. No broken plurals. But after a NUMBER the noun stays singular: iki kitap, beş öğrenci — never iki kitaplar."
+      },
+      {
+        "point": "Instructions end in -In",
+        "detail": "Drop -mAk, add -ın/-in/-un/-ün: Açın. Bakın. Sorun. If the stem ends in a vowel a buffer y slides in: Dinleyin. Bekleyin. Okuyun."
+      }
+    ],
+    "cards": [
+      "bu",
+      "şu",
+      "o",
+      "kim",
+      "kişi",
+      "adam",
+      "kadın",
+      "çocuk",
+      "bir",
+      "kalem",
+      "defter",
+      "çanta",
+      "sandalye",
+      "tahta",
+      "telefon",
+      "saat",
+      "anahtar",
+      "evet",
+      "hayır",
+      "doğru",
+      "yanlış",
+      "belki",
+      "değil",
+      "soru",
+      "öğrenmek",
+      "var",
+      "yok",
+      "para",
+      "zaman",
+      "iş",
+      "boş",
+      "dolu",
+      "sorun",
+      "insan",
+      "kardeş",
+      "kız",
+      "erkek",
+      "sınıf",
+      "ders",
+      "şey",
+      "yer",
+      "tane",
+      "açmak",
+      "kapatmak",
+      "dinlemek",
+      "bakmak",
+      "söylemek",
+      "sormak",
+      "cevap",
+      "beklemek"
+    ]
+  },
+  "test": [
+    {
+      "type": "choice",
+      "prompt": "A book is in your hand. Which word?",
+      "options": [
+        "bu",
+        "şu",
+        "o"
+      ],
+      "answer": 0,
+      "unit": 3,
+      "tag": "işaret zamirleri"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which question asks about a PERSON?",
+      "options": [
+        "Bu ne?",
+        "Bu kim?",
+        "Bu nasıl?"
+      ],
+      "answer": 1,
+      "unit": 3,
+      "tag": "ne/kim"
+    },
+    {
+      "type": "type",
+      "prompt": "'child' in Turkish",
+      "answers": [
+        "çocuk"
+      ],
+      "unit": 3,
+      "tag": "insanlar"
+    },
+    {
+      "type": "choice",
+      "prompt": "In Turkish, 'bir' means...",
+      "options": [
+        "only the number one",
+        "only 'a / an'",
+        "both 'one' and 'a / an'"
+      ],
+      "answer": 2,
+      "unit": 3,
+      "tag": "bir"
+    },
+    {
+      "type": "type",
+      "prompt": "'pen' in Turkish",
+      "answers": [
+        "kalem"
+      ],
+      "unit": 3,
+      "tag": "eşyalar"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which of these is NOT from Arabic?",
+      "options": [
+        "kalem",
+        "defter",
+        "tahta"
+      ],
+      "answer": 2,
+      "unit": 3,
+      "tag": "arabic-bridge"
+    },
+    {
+      "type": "choice",
+      "prompt": "'Bu çanta ___?' — which particle?",
+      "options": [
+        "mi",
+        "mı",
+        "mu"
+      ],
+      "answer": 1,
+      "unit": 3,
+      "tag": "soru eki"
+    },
+    {
+      "type": "choice",
+      "prompt": "'Are you Turkish?' (siz)",
+      "options": [
+        "Türk müsünüz?",
+        "Türk mısınız?",
+        "Türksünüz mü?"
+      ],
+      "answer": 0,
+      "unit": 3,
+      "tag": "soru eki"
+    },
+    {
+      "type": "type",
+      "prompt": "'no' in Turkish",
+      "answers": [
+        "hayır"
+      ],
+      "unit": 3,
+      "tag": "evet/hayır"
+    },
+    {
+      "type": "choice",
+      "prompt": "Turkish 'hayır' comes from Arabic خير, but in everyday Turkish it means...",
+      "options": [
+        "good",
+        "no",
+        "welcome"
+      ],
+      "answer": 1,
+      "unit": 3,
+      "tag": "arabic-bridge"
+    },
+    {
+      "type": "type",
+      "prompt": "'there is' in Turkish",
+      "answers": [
+        "var"
+      ],
+      "unit": 3,
+      "tag": "var/yok"
+    },
+    {
+      "type": "choice",
+      "prompt": "Syrian Arabic ما فيه is Turkish...",
+      "options": [
+        "var",
+        "yok",
+        "değil"
+      ],
+      "answer": 1,
+      "unit": 3,
+      "tag": "var/yok"
+    },
+    {
+      "type": "choice",
+      "prompt": "Someone asks 'Boş masa var mı?'. The most natural Turkish answer is...",
+      "options": [
+        "Evet.",
+        "Var.",
+        "Doğru."
+      ],
+      "answer": 1,
+      "unit": 3,
+      "tag": "var/yok"
+    },
+    {
+      "type": "type",
+      "prompt": "Plural of 'insan'",
+      "answers": [
+        "insanlar"
+      ],
+      "unit": 3,
+      "tag": "çokluk"
+    },
+    {
+      "type": "choice",
+      "prompt": "'five books' in Turkish",
+      "options": [
+        "beş kitaplar",
+        "beş kitap",
+        "beşler kitap"
+      ],
+      "answer": 1,
+      "unit": 3,
+      "tag": "çokluk"
+    },
+    {
+      "type": "type",
+      "prompt": "'lesson' in Turkish",
+      "answers": [
+        "ders"
+      ],
+      "unit": 3,
+      "tag": "okul"
+    },
+    {
+      "type": "choice",
+      "prompt": "The verb is 'dinlemek'. The polite instruction 'Listen' is...",
+      "options": [
+        "Dinlin.",
+        "Dinleyin.",
+        "Dinlemekin."
+      ],
+      "answer": 1,
+      "unit": 3,
+      "tag": "sınıf dili"
+    },
+    {
+      "type": "listen",
+      "prompt": "Listen and type what you hear.",
+      "audio": "audio/a1/bos-masa-var-mi.mp3",
+      "text": "Boş masa var mı?",
+      "answers": [
+        "boş masa var mı"
+      ],
+      "unit": 3,
+      "tag": "dinleme"
+    },
+    {
+      "type": "listen",
+      "prompt": "Listen and type what you hear.",
+      "audio": "audio/a1/kitaplari-acin.mp3",
+      "text": "Kitapları açın.",
+      "answers": [
+        "kitapları açın"
+      ],
+      "unit": 3,
+      "tag": "dinleme"
+    },
+    {
+      "type": "write",
+      "prompt": "Describe the room you are in. Say what there is and what there isn't, and use one plural. Two or three short sentences.",
+      "sample": "Bu bir oda. Burada bir masa ve iki sandalye var. Tahta yok. Kitaplar masada.",
+      "answers": [],
+      "unit": 3,
+      "tag": "yazma",
+      "selfAssessed": true,
+      "rubric": [
+        "Did you use var for what is there, and yok for what isn't?",
+        "Did you put var / yok at the END of the sentence?",
+        "Did you add -lar or -ler to one noun — and leave it off after a number?"
+      ]
+    }
+  ]
+}

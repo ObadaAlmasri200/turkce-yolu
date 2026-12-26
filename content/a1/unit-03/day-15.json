@@ -1,0 +1,413 @@
+{
+  "id": "a1-u03-d15",
+  "level": "a1",
+  "unit": 3,
+  "day": 15,
+  "kind": "lesson",
+  "title": "Bu ne? O kim?",
+  "canDo": "I can point at something or someone and ask what or who it is.",
+  "maarif": "Maarif Türkçe A1 Unit 2 — Bu ne? Bu kim?",
+  "estMinutes": 17,
+  "vocab": [
+    {
+      "tr": "bu",
+      "en": "this (here, next to me)",
+      "ar": "هٰذا",
+      "ipa": "/bu/",
+      "audio": "audio/a1/bu.mp3",
+      "example": {
+        "tr": "Bu ne?",
+        "en": "What is this?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 2 — the second most common word in spoken Turkish. For something you could touch.",
+      "verified": true,
+      "freqRank": 2
+    },
+    {
+      "tr": "şu",
+      "en": "that (just there, the one I'm pointing at)",
+      "ar": "ذاكَ",
+      "ipa": "/ʃu/",
+      "audio": "audio/a1/shu.mp3",
+      "example": {
+        "tr": "Şu ne?",
+        "en": "What's that?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "The middle one. Arabic has two (هذا / ذلك); Turkish has three, and şu is the extra. Use it when you point.",
+      "verified": true,
+      "freqRank": 49
+    },
+    {
+      "tr": "o",
+      "en": "that (over there); he, she, it",
+      "ar": "ذٰلِكَ / هُوَ",
+      "ipa": "/o/",
+      "audio": "audio/a1/o.mp3",
+      "example": {
+        "tr": "O kim?",
+        "en": "Who is that?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "One word for 'that over there' AND for he/she/it. Turkish has no he/she split at all — context does the work.",
+      "verified": true,
+      "freqRank": 8
+    },
+    {
+      "tr": "kim",
+      "en": "who",
+      "ar": "مَن",
+      "ipa": "/cim/",
+      "audio": "audio/a1/kim.mp3",
+      "example": {
+        "tr": "Bu kim?",
+        "en": "Who is this?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "For people only. For things it is always ne.",
+      "verified": true,
+      "freqRank": 73
+    },
+    {
+      "tr": "kişi",
+      "en": "person",
+      "ar": "شَخص",
+      "ipa": "/ciˈʃi/",
+      "audio": "audio/a1/kisi.mp3",
+      "example": {
+        "tr": "Bu kişi kim?",
+        "en": "Who is this person?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "The neutral word, and the one used for counting people: iki kişi = two people.",
+      "verified": true,
+      "freqRank": 267
+    },
+    {
+      "tr": "adam",
+      "en": "man",
+      "ar": "رَجُل",
+      "ipa": "/aˈdam/",
+      "audio": "audio/a1/adam.mp3",
+      "example": {
+        "tr": "O adam kim?",
+        "en": "Who is that man?"
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "آدم",
+      "falseFriend": false,
+      "note": "TDK: Ar. ādem — the name Adam. In Turkish it narrowed to 'man'. Rank 87.",
+      "verified": true,
+      "freqRank": 87
+    },
+    {
+      "tr": "kadın",
+      "en": "woman",
+      "ar": "اِمرَأة",
+      "ipa": "/kaˈdɯn/",
+      "audio": "audio/a1/kadin.mp3",
+      "example": {
+        "tr": "Şu kadın öğretmen.",
+        "en": "That woman is a teacher."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "The ı here is the undotted one — say it with the tongue pulled back, not like 'kadin'.",
+      "verified": true,
+      "freqRank": 256
+    },
+    {
+      "tr": "çocuk",
+      "en": "child",
+      "ar": "طِفل",
+      "ipa": "/tʃoˈdʒuk/",
+      "audio": "audio/a1/cocuk.mp3",
+      "example": {
+        "tr": "Bu çocuk öğrenci.",
+        "en": "This child is a student."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Two different c-sounds: ç is 'ch', c is 'j'. ÇO-JUK.",
+      "verified": true,
+      "freqRank": 219
+    }
+  ],
+  "grammar": {
+    "point": "Three distances, and no word for 'is'",
+    "explain": "Arabic points twice: هذا for near, ذلك for far. Turkish points three times.\n\n  bu    this    — here, within reach\n  şu    that    — just there, where you are pointing\n  o     that    — over there, or already known to both of you\n\nşu is the one with no Arabic equivalent. Reach for it when your hand moves.\n\nNow the easy part. There is no word for 'is':\n\n  Bu ne?          This what?        → What is this?\n  Bu kalem.       This pen.         → This is a pen.\n  O kim?          That who?         → Who is that?\n  O Ayşe.         That Ayşe.        → That is Ayşe.\n\nYou simply put the two things side by side. Arabic does the same in a nominal sentence — هذا قلم — so this costs you nothing.\n\nne or kim:\n\n  ne   for things      Bu ne?      What is this?\n  kim  for people      Bu kim?     Who is this?\n\nAnd they go where the answer goes, at the end — not at the front like English 'what' and 'who'.\n\n  Bu ne?        not   Ne bu?\n  O adam kim?   not   Kim o adam?",
+    "examples": [
+      {
+        "tr": "— Bu ne? — Bu bir kitap.",
+        "en": "— What is this? — This is a book.",
+        "note": "Near you, so bu.",
+        "voices": [
+          "m",
+          "f"
+        ]
+      },
+      {
+        "tr": "— Şu kim? — Şu Ayşe, öğretmen.",
+        "en": "— Who is that? — That's Ayşe, the teacher.",
+        "note": "You are pointing, so şu.",
+        "voices": [
+          "m",
+          "f"
+        ]
+      },
+      {
+        "tr": "O adam doktor.",
+        "en": "That man is a doctor.",
+        "note": "No 'is' anywhere in the sentence."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "You are holding a pen. You ask your teacher what it is called. Which do you say?",
+      "options": [
+        "O ne?",
+        "Bu ne?",
+        "Ne bu?"
+      ],
+      "answer": 1,
+      "explain": "It is in your hand, so bu. And ne goes at the end — 'Ne bu?' exists but carries surprise, like 'what on earth is this?'"
+    }
+  },
+  "dialogue": {
+    "title": "Sınıfta ilk gün",
+    "setting": "Obada's first day at a Turkish course in Istanbul. The teacher is pointing things out.",
+    "lines": [
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Merhaba. Bu ne?",
+        "en": "Hello. What is this?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Bu bir kitap.",
+        "en": "This is a book."
+      },
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Çok iyi. Peki şu ne?",
+        "en": "Very good. And what's that?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Şu masa.",
+        "en": "That's a table."
+      },
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Doğru. O kim?",
+        "en": "Correct. Who is that?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "O bir öğrenci. Adı Elif.",
+        "en": "That's a student. Her name is Elif."
+      },
+      {
+        "speaker": "Öğretmen",
+        "voice": "f",
+        "tr": "Çok güzel. Peki bu kadın kim?",
+        "en": "Very good. And who is this woman?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Siz öğretmensiniz!",
+        "en": "You are the teacher!"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What is in Obada's hand?",
+        "options": [
+          "a table",
+          "a book",
+          "a pen"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Which word does the teacher use when she points further away?",
+        "options": [
+          "bu",
+          "şu",
+          "ne"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Who is Elif?",
+        "options": [
+          "the teacher",
+          "a student",
+          "a doctor"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "A pen is lying on the far side of the room. You ask about it.",
+      "options": [
+        "Bu ne?",
+        "O ne?",
+        "Ne o?"
+      ],
+      "answer": 1,
+      "explain": "Far away → o."
+    },
+    {
+      "type": "type",
+      "prompt": "Type 'Who is this?'",
+      "answers": [
+        "bu kim",
+        "bu kim?"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "Which question asks about a person?",
+      "options": [
+        "Bu ne?",
+        "Bu kim?",
+        "Bu nasıl?"
+      ],
+      "answer": 1,
+      "explain": "kim is only ever for people."
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'That man is a doctor.'",
+      "tokens": [
+        "O",
+        "adam",
+        "doktor"
+      ],
+      "answer": "O adam doktor",
+      "loose": true
+    },
+    {
+      "type": "type",
+      "prompt": "'woman' in Turkish",
+      "answers": [
+        "kadın"
+      ],
+      "hint": "the undotted ı"
+    },
+    {
+      "type": "choice",
+      "prompt": "Turkish has one word, o, for both...",
+      "options": [
+        "'this' and 'that'",
+        "'he' and 'she'",
+        "'who' and 'what'"
+      ],
+      "answer": 1,
+      "explain": "o covers he, she and it. Turkish makes no gender split in its pronouns at all."
+    }
+  ],
+  "quiz": [
+    {
+      "type": "choice",
+      "prompt": "Something in your hand. Which word?",
+      "options": [
+        "bu",
+        "şu",
+        "o"
+      ],
+      "answer": 0,
+      "ref": "bu"
+    },
+    {
+      "type": "type",
+      "prompt": "'who' in Turkish",
+      "answers": [
+        "kim"
+      ],
+      "ref": "kim"
+    },
+    {
+      "type": "choice",
+      "prompt": "'adam' comes from which Arabic word?",
+      "options": [
+        "آدم",
+        "عَدَم",
+        "قَدَم"
+      ],
+      "answer": 0,
+      "ref": "adam"
+    },
+    {
+      "type": "type",
+      "prompt": "'child' in Turkish",
+      "answers": [
+        "çocuk"
+      ],
+      "ref": "çocuk"
+    },
+    {
+      "type": "choice",
+      "prompt": "Where does 'ne' go in a question?",
+      "options": [
+        "at the start",
+        "at the end",
+        "it does not matter"
+      ],
+      "answer": 1,
+      "ref": "ne"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Bu ne?",
+        "en": "What is this?"
+      },
+      {
+        "tr": "O adam kim?",
+        "en": "Who is that man?"
+      },
+      {
+        "tr": "— Bu kim? — Bu Elif, bir öğrenci.",
+        "en": "— Who is this? — This is Elif, a student.",
+        "voices": [
+          "m",
+          "f"
+        ]
+      }
+    ]
+  }
+}

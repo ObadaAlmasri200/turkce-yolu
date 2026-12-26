@@ -1,0 +1,408 @@
+{
+  "id": "a1-u03-d18",
+  "level": "a1",
+  "unit": 3,
+  "day": 18,
+  "kind": "lesson",
+  "title": "Var ve yok",
+  "canDo": "I can say whether something exists, is available, or is missing.",
+  "maarif": "Maarif Türkçe A1 Unit 2 — Var / Yok",
+  "estMinutes": 17,
+  "vocab": [
+    {
+      "tr": "var",
+      "en": "there is; exists; available",
+      "ar": "فِيه / يُوجَد",
+      "ipa": "/vaɾ/",
+      "audio": "audio/a1/var.mp3",
+      "example": {
+        "tr": "Boş sandalye var mı?",
+        "en": "Is there an empty chair?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 13. This is your Syrian فيه, almost exactly: same job, same place in the sentence.",
+      "verified": true,
+      "freqRank": 13
+    },
+    {
+      "tr": "yok",
+      "en": "there isn't; none; no",
+      "ar": "ما فِيه",
+      "ipa": "/jok/",
+      "audio": "audio/a1/yok.mp3",
+      "example": {
+        "tr": "Sorun yok.",
+        "en": "No problem."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 24. Your ما فيه. One word does the whole job — Turkish needs no separate 'not'.",
+      "verified": true,
+      "freqRank": 24
+    },
+    {
+      "tr": "para",
+      "en": "money",
+      "ar": "مال / فُلوس",
+      "ipa": "/paˈɾa/",
+      "audio": "audio/a1/para.mp3",
+      "example": {
+        "tr": "Param yok.",
+        "en": "I have no money."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "TDK gives this as Persian (pāre), not Arabic. Rank 194.",
+      "verified": true,
+      "freqRank": 194
+    },
+    {
+      "tr": "zaman",
+      "en": "time",
+      "ar": "زَمان / وَقت",
+      "ipa": "/zaˈman/",
+      "audio": "audio/a1/zaman.mp3",
+      "example": {
+        "tr": "Zamanım yok.",
+        "en": "I don't have time."
+      },
+      "source": "original",
+      "arabicOrigin": true,
+      "arabicCognate": "زمان",
+      "falseFriend": false,
+      "note": "TDK: Ar. zamān. Rank 37 — one of the most useful Arabic words you already own.",
+      "verified": true,
+      "freqRank": 37
+    },
+    {
+      "tr": "iş",
+      "en": "work, job; business",
+      "ar": "عَمَل / شُغل",
+      "ipa": "/iʃ/",
+      "audio": "audio/a1/is.mp3",
+      "example": {
+        "tr": "Yarın işim var.",
+        "en": "I have work tomorrow."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 151. Two letters, and you will use it every day: iş yeri (workplace), iş görüşmesi (job interview).",
+      "verified": true,
+      "freqRank": 151
+    },
+    {
+      "tr": "boş",
+      "en": "empty; free, vacant",
+      "ar": "فارِغ",
+      "ipa": "/boʃ/",
+      "audio": "audio/a1/bos.mp3",
+      "example": {
+        "tr": "Bu masa boş mu?",
+        "en": "Is this table free?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Both 'empty' and 'free' in the sense of unoccupied — a chair, a table, an afternoon.",
+      "verified": true,
+      "freqRank": 475
+    },
+    {
+      "tr": "dolu",
+      "en": "full; occupied",
+      "ar": "مَملوء / مَشغول",
+      "ipa": "/doˈlu/",
+      "audio": "audio/a1/dolu.mp3",
+      "example": {
+        "tr": "Otobüs çok dolu.",
+        "en": "The bus is very full."
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "The opposite of boş. You will read it on a taxi roof light and hear it about the metrobüs.",
+      "verified": true,
+      "freqRank": 622
+    },
+    {
+      "tr": "sorun",
+      "en": "problem",
+      "ar": "مُشكِلة",
+      "ipa": "/soˈɾun/",
+      "audio": "audio/a1/sorun.mp3",
+      "example": {
+        "tr": "Bir sorun var mı?",
+        "en": "Is there a problem?"
+      },
+      "source": "original",
+      "arabicOrigin": false,
+      "arabicCognate": null,
+      "falseFriend": false,
+      "note": "Rank 116. 'Problem' also exists in Turkish and is understood, but sorun is the native word and the commoner one.",
+      "verified": true,
+      "freqRank": 116
+    }
+  ],
+  "grammar": {
+    "point": "var and yok — the cheapest grammar in Turkish, for you",
+    "explain": "This is the lesson where being a Syrian Arabic speaker pays. You already do exactly this.\n\n  Arabic   فيه قلم        there is a pen\n  Turkish  Kalem var.     there is a pen\n\n  Arabic   ما فيه قلم      there is no pen\n  Turkish  Kalem yok.     there is no pen\n\nSame idea, same single word, and no verb 'to be' in sight. The only change is the position: Turkish puts var / yok at the END.\n\n  Kalem var.         There is a pen.\n  Kalem yok.         There is no pen.\n  Zaman var.         There is time.\n  Zaman yok.         There is no time.\n\n**Asking.** Add the question particle from yesterday. Note which one each takes:\n\n  Kalem var mı?      Is there a pen?        (var ends in a → mı)\n  Kalem yok mu?      Is there no pen?       (yok ends in o → mu)\n\n**Answering.** The answer is usually just the word:\n\n  — Boş masa var mı?    Is there a free table?\n  — Var.                 There is.\n  — Yok.                 There isn't.\n\nNo 'yes' or 'no' needed. Turks answer var/yok questions with var or yok, and it sounds more natural than evet/hayır.\n\n**'I have'.** Turkish has no verb 'to have'. It says 'my X exists':\n\n  Zamanım yok.       I have no time.      (literally: my-time doesn't-exist)\n  İşim var.          I have work.         (literally: my-work exists)\n  Param yok.         I have no money.\n\nThe -ım / -im ending on the noun is 'my'. You get the full set in Unit 5 — for now learn these three as whole phrases, because you will need them this week.\n\n**The phrase to memorise today:**\n\n  Sorun yok.         No problem.          — the most useful two words in the language",
+    "examples": [
+      {
+        "tr": "— Boş masa var mı? — Var, buyurun.",
+        "en": "— Is there a free table? — There is, please come in.",
+        "note": "Walking into a café. The whole exchange is two words each.",
+        "voices": [
+          "m",
+          "f"
+        ]
+      },
+      {
+        "tr": "— Bir sorun var mı? — Hayır, sorun yok.",
+        "en": "— Is there a problem? — No, no problem.",
+        "note": "var mı / yok — note the different particles.",
+        "voices": [
+          "f",
+          "m"
+        ]
+      },
+      {
+        "tr": "Bugün zamanım yok, yarın işim var.",
+        "en": "I have no time today, I have work tomorrow.",
+        "note": "Two 'have' sentences, no verb 'to have' anywhere."
+      }
+    ],
+    "spotThePattern": {
+      "prompt": "Which question is correct?",
+      "options": [
+        "Kalem var mu?",
+        "Kalem var mı?",
+        "Kalem mı var?"
+      ],
+      "answer": 1,
+      "explain": "var ends in a, and a takes mı. The particle follows the word it questions, so it comes after var."
+    }
+  },
+  "dialogue": {
+    "title": "Kafede yer var mı?",
+    "setting": "A busy café in Kadıköy at lunchtime. Obada is looking for a seat.",
+    "lines": [
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Merhaba. Boş masa var mı?",
+        "en": "Hello. Is there a free table?"
+      },
+      {
+        "speaker": "Garson",
+        "voice": "f",
+        "tr": "Şu an yok, çok dolu. Beş dakika?",
+        "en": "Not right now, it's very full. Five minutes?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Tamam, sorun yok. Bekliyorum.",
+        "en": "OK, no problem. I'll wait."
+      },
+      {
+        "speaker": "Garson",
+        "voice": "f",
+        "tr": "Teşekkürler. Bir çay ister misiniz?",
+        "en": "Thank you. Would you like a tea?"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Evet, lütfen. Bir de su var mı?",
+        "en": "Yes, please. And is there water too?"
+      },
+      {
+        "speaker": "Garson",
+        "voice": "f",
+        "tr": "Tabii, var. Buyurun, masa hazır!",
+        "en": "Of course, there is. Here you go, the table is ready!"
+      },
+      {
+        "speaker": "Obada",
+        "voice": "m",
+        "tr": "Çok teşekkür ederim.",
+        "en": "Thank you very much."
+      },
+      {
+        "speaker": "Garson",
+        "voice": "f",
+        "tr": "Rica ederim. Afiyet olsun!",
+        "en": "You're welcome. Enjoy your meal!"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Is there a free table when Obada arrives?",
+        "options": [
+          "Yes, straight away",
+          "No, it's full",
+          "Only outside"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "How does Obada say 'no problem'?",
+        "options": [
+          "Sorun yok",
+          "Sorun var",
+          "Problem değil"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What does the waiter offer him while he waits?",
+        "options": [
+          "a chair",
+          "a tea",
+          "the bill"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "type": "type",
+      "prompt": "Type 'No problem.' (two words)",
+      "answers": [
+        "sorun yok",
+        "sorun yok."
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "Syrian Arabic ما فيه is Turkish...",
+      "options": [
+        "var",
+        "yok",
+        "değil"
+      ],
+      "answer": 1,
+      "explain": "yok = ما فيه. And var = فيه."
+    },
+    {
+      "type": "choice",
+      "prompt": "'Is there a free table?'",
+      "options": [
+        "Boş masa var mu?",
+        "Boş masa var mı?",
+        "Boş masa mı var?"
+      ],
+      "answer": 1,
+      "explain": "var ends in a → mı."
+    },
+    {
+      "type": "build",
+      "prompt": "Build: 'I don't have time.'",
+      "tokens": [
+        "Zamanım",
+        "yok"
+      ],
+      "answer": "Zamanım yok",
+      "loose": true
+    },
+    {
+      "type": "choice",
+      "prompt": "Someone asks 'Boş masa var mı?'. The most natural Turkish answer is...",
+      "options": [
+        "Evet",
+        "Var",
+        "Doğru"
+      ],
+      "answer": 1,
+      "explain": "Turks answer a var/yok question with var or yok, not with evet/hayır."
+    },
+    {
+      "type": "type",
+      "prompt": "'full' (the opposite of boş)",
+      "answers": [
+        "dolu"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "type",
+      "prompt": "'there is' in Turkish",
+      "answers": [
+        "var"
+      ],
+      "ref": "var"
+    },
+    {
+      "type": "choice",
+      "prompt": "Does Turkish have a verb meaning 'to have'?",
+      "options": [
+        "Yes, 'sahip'",
+        "No — it says 'my X exists'",
+        "Yes, 'var etmek'"
+      ],
+      "answer": 1,
+      "ref": "grammar"
+    },
+    {
+      "type": "type",
+      "prompt": "'time' in Turkish",
+      "answers": [
+        "zaman"
+      ],
+      "ref": "zaman"
+    },
+    {
+      "type": "choice",
+      "prompt": "'Kalem yok ___?'",
+      "options": [
+        "mı",
+        "mu",
+        "mi"
+      ],
+      "answer": 1,
+      "ref": "yok"
+    },
+    {
+      "type": "type",
+      "prompt": "'money' in Turkish",
+      "answers": [
+        "para"
+      ],
+      "ref": "para"
+    }
+  ],
+  "speak": {
+    "instruction": "Play each line, say it aloud, then rate yourself.",
+    "lines": [
+      {
+        "tr": "Boş masa var mı?",
+        "en": "Is there a free table?"
+      },
+      {
+        "tr": "Sorun yok.",
+        "en": "No problem."
+      },
+      {
+        "tr": "— Zamanınız var mı? — Yok, özür dilerim.",
+        "en": "— Do you have time? — No, I'm sorry.",
+        "voices": [
+          "m",
+          "f"
+        ]
+      }
+    ]
+  }
+}

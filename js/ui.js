@@ -124,5 +124,12 @@ export function shuffled(list) {
 }
 
 export function scrollTop() {
-  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  // Guarded: this runs on every item change, and a missing window (the Node
+  // tests, an odd embedding) should not stop the lesson drawing. The old
+  // `'instant' in window` test was always false - 'instant' is a value of
+  // behavior, not a property of window - so it always chose 'auto'. Asking for
+  // 'instant' directly is what was meant: no animation between exercises.
+  if (typeof window === 'undefined' || typeof window.scrollTo !== 'function') return;
+  try { window.scrollTo({ top: 0, behavior: 'instant' }); }
+  catch { window.scrollTo(0, 0); }
 }

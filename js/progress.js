@@ -87,8 +87,16 @@ export function computeStreak(sessionDates = [], todayKey) {
   return streak;
 }
 
+/**
+ * Day 7 logs kind 'unit-test', not 'lesson'. Counting only 'lesson' meant the
+ * once-a-day gate (§7) did not see it, so finishing a unit test in the morning
+ * left Day 8 startable the same afternoon - the one day of the week the gate
+ * silently did nothing.
+ */
+const LESSON_KINDS = new Set(['lesson', 'unit-test']);
+
 export function lessonsCompletedOn(dateKey, log = []) {
-  return log.filter((e) => e.on === dateKey && e.kind === 'lesson').length;
+  return log.filter((e) => e.on === dateKey && LESSON_KINDS.has(e.kind)).length;
 }
 
 /**

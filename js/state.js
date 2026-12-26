@@ -120,8 +120,17 @@ export class Session {
     return this.state;
   }
 
-  /** Begin (or resume) a lesson. */
-  async startLesson(lessonId, day) {
+  /**
+   * Begin (or resume) a lesson.
+   *
+   * `extra` carries anything the lesson must remember across a close, most
+   * importantly which review cards its warm-up chose: that block is rebuilt
+   * from the due set on every open, and grading a card takes it out of the due
+   * set, so a saved cursor of "item 3" pointed into a shorter list each time
+   * and quietly skipped cards. §2.2 says closing the app resumes at the exact
+   * exercise, which it cannot do if the list underneath has changed.
+   */
+  async startLesson(lessonId, day, extra = {}) {
     return this.update((s) => {
       if (s.lessonInProgress && s.lessonInProgress.id === lessonId) {
         return { ...s, lessonInProgress: { ...s.lessonInProgress, resumedAt: now() } };
@@ -132,6 +141,7 @@ export class Session {
           id: lessonId, day,
           blockIndex: 0, itemIndex: 0,
           answers: [], startedAt: now(), elapsedMs: 0,
+          ...extra,
         },
       };
     });

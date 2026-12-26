@@ -25,6 +25,31 @@ export function createLessonPlayer(opts) {
   const isComeback = lesson.kind === 'comeback';
   const todayKey = opts.todayKey || dayKey();
 
+  const lip = session.state.lessonInProgress;
+  const resuming = Boolean(lip && lip.id === lesson.id);
+
+  /**
+   * The warm-up list, as it was when this lesson was first opened.
+   *
+   * Block 0 is built from the cards due today. Grading a card pushes it out of
+   * the due set, so on reopening, the list was shorter and the saved cursor
+   * ("item 3") pointed past the cards that had not been seen yet: grade two of
+   * five, close, reopen, and you were shown card five with three and four
+   * never reviewed. §2.2 asks for the exact exercise back, which is only
+   * possible if the list underneath is the same one. The ids are stored when
+   * the lesson starts; cards graded since are rebuilt from state.
+   */
+  let reviewQueue = plan.reviewQueue || [];
+  if (resuming && Array.isArray(lip.reviewIds)) {
+    const stillDue = new Map(reviewQueue.map((entry) => [entry.card.id, entry]));
+    const byTr = new Map(vocabPool.map((v) => [v.tr, v]));
+    const saved = session.state.srsCards || {};
+    reviewQueue = lip.reviewIds
+      .map((id) => stillDue.get(id)
+        || (saved[id] ? { card: saved[id], vocab: byTr.get(saved[id].ref) || null } : null))
+      .filter(Boolean);
+  }
+
   let blocks;
   if (isComeback) {
     blocks = blocksForComeback(lesson.lessons || [], {
@@ -34,10 +59,10 @@ export function createLessonPlayer(opts) {
       vocabPool,
     });
   } else if (isTest) {
-    blocks = blocksForTest(lesson, { reviewQueue: plan.reviewQueue || [] });
+    blocks = blocksForTest(lesson, { reviewQueue });
   } else {
     blocks = blocksForLesson(lesson, {
-      reviewQueue: plan.reviewQueue || [],
+      reviewQueue,
       trim: Boolean(plan.trimLesson),
       vocabPool,
       comeback: plan.recap && plan.recap.lessonObjects
@@ -48,8 +73,6 @@ export function createLessonPlayer(opts) {
   }
 
   const total = countItems(blocks);
-  const lip = session.state.lessonInProgress;
-  const resuming = lip && lip.id === lesson.id;
   let cursor = normalizeCursor(blocks, resuming ? lip.blockIndex : 0, resuming ? lip.itemIndex : 0);
 
   // Local SRS working copy; flushed to the session as cards change.
@@ -135,11 +158,17 @@ export function createLessonPlayer(opts) {
     draw();
   }
 
-  async function onAnswer(item, result) {
+  /**
+   * `at` is where the item was when it was drawn, not where the cursor is now.
+   * Several item renderers call onAnswer() without awaiting it and then call
+   * onNext(), so by the time this ran the cursor had already moved and the
+   * answer was filed against the following item.
+   */
+  async function onAnswer(item, result, at) {
     await tick();
     await session.recordAnswer({
-      blockIndex: cursor.blockIndex,
-      itemIndex: cursor.itemIndex,
+      blockIndex: at.blockIndex,
+      itemIndex: at.itemIndex,
       itemId: item.id || null,
       given: result.given ?? null,
       correct: Boolean(result.correct),
@@ -163,11 +192,12 @@ export function createLessonPlayer(opts) {
       finish();
       return;
     }
+    const at = { blockIndex: cursor.blockIndex, itemIndex: cursor.itemIndex };
     const ctx = {
       player,
       showArabic: session.state.settings.showArabic,
       onNext: () => advance(),
-      onAnswer: (result) => onAnswer(item, result),
+      onAnswer: (result) => onAnswer(item, result, at),
     };
     const prior = answerAt(cursor.blockIndex, cursor.itemIndex);
     stage.appendChild(renderItem(item, ctx, { prior, cards, setCards: async (next) => { cards = next; await session.setSrsCards(cards); }, todayKey, lesson }));
@@ -193,7 +223,13 @@ export function createLessonPlayer(opts) {
     onFinish?.({ left: true });
   }
 
+  // Finishing twice duplicates the day in the history, the heatmap and the
+  // accuracy figures. Two taps on the last Continue did exactly that.
+  let finishing = false;
+
   async function finish() {
+    if (finishing) return;
+    finishing = true;
     await tick();
     // A comeback banks its time and hands straight on to whatever comes next.
     // It completes no day and writes no score, so none of the lesson-finishing

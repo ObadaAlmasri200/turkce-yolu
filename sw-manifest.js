@@ -5,7 +5,7 @@
  * change here is what makes a new version reach the phone.
  */
 self.CACHE_MANIFEST = {
- "build": "6be4f72edcc1",
+ "build": "474e4261efe4",
  "version": "0.4.0",
  "shell": [
   "./",
@@ -916,7 +916,7 @@ self.CACHE_MANIFEST = {
   "index.html": "a42e22b468",
   "manifest.webmanifest": "776566385d",
   "css/app.css": "36413b6e3a",
-  "js/app.js": "febbddaaf1",
+  "js/app.js": "6a77dea77e",
   "js/audio.js": "2954dcc192",
   "js/audiokey.js": "62c4c014ab",
   "js/clock.js": "55f4c0f8a8",
@@ -925,16 +925,16 @@ self.CACHE_MANIFEST = {
   "js/errors.js": "e678acfed5",
   "js/exercise.js": "dd4d0d3f0a",
   "js/gaps.js": "dd7cfa5610",
-  "js/lesson.js": "a54d4bb26a",
+  "js/lesson.js": "d15945f8d4",
   "js/offline.js": "db23b65a0c",
-  "js/progress.js": "6e44d3c3a2",
+  "js/progress.js": "780b92e3f8",
   "js/quizgen.js": "6887ec5a75",
   "js/srs.js": "223baee345",
-  "js/state.js": "66f12eb9e8",
+  "js/state.js": "a75fdcd22b",
   "js/store.js": "5df0feefb1",
   "js/strings.js": "5dc9484353",
   "js/turkish.js": "c19ee0f507",
-  "js/ui.js": "96dfd9aa6e",
+  "js/ui.js": "d7422c7490",
   "js/blocks/items.js": "273d53f457",
   "js/screens/check.js": "2df346a677",
   "js/screens/home.js": "bd4162591a",
@@ -1723,7 +1723,7 @@ self.CACHE_MANIFEST = {
   "audio/line/f-e68135f7-siz.slow.mp3": "294a660db1"
  },
  "bytes": {
-  "shell": 290678,
+  "shell": 293795,
   "days": {
    "1": 1148059,
    "2": 1471709,
@@ -1740,6 +1740,6 @@ self.CACHE_MANIFEST = {
    "13": 1574750,
    "14": 927511
   },
-  "total": 18498402
+  "total": 18501519
  }
 };

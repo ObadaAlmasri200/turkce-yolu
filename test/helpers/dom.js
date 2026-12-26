@@ -133,6 +133,7 @@ export function installDom() {
     Event: globalThis.Event,
   };
   globalThis.Node = StubNode;
+  if (!globalThis.window) globalThis.window = { scrollTo() {} };
   globalThis.Event = class { constructor(type) { this.type = type; } };
   globalThis.document = {
     createElement: (tag) => new StubNode(tag),

@@ -223,7 +223,10 @@ async function runStudyThen(body, plan, todayKey, next) {
   if (route === 'lesson') {
     const day = params.day || plan.newLesson || session.state.currentDay;
     const lesson = await loadDay(day);
-    await session.startLesson(lesson.id, day);
+    // The ids, so reopening rebuilds the same warm-up list (§2.2).
+    await session.startLesson(lesson.id, day, {
+      reviewIds: (plan.reviewQueue || []).map((entry) => entry.card.id),
+    });
     const pool = await vocabThrough(day);
     // §7, 2-3 days away: the "Geri dönüş" recap the plan has always described
     // but nothing ever built. Resolve its day numbers into real lessons so the

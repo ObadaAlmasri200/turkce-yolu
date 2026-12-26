@@ -118,8 +118,8 @@ Read this whole file before doing anything. It is the single source of truth for
 |---|---|
 | 0 | Normal lesson |
 | 1 | Normal lesson; warm-up review extended to ~6 min |
-| 2–3 | "Geri dönüş" recap (≈5 min): key words + grammar of the last 2 lessons, then today's lesson trimmed to keep the total ≤ 20 min |
-| 4–7 | Revision day (15 min, no new lesson): review of the current unit, then a 10-question check. ≥70% → new lesson unlocks tomorrow (or immediately if I choose). <70% → the app replays the weakest lesson |
+| 2–3 | "Geri dönüş" recap (5 min after 2 days, 6 after 3): grammar + key words of the last 2 lessons as a block in front of today's lesson, which is trimmed to keep the total ≤ 20 min |
+| 4–7 | Revision day (15 min): ~9 min actually revising the last days of the unit he has studied (grammar + his shakiest words, weakest SM-2 ease first), then a 10-question check. **Changed 2026-12-26:** a new lesson is offered straight afterwards whatever the score. <70% also queues the weakest day as a suggested replay and says so, but never blocks |
 | 8–21 | Revision day + checkpoint test on the last 2 units. <60% → move me back to the start of the weakest unit (ask me first, showing scores) |
 | 22+ | Re-placement test across everything completed so far; the app proposes a resume day based on results, explains why, and I confirm |
 

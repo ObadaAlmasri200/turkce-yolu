@@ -236,7 +236,7 @@ function doImport(session, box) {
  * Lingua Libre are CC BY-SA, all of which require attribution.
  */
 /** Named once so the voice change of 2026-12-26 is recorded in one place. */
-const AUDIO_CREDIT_TITLE = 'Sesler · Audio';
+const AUDIO_CREDIT_TITLE = () => T.settings.creditAudioTitle;
 
 export function renderCredits() {
   // The source titles are proper names and stay as they are; the descriptions
@@ -246,7 +246,7 @@ export function renderCredits() {
     ['Maarif Türkçe A1–A2–B1', T.settings.creditMaarif],
     ['TDK Güncel Türkçe Sözlük', T.settings.creditTdk],
     ['Wiktionary / kaikki.org', T.settings.creditWiktionary],
-    [AUDIO_CREDIT_TITLE, T.settings.creditAudio],
+    [AUDIO_CREDIT_TITLE(), T.settings.creditAudio],
     ['Lingua Libre', T.settings.creditLinguaLibre],
     ['Tatoeba', T.settings.creditTatoeba],
     ['hermitdave/FrequencyWords', T.settings.creditFrequency],

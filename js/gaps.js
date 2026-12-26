@@ -75,6 +75,7 @@ export function planSession(state, todayKey) {
       newLesson: null,
       trimLesson: false,
       recap: null,
+      study: null,
       check: null,
       checkpoint: null,
       replacement: null,
@@ -100,6 +101,7 @@ export function planSession(state, todayKey) {
     newLesson: null,
     trimLesson: false,
     recap: null,
+    study: null,
     check: null,
     checkpoint: null,
     replacement: null,
@@ -121,7 +123,9 @@ export function planSession(state, todayKey) {
     plan.newLesson = day;
     plan.trimLesson = true;
     plan.recap = {
-      minutes: 5,
+      // 3 days away earns a slightly longer reminder than 2.
+      minutes: gap >= 3 ? 6 : 5,
+      maxItems: gap >= 3 ? 14 : 10,
       lessons: lastCompletedLessons(state, 2),
       label: T.gaps.recapLabel,
     };
@@ -131,14 +135,16 @@ export function planSession(state, todayKey) {
   }
 
   if (band === 'revision') {
-    const unit = unitOfDay(day);
+    const { unit, days } = unitToRevise(state, day);
     plan.newLesson = null;
+    // The 15 minutes this band promises are a study phase, not the check.
+    plan.study = { days, minutes: 9, maxItems: 18, unit };
     plan.check = {
       questions: 10,
       passMark: 0.70,
       scope: 'unit',
       unit,
-      days: unitDaysCompleted(state, unit),
+      days,
       onPass: 'unlock-tomorrow',
       onFail: 'replay-weakest',
     };
@@ -151,12 +157,14 @@ export function planSession(state, todayKey) {
     const unit = unitOfDay(day);
     const units = [unit - 1, unit].filter((u) => u >= 1);
     plan.newLesson = null;
+    const cpDays = units.flatMap((u) => unitDaysCompleted(state, u));
+    plan.study = { days: cpDays.slice(-4), minutes: 8, maxItems: 16, unit };
     plan.checkpoint = {
       questions: 20,
       passMark: 0.60,
       scope: 'last-2-units',
       units,
-      days: units.flatMap((u) => unitDaysCompleted(state, u)),
+      days: cpDays,
       onFail: 'offer-rollback',
     };
     plan.headline = T.gaps.checkpointHead;
@@ -176,6 +184,26 @@ export function planSession(state, todayKey) {
   plan.headline = T.gaps.replacementHead;
   plan.detail = T.gaps.replacementDetail(gap);
   return plan;
+}
+
+/**
+ * Which unit a revision day should actually revise.
+ *
+ * `currentDay` is the NEXT lesson, so on the first day of a unit the current
+ * unit has nothing completed in it. Revising it would mean testing him on
+ * material he has never opened — and `app.js` used to fall back to the whole
+ * unseen unit when the day list came back empty. Walk back to the last unit he
+ * has actually studied.
+ */
+export function unitToRevise(state, day) {
+  let unit = unitOfDay(day);
+  while (unit >= 1) {
+    const days = unitDaysCompleted(state, unit);
+    if (days.length) return { unit, days };
+    unit -= 1;
+  }
+  const done = [...(state.completedDays || [])].sort((a, b) => a - b);
+  return { unit: unitOfDay(day), days: done.slice(-6) };
 }
 
 /** The last n distinct lesson days completed, most recent first. */
@@ -210,15 +238,21 @@ export function applyRevisionCheck(state, plan, result, todayKey) {
       correct: result.correct, total: result.total, ratio,
     }],
   };
+  // Obada's decision, 2026-12-26: having done the revision, he may always go
+  // on to a new lesson. A low score still queues the weakest day as a replay
+  // and says so, but it no longer locks him out — and the message no longer
+  // claims an enforcement that was never there.
+  const pct100 = Math.round(ratio * 100);
+  next.unlockNewLessonFrom = todayKey;
   if (passed) {
-    next.unlockNewLessonFrom = addDays(todayKey, 1);
+    next.replayDay = null;
     return {
       state: next,
       outcome: {
         passed: true, ratio,
-        action: 'unlock-tomorrow',
+        action: 'unlock-now',
         canUnlockNow: true,
-        message: `${Math.round(ratio * 100)}% — the next new lesson unlocks tomorrow. You can start it now if you'd rather.`,
+        message: T.gaps.passedUnlock(pct100),
       },
     };
   }
@@ -230,7 +264,8 @@ export function applyRevisionCheck(state, plan, result, todayKey) {
       passed: false, ratio,
       action: 'replay-weakest',
       replayDay: weakest,
-      message: `${Math.round(ratio * 100)}% — below 70%, so tomorrow replays Day ${weakest} before anything new.`,
+      canUnlockNow: true,
+      message: T.gaps.failedButOpen(pct100, weakest),
     },
   };
 }
@@ -304,7 +339,7 @@ export function applyReplacement(state, plan, result, todayKey) {
   const resumeDay = shaky.length ? firstDayOfUnit(shaky[0].unit) : state.currentDay;
   const reason = shaky.length
     ? `Unit ${shaky[0].unit} scored ${Math.round(shaky[0].ratio * 100)}%, so that is the earliest thing worth re-doing.`
-    : 'Everything you were tested on held up, so you can pick up where you left off.';
+    : T.gaps.allHeldUp;
 
   return {
     state: next,

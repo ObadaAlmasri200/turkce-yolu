@@ -24,6 +24,7 @@ const EN = {
 
   common: {
     back: '‹ Home',
+    trKeysLabel: 'Turkish letters',
     home: 'Home',
     continue: 'Continue',
     start: 'Start',
@@ -105,6 +106,10 @@ const EN = {
     journeyLabel: 'Journey',
     remedialKicker: 'Catch-up',
     replayKicker: 'Replay',
+    replaySuggested: (day) => `Day ${day} scored weakest. Worth redoing before you move on — but the new lesson is open either way.`,
+    notWritten: (day, last) => `Day ${day} is not written yet — content currently runs to Day ${last}. Review is still available.`,
+    courseComplete: 'Every written day is finished.',
+    noLessonNow: 'No new lesson right now.',
   },
 
   progress: {
@@ -220,6 +225,8 @@ const EN = {
     creditMaarif: 'Only its themes and grammar order were followed. No text, dialogue or image was copied. © Türkiye Maarif Vakfı.',
     creditTdk: 'Used to verify spelling, meaning and origin labels (sozluk.gov.tr).',
     creditWiktionary: 'Meanings, IPA and etymology. CC BY-SA 4.0.',
+    creditAudioTitle: 'Audio',
+    closeDebug: 'Close',
     creditAudio: 'All audio was generated with Microsoft neural Turkish voices. Each speaker in a dialogue gets their own voice.',
     creditLinguaLibre: 'Native-speaker recordings were evaluated and not used. (There is no Lingua Libre audio in the app.)',
     creditTatoeba: 'Used to verify example sentences. CC BY 2.0 FR — sentence ids are kept.',
@@ -230,6 +237,9 @@ const EN = {
 
   lesson: {
     dayTitle: (day) => `Day ${day}`,
+    grammarKicker: 'Grammar',
+    listeningKicker: 'Listening',
+    transcriptKicker: 'Transcript',
     noAudioLine: 'There is no recording for this line and no Turkish voice on this device.',
     blockReview: 'Review',
     blockNewWord: 'New word',
@@ -257,6 +267,10 @@ const EN = {
   },
 
   exercise: {
+    almostSpelling: 'Almost — check the spelling',
+    youWrote: 'You wrote ',
+    youWroteItIs: ' — it is ',
+    undo: 'Undo',
     rightBang: 'Correct!',
     wrong: 'Wrong',
     theAnswerWas: 'Correct answer: ',
@@ -305,6 +319,12 @@ const EN = {
     replacementDetail: (gap) =>
       `${gap} days away. A test across everything you've completed, then I'll propose where to resume and explain why. Nothing moves until you confirm.`,
     recapLabel: 'Welcome back',
+    allHeldUp: 'Everything you were tested on held up, so you can pick up where you left off.',
+    passedUnlock: (p) => `${p}% — nicely done. The next new lesson is open now.`,
+    failedButOpen: (p, day) =>
+      `${p}% — under 70%, so Day ${day} is queued as a replay. You can still start the new lesson now if you'd rather.`,
+    studyHead: 'Revision',
+    studyDetail: (unit) => `A few minutes on Unit ${unit} before the check.`,
   },
 
   blocks: {
@@ -343,6 +363,7 @@ const TR = {
 
   common: {
     back: '‹ Ana sayfa',
+    trKeysLabel: 'Türkçe harfler',
     home: 'Ana sayfa',
     continue: 'Devam',
     start: 'Başla',
@@ -424,6 +445,10 @@ const TR = {
     journeyLabel: 'Yol',
     remedialKicker: 'Telafi',
     replayKicker: 'Tekrar',
+    replaySuggested: (day) => `Gün ${day} en zayıf puanı aldı. Devam etmeden önce tekrarlamaya değer — ama yeni ders yine de açık.`,
+    notWritten: (day, last) => `Gün ${day} henüz yazılmadı — içerik şu an Gün ${last}'e kadar. Tekrar yine de yapılabilir.`,
+    courseComplete: 'Yazılmış bütün günler bitti.',
+    noLessonNow: 'Şu anda yeni ders yok.',
   },
 
   progress: {
@@ -538,6 +563,8 @@ const TR = {
     creditMaarif: 'Yalnızca tema ve dil bilgisi sırası izlendi. Metin, diyalog veya görsel kopyalanmadı. © Türkiye Maarif Vakfı.',
     creditTdk: 'Yazım, anlam ve köken etiketlerinin doğrulanması için kullanıldı (sozluk.gov.tr).',
     creditWiktionary: 'Anlam, IPA ve köken verisi. CC BY-SA 4.0.',
+    creditAudioTitle: 'Sesler',
+    closeDebug: 'Kapat',
     creditAudio: 'Tüm sesler Microsoft nöral Türkçe seslerle üretildi. Diyaloglarda her konuşmacı ayrı bir ses.',
     creditLinguaLibre: 'Ana dili konuşurlarının kayıtları incelendi, kullanılmadı. (Uygulamada Lingua Libre sesi yok.)',
     creditTatoeba: 'Örnek cümlelerin doğrulanması. CC BY 2.0 FR — cümle kimlikleri korunur.',
@@ -549,6 +576,9 @@ const TR = {
   lesson: {
     dayTitle: (day) => `Gün ${day}`,
     noAudioLine: 'Bu satır için ses dosyası yok ve cihazda Türkçe ses bulunamadı.',
+    grammarKicker: 'Dil bilgisi',
+    listeningKicker: 'Dinleme',
+    transcriptKicker: 'Metin',
     blockReview: 'Tekrar',
     blockNewWord: 'Yeni kelime',
     blockDialogue: '🔊 Diyaloğu dinle',
@@ -575,6 +605,10 @@ const TR = {
   },
 
   exercise: {
+    almostSpelling: 'Neredeyse — yazımı kontrol edin',
+    youWrote: 'Siz şunu yazdınız: ',
+    youWroteItIs: ' — doğrusu ',
+    undo: 'Geri al',
     rightBang: 'Doğru!',
     wrong: 'Yanlış',
     theAnswerWas: 'Doğru cevap: ',
@@ -623,6 +657,12 @@ const TR = {
     replacementDetail: (gap) =>
       `${gap} gün ara verdiniz. Tamamladığınız her şeyi kapsayan bir test, sonra nereden devam edeceğinizi gerekçesiyle öneririm. Siz onaylamadan hiçbir şey değişmez.`,
     recapLabel: 'Geri dönüş',
+    allHeldUp: 'Test edildiğiniz her şey yerindeydi, kaldığınız yerden devam edebilirsiniz.',
+    passedUnlock: (p) => `%${p} — güzel. Yeni ders şimdi açık.`,
+    failedButOpen: (p, day) =>
+      `%${p} — %70'in altında, bu yüzden Gün ${day} tekrar sıraya alındı. Yine de isterseniz yeni derse şimdi başlayabilirsiniz.`,
+    studyHead: 'Tekrar',
+    studyDetail: (unit) => `Kontrolden önce Ünite ${unit} üzerine birkaç dakika.`,
   },
 
   blocks: {
@@ -662,6 +702,13 @@ let active = 'en';
 export function setUiLang(lang) {
   active = LANGS[lang] ? lang : 'en';
   rebind();
+  // Keep the document in step. With the wrong lang the browser uppercases and
+  // hyphenates in the wrong language: CSS text-transform turned the English
+  // "Revision day" into a dotted-I "REVİSİON DAY" while the page claimed to be
+  // Turkish. Turkish lesson text inside the page carries its own lang="tr".
+  if (typeof document !== 'undefined' && document.documentElement) {
+    document.documentElement.lang = active;
+  }
 }
 
 export function uiLang() {

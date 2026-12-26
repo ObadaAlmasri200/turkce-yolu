@@ -20,6 +20,9 @@ export const BLOCKS = [
   { id: 'quiz', title: T.blocks.quiz, label: 'Exit quiz', minutes: 2 },
 ];
 
+/** The block a comeback session is made of (§7). */
+export const COMEBACK_BLOCK = { id: 'comeback', title: T.blocks.comeback, label: 'Catch-up', minutes: 5 };
+
 export const TEST_BLOCKS = [
   { id: 'recap', title: T.blocks.recap, label: 'Unit recap', minutes: 5 },
   { id: 'test', title: T.blocks.unitTest, label: 'Unit test', minutes: 13 },
@@ -51,7 +54,7 @@ function distractors(item, pool, count = 2) {
  *   vocabPool    vocab from this and earlier lessons, for distractors
  */
 export function blocksForLesson(lesson, opts = {}) {
-  const { reviewQueue = [], trim = false, vocabPool = [] } = opts;
+  const { reviewQueue = [], trim = false, vocabPool = [], comeback = null } = opts;
   const pool = vocabPool.length ? vocabPool : lesson.vocab || [];
 
   const review = {
@@ -150,7 +153,85 @@ export function blocksForLesson(lesson, opts = {}) {
     })),
   };
 
-  return [review, vocab, grammar, listening, practice, speak, quiz];
+  const ordered = [review, vocab, grammar, listening, practice, speak, quiz];
+  // §7, the 2-3 day band: remind him of the last two lessons before teaching
+  // anything new. It goes first, ahead of even the warm-up.
+  if (comeback && comeback.lessons && comeback.lessons.length) {
+    ordered.unshift(buildComebackBlock(comeback.lessons, comeback));
+  }
+  return ordered;
+}
+
+/**
+ * The "you have been away" block (CLAUDE.md §7).
+ *
+ * planSession() has always described this — a recap of the last lessons before
+ * today's, and 15 minutes revising the unit after a longer gap — but nothing
+ * built it, so a 2-3 day comeback only shortened the lesson by three minutes
+ * and a 4-7 day one went straight to the ten-question check with no revising
+ * at all. The app was testing him on material it had promised to remind him of
+ * first. This is that reminder.
+ *
+ * Per lesson, most recent first: its grammar point, its shakiest words with
+ * their audio, then one recall question. "Shakiest" is read from the SRS
+ * cards — lowest ease factor first, then longest overdue — so a comeback
+ * spends its minutes on what he is actually losing, not on the first four
+ * words of the lesson.
+ */
+export function buildComebackBlock(lessons, opts = {}) {
+  const { cards = {}, todayKey = '', maxItems = 12, vocabPool = [] } = opts;
+  const perLesson = Math.max(3, Math.floor(maxItems / Math.max(lessons.length, 1)));
+  const pool = vocabPool.length ? vocabPool : lessons.flatMap((l) => l.vocab || []);
+  const items = [];
+
+  for (const lesson of lessons) {
+    if (!lesson) continue;
+    if (lesson.grammar) {
+      items.push({ kind: 'grammar', grammar: lesson.grammar, id: `cb-g:${lesson.id}` });
+    }
+    const words = weakestFirst(lesson.vocab || [], cards, todayKey).slice(0, perLesson - 2);
+    for (const item of words) {
+      items.push({ kind: 'vocab', vocab: item, id: `cb-v:${item.tr}` });
+    }
+    const quizOn = words[0];
+    if (quizOn) {
+      const wrong = distractors(quizOn, pool, 2);
+      const options = shuffled([quizOn, ...wrong]).map((v) => v.en);
+      items.push({
+        kind: 'exercise',
+        id: `cb-r:${lesson.id}:${quizOn.tr}`,
+        ref: quizOn.tr,
+        ex: {
+          type: 'choice',
+          prompt: T.exercise.whatDoesItMean(quizOn.tr),
+          options,
+          answer: options.indexOf(quizOn.en),
+          explain: quizOn.note || null,
+        },
+      });
+    }
+  }
+  return { ...COMEBACK_BLOCK, items: items.slice(0, maxItems) };
+}
+
+/**
+ * Words he is likeliest to have lost: hardest first (lowest SM-2 ease), then
+ * longest overdue. A word with no card yet was never studied, so it sorts last
+ * - a comeback is for recovering ground, not breaking new.
+ */
+function weakestFirst(vocab, cards, todayKey) {
+  return [...vocab].sort((a, b) => score(a) - score(b));
+  function score(v) {
+    const c = cards[vocabCardId(v.tr)];
+    if (!c) return 1e6;
+    const overdue = c.due && todayKey && c.due <= todayKey ? -1 : 0;
+    return (c.ef ?? 2.5) * 10 + overdue;
+  }
+}
+
+/** A standalone revision session: the comeback block on its own. */
+export function blocksForComeback(lessons, opts = {}) {
+  return [buildComebackBlock(lessons, opts)];
 }
 
 /** Day 7 / Day 14: a recap screen then the 20-question unit test. */

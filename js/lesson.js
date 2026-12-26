@@ -9,7 +9,7 @@
 
 import { el, clear, button, scrollTop, pct } from './ui.js';
 import { renderExercise } from './exercise.js';
-import { blocksForLesson, blocksForTest, countItems, normalizeCursor, vocabCardId } from './blocks/items.js';
+import { blocksForLesson, blocksForTest, blocksForComeback, countItems, normalizeCursor, vocabCardId } from './blocks/items.js';
 import { newCard, review as reviewCard, registerFailure, GRADE } from './srs.js';
 import { completeLesson, completeNonLesson, unitOfDay } from './progress.js';
 import { dayKey, now } from './clock.js';
@@ -19,15 +19,33 @@ import { lineAudio, speechText } from './audiokey.js';
 export function createLessonPlayer(opts) {
   const { mount, session, lesson, plan, player, onFinish, vocabPool = [] } = opts;
   const isTest = lesson.kind === 'unit-test';
+  // A comeback is a study-only session: no score, no day completed, nothing
+  // added to the streak. It is the reminder that runs before a revision check
+  // (§7), so finishing it must not look like finishing a lesson.
+  const isComeback = lesson.kind === 'comeback';
   const todayKey = opts.todayKey || dayKey();
 
-  const blocks = isTest
-    ? blocksForTest(lesson, { reviewQueue: plan.reviewQueue || [] })
-    : blocksForLesson(lesson, {
-        reviewQueue: plan.reviewQueue || [],
-        trim: Boolean(plan.trimLesson),
-        vocabPool,
-      });
+  let blocks;
+  if (isComeback) {
+    blocks = blocksForComeback(lesson.lessons || [], {
+      cards: session.state.srsCards || {},
+      todayKey,
+      maxItems: lesson.maxItems || 12,
+      vocabPool,
+    });
+  } else if (isTest) {
+    blocks = blocksForTest(lesson, { reviewQueue: plan.reviewQueue || [] });
+  } else {
+    blocks = blocksForLesson(lesson, {
+      reviewQueue: plan.reviewQueue || [],
+      trim: Boolean(plan.trimLesson),
+      vocabPool,
+      comeback: plan.recap && plan.recap.lessonObjects
+        ? { lessons: plan.recap.lessonObjects, cards: session.state.srsCards || {},
+            todayKey, maxItems: plan.recap.maxItems || 10, vocabPool }
+        : null,
+    });
+  }
 
   const total = countItems(blocks);
   const lip = session.state.lessonInProgress;
@@ -177,6 +195,14 @@ export function createLessonPlayer(opts) {
 
   async function finish() {
     await tick();
+    // A comeback banks its time and hands straight on to whatever comes next.
+    // It completes no day and writes no score, so none of the lesson-finishing
+    // work below applies to it.
+    if (isComeback) {
+      await session.flush();
+      onFinish?.({ comeback: true });
+      return;
+    }
     const answers = answersSoFar();
     const graded = answers.filter((a) => a.graded);
     const score = graded.length ? graded.filter((a) => a.correct).length / graded.length : null;
@@ -355,7 +381,7 @@ function renderVocabCard(item, ctx) {
 function renderGrammar(item, ctx) {
   const g = item.grammar || {};
   const root = el('div', { class: 'card grammar' });
-  root.appendChild(el('p', { class: 'kicker' }, 'Dil bilgisi · grammar'));
+  root.appendChild(el('p', { class: 'kicker' }, T.lesson.grammarKicker));
   root.appendChild(el('h2', null, g.point || ''));
   if (g.explain) root.appendChild(el('pre', { class: 'explain' }, g.explain));
   for (const ex of g.examples || []) {
@@ -374,7 +400,7 @@ function renderGrammar(item, ctx) {
 function renderDialogue(item, ctx) {
   const d = item.dialogue;
   const root = el('div', { class: 'card dialogue' });
-  root.appendChild(el('p', { class: 'kicker' }, item.showTranscript ? 'Metin · transcript' : 'Dinleme · listening'));
+  root.appendChild(el('p', { class: 'kicker' }, item.showTranscript ? T.lesson.transcriptKicker : T.lesson.listeningKicker));
   root.appendChild(el('h2', null, d.title || ''));
   if (d.setting) root.appendChild(el('p', { class: 'setting' }, d.setting));
 
@@ -397,8 +423,8 @@ function renderDialogue(item, ctx) {
     for (const line of d.lines) {
       list.appendChild(
         el('div', { class: `line ${line.voice === 'f' ? 'v-f' : 'v-m'}` },
-          el('p', { class: 'speaker' }, line.speaker),
-          el('p', { class: 'tr' }, line.tr, ' ', lineAudioButton(ctx.player, line)),
+          el('p', { class: 'speaker', lang: 'tr' }, line.speaker),
+          el('p', { class: 'tr', lang: 'tr' }, line.tr, ' ', lineAudioButton(ctx.player, line)),
           el('p', { class: 'en' }, line.en)),
       );
     }

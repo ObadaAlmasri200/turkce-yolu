@@ -68,13 +68,13 @@ function renderFeedback(node, result, ex, ctx) {
     ? T.exercise.saved
     : result.correct
       ? result.almost
-        ? 'Almost — check the spelling'
+        ? T.exercise.almostSpelling
         : T.exercise.rightBang
       : T.exercise.wrong;
   node.className = `ex-feedback ${cls}`;
   node.appendChild(el('p', { class: 'fb-head' }, headline));
   if (result.almost && result.expected) {
-    node.appendChild(el('p', { class: 'fb-expected' }, 'You wrote ', el('b', null, result.given), ' — it is ', el('b', null, result.expected)));
+    node.appendChild(el('p', { class: 'fb-expected' }, T.exercise.youWrote, el('b', null, result.given), T.exercise.youWroteItIs, el('b', null, result.expected)));
   } else if (!result.correct && result.expected) {
     node.appendChild(el('p', { class: 'fb-expected' }, T.exercise.theAnswerWas, el('b', null, result.expected)));
   }
@@ -174,7 +174,7 @@ function buildBuild(body, ex, ctx, settle) {
     bank.appendChild(chip);
   }
 
-  const undo = button('Geri al', { class: 'btn ghost', onclick: () => {
+  const undo = button(T.exercise.undo, { class: 'btn ghost', onclick: () => {
     const last = picked.pop();
     if (!last) return;
     const chip = Array.from(bank.children).find((c) => c.textContent === last && c.disabled);

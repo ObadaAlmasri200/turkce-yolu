@@ -104,7 +104,7 @@ for (const gap of [2, 3]) {
     assert.equal(plan.newLesson, 11, 'a new lesson still happens');
     assert.equal(plan.trimLesson, true, 'but trimmed, to stay under 20 min');
     assert.ok(plan.recap, 'and a recap comes first');
-    assert.equal(plan.recap.minutes, 5);
+    assert.equal(plan.recap.minutes, gap >= 3 ? 6 : 5, 'longer after 3 days than 2');
     assert.equal(plan.recap.lessons.length, 2, 'the last two lessons');
     assert.deepEqual(plan.recap.lessons, [10, 9]);
     assert.ok(plan.reviewCap < 40, 'the review is shortened to make room');
@@ -127,14 +127,17 @@ for (const gap of [4, 5, 6, 7]) {
   });
 }
 
-test('revision check at 70% or more unlocks the next lesson tomorrow', () => {
+test('revision check at 70% or more opens the next lesson', () => {
   const s = learner(10, '2026-02-25');
   const plan = planSession(s, '2026-03-01');
   const { state, outcome } = applyRevisionCheck(s, plan, { correct: 7, total: 10 }, '2026-03-01');
   assert.equal(outcome.passed, true);
-  assert.equal(outcome.action, 'unlock-tomorrow');
-  assert.equal(state.unlockNewLessonFrom, '2026-03-02');
-  assert.equal(outcome.canUnlockNow, true, '§7: "or immediately if I choose"');
+  assert.equal(outcome.action, 'unlock-now');
+  // Changed 2026-12-26 on Obada's decision: having done the revision, the next
+  // lesson is open today rather than tomorrow. §7's "or immediately if I
+  // choose" is now simply the default.
+  assert.equal(state.unlockNewLessonFrom, '2026-03-01');
+  assert.equal(outcome.canUnlockNow, true);
   assert.equal(state.replayDay, null, 'and no replay is queued');
 });
 
@@ -157,6 +160,105 @@ test('below 70% the app replays the weakest lesson', () => {
   assert.equal(outcome.action, 'replay-weakest');
   assert.equal(outcome.replayDay, 9);
   assert.equal(state.replayDay, 9);
+});
+
+/* --- the comeback block itself: the recap the plan promised is now built --- */
+
+test('the 2-3 day recap is actually built into the lesson, not just planned', async () => {
+  const { blocksForLesson } = await import('../js/blocks/items.js');
+  const s = learner(10, addDays('2026-03-01', -3));
+  const plan = planSession(s, '2026-03-01');
+  assert.ok(plan.recap, 'the plan asks for a recap');
+
+  const lesson = {
+    id: 'd11', day: 11, unit: 2, vocab: [{ tr: 'yeni', en: 'new' }],
+    grammar: { point: 'x' }, exercises: [], quiz: [], speak: { lines: [] },
+  };
+  const older = [
+    { id: 'd10', day: 10, grammar: { point: 'locative' }, vocab: [{ tr: 'ev', en: 'house' }, { tr: 'okul', en: 'school' }] },
+    { id: 'd9', day: 9, grammar: { point: 'plural' }, vocab: [{ tr: 'kitap', en: 'book' }] },
+  ];
+  const plain = blocksForLesson(lesson, {});
+  const withRecap = blocksForLesson(lesson, {
+    comeback: { lessons: older, cards: {}, todayKey: '2026-03-01', maxItems: plan.recap.maxItems },
+  });
+
+  assert.equal(withRecap.length, plain.length + 1, 'one block more than a normal day');
+  assert.equal(withRecap[0].id, 'comeback', 'and it comes first, before the warm-up');
+  assert.ok(withRecap[0].items.length > 0, 'with something in it');
+  const kinds = new Set(withRecap[0].items.map((i) => i.kind));
+  assert.ok(kinds.has('grammar'), 'it re-shows the grammar');
+  assert.ok(kinds.has('vocab'), 'and the words');
+});
+
+test('a 3-day gap earns a longer recap than a 2-day one', () => {
+  const two = planSession(learner(10, addDays('2026-03-01', -2)), '2026-03-01');
+  const three = planSession(learner(10, addDays('2026-03-01', -3)), '2026-03-01');
+  assert.equal(two.recap.minutes, 5);
+  assert.equal(three.recap.minutes, 6);
+  assert.ok(three.recap.maxItems > two.recap.maxItems);
+});
+
+test('a revision day revises before it tests', () => {
+  const s = learner(10, addDays('2026-03-01', -5));
+  const plan = planSession(s, '2026-03-01');
+  assert.ok(plan.study, '§7 promises 15 minutes revising, not just a check');
+  assert.ok(plan.study.days.length, 'over days he has actually studied');
+  assert.ok(plan.study.days.every((d) => s.completedDays.includes(d)));
+  assert.ok(plan.check, 'and the check still follows');
+});
+
+test('a checkpoint revises before it tests too', () => {
+  const s = learner(17, addDays('2026-03-01', -10));
+  const plan = planSession(s, '2026-03-01');
+  assert.ok(plan.study);
+  assert.ok(plan.study.days.length);
+  assert.ok(plan.checkpoint);
+});
+
+/* --- the unit-boundary bug: never test material he has not seen --- */
+
+test('a revision day on a unit boundary revises the unit he actually did', () => {
+  // 7 days done, so currentDay is 8 - the first day of unit 2, which he has
+  // never opened. Revising unit 2 would quiz him on unseen material.
+  const s = learner(7, addDays('2026-03-01', -5));
+  const plan = planSession(s, '2026-03-01');
+  assert.equal(plan.band, 'revision');
+  assert.equal(plan.check.unit, 1, 'falls back to the unit he has studied');
+  assert.deepEqual(plan.check.days, [1, 2, 3, 4, 5, 6, 7]);
+  assert.ok(plan.check.days.every((d) => s.completedDays.includes(d)),
+    'every day quizzed is a day he completed');
+});
+
+test('unitToRevise walks back over empty units and never returns nothing', async () => {
+  const { unitToRevise } = await import('../js/gaps.js');
+  const s = learner(7, '2026-03-01');
+  assert.deepEqual(unitToRevise(s, 8), { unit: 1, days: [1, 2, 3, 4, 5, 6, 7] });
+  const fresh = { ...blankState('2026-01-01'), placementDone: true };
+  const out = unitToRevise(fresh, 1);
+  assert.ok(Array.isArray(out.days), 'a learner with nothing done still gets a list');
+});
+
+/* --- after revising, a new lesson is always available (Obada, 2026-12-26) --- */
+
+test('a failed revision check still opens the next lesson', () => {
+  let s = learner(10, '2026-02-25');
+  s = { ...s, sessionLog: s.sessionLog.map((e) => (e.day === 9 ? { ...e, score: 0.2 } : e)) };
+  const plan = planSession(s, '2026-03-01');
+  const { state, outcome } = applyRevisionCheck(s, plan, { correct: 4, total: 10 }, '2026-03-01');
+  assert.equal(outcome.passed, false);
+  assert.equal(outcome.canUnlockNow, true, 'he is never locked out after revising');
+  assert.equal(state.unlockNewLessonFrom, '2026-03-01', 'open today, not tomorrow');
+  assert.equal(outcome.replayDay, 9, 'the weakest day is still queued');
+  assert.match(outcome.message, /replay/i, 'and the message says so');
+});
+
+test('canStartNewLesson agrees that the lesson is open after a revision day', async () => {
+  const { canStartNewLesson } = await import('../js/progress.js');
+  const s = learner(10, '2026-02-25');
+  const plan = planSession(s, '2026-03-01');
+  const after = applyRevisionCheck(s, plan, { correct: 4, total: 10 }, '2026-03-01').state;
+  assert.equal(canStartNewLesson(after, '2026-03-01').ok, true);
 });
 
 /* ------------------------------------------------------------- gap 8-21 -- */

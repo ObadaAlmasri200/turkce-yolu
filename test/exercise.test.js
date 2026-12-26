@@ -131,7 +131,7 @@ test('the builder rejects the wrong order, and undo takes a word back', () => {
     type: 'build', prompt: 'Build it', tokens: ['Benim', 'adım', 'Obada'], answer: 'Benim adım Obada',
   });
   findButton(node, 'Obada').click();
-  findButton(node, 'Geri al').click();
+  findButton(node, T.exercise.undo).click();
   findButton(node, 'Benim').click();
   findButton(node, 'adım').click();
   findButton(node, 'Obada').click();

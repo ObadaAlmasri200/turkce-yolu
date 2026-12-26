@@ -162,11 +162,71 @@ async function render() {
 async function startPlayer(body, plan, todayKey) {
   const back = () => go('home');
 
+/**
+ * Load the lessons a comeback or revision session should remind him of.
+ * A day the content does not yet reach is skipped rather than fatal.
+ */
+async function loadLessons(days) {
+  const out = [];
+  for (const day of days || []) {
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      out.push(await loadDay(day));
+    } catch {
+      // not written yet; the session is simply shorter
+    }
+  }
+  return out;
+}
+
+/**
+ * The study phase of a revision day (§7).
+ *
+ * The 4-7 and 8-21 day bands promise time spent revising before the check.
+ * This builds that as a study-only session the lesson player can run; when it
+ * finishes, `next` runs the check in the same place. Returns false when there
+ * is nothing to revise, so the caller just runs the check.
+ */
+async function runStudyThen(body, plan, todayKey, next) {
+  if (!plan.study || !plan.study.days || !plan.study.days.length) return false;
+  const lessons = await loadLessons([...plan.study.days].reverse());
+  if (!lessons.length) return false;
+  const id = `comeback:${plan.study.unit}:${todayKey}`;
+  await session.startLesson(id, null);
+  const pool = await vocabThrough(1e9);
+  createLessonPlayer({
+    mount: body,
+    session,
+    player,
+    plan,
+    todayKey,
+    vocabPool: pool,
+    lesson: {
+      id,
+      kind: 'comeback',
+      day: session.state.currentDay,
+      unit: plan.study.unit,
+      title: T.gaps.studyDetail(plan.study.unit),
+      lessons,
+      maxItems: plan.study.maxItems || 16,
+    },
+    onFinish: (r) => { if (r && r.left) back(); else next(); },
+  });
+  return true;
+}
+
+
   if (route === 'lesson') {
     const day = params.day || plan.newLesson || session.state.currentDay;
     const lesson = await loadDay(day);
     await session.startLesson(lesson.id, day);
     const pool = await vocabThrough(day);
+    // §7, 2-3 days away: the "Geri dönüş" recap the plan has always described
+    // but nothing ever built. Resolve its day numbers into real lessons so the
+    // player can put a catch-up block in front of today's.
+    if (plan.recap && plan.recap.lessons && plan.recap.lessons.length) {
+      plan.recap.lessonObjects = await loadLessons(plan.recap.lessons);
+    }
     createLessonPlayer({
       mount: body, session, lesson, plan, player, vocabPool: pool, todayKey,
       onFinish: () => {
@@ -179,30 +239,41 @@ async function startPlayer(body, plan, todayKey) {
   }
 
   if (route === 'revision') {
-    const questions = await buildCheck({
-      days: plan.check.days.length ? plan.check.days : daysOfUnit(plan.check.unit),
-      count: plan.check.questions,
-      weakTags: weakTagsFrom(session.state),
-    });
-    runCheck({
-      mount: body, session, player, questions, plan, todayKey,
-      kind: 'revision-check', title: T.app.unitCheckTitle(plan.check.unit),
-      passMark: plan.check.passMark, onFinish: back,
-    });
+    const theCheck = async () => {
+      const questions = await buildCheck({
+        days: plan.check.days.length ? plan.check.days : daysOfUnit(plan.check.unit),
+        count: plan.check.questions,
+        weakTags: weakTagsFrom(session.state),
+      });
+      runCheck({
+        mount: body, session, player, questions, plan, todayKey,
+        kind: 'revision-check', title: T.app.unitCheckTitle(plan.check.unit),
+        passMark: plan.check.passMark,
+        // "Start the new lesson today" should start it, not drop him on Home.
+        onFinish: (r) => (r && r.unlockedNow ? go('lesson') : back()),
+      });
+    };
+    if (await runStudyThen(body, plan, todayKey, theCheck)) return;
+    await theCheck();
     return;
   }
 
   if (route === 'checkpoint') {
-    const questions = await buildCheck({
-      days: plan.checkpoint.days,
-      count: plan.checkpoint.questions,
-      weakTags: weakTagsFrom(session.state),
-    });
-    runCheck({
-      mount: body, session, player, questions, plan, todayKey,
-      kind: 'checkpoint', title: T.app.checkpointTitle(plan.checkpoint.units),
-      passMark: plan.checkpoint.passMark, onFinish: back,
-    });
+    const theCheck = async () => {
+      const questions = await buildCheck({
+        days: plan.checkpoint.days,
+        count: plan.checkpoint.questions,
+        weakTags: weakTagsFrom(session.state),
+      });
+      runCheck({
+        mount: body, session, player, questions, plan, todayKey,
+        kind: 'checkpoint', title: T.app.checkpointTitle(plan.checkpoint.units),
+        passMark: plan.checkpoint.passMark,
+        onFinish: (r) => (r && r.unlockedNow ? go('lesson') : back()),
+      });
+    };
+    if (await runStudyThen(body, plan, todayKey, theCheck)) return;
+    await theCheck();
     return;
   }
 

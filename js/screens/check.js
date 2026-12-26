@@ -204,7 +204,9 @@ function renderOutcome({ kind, result, passMark, outcome, session, todayKey, onF
   }
   if (outcome.message) root.appendChild(el('p', { class: 'outcome' }, outcome.message));
 
-  if (outcome.action === 'unlock-tomorrow' && outcome.canUnlockNow) {
+  // Pass or fail, finishing a revision day opens the next lesson (§7, as
+  // amended 2026-12-26). A low score still queues a replay and says so.
+  if (outcome.canUnlockNow) {
     root.appendChild(
       button(T.check.unlockToday, {
         class: 'btn',

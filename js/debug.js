@@ -33,7 +33,7 @@ export function renderDebug({ session, onClose, onReload }) {
   root.appendChild(
     el('div', { class: 'head-row' },
       el('h1', null, 'Debug'),
-      button('Kapat', { class: 'btn ghost small', onclick: () => onClose?.() })),
+      button(T.settings.closeDebug, { class: 'btn ghost small', onclick: () => onClose?.() })),
   );
 
   const s = session.state;

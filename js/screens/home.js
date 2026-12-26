@@ -54,8 +54,7 @@ export function renderHome({ session, plan, go, todayKey, onVersionTap, contentA
     if (!written) {
       card.appendChild(
         el('p', { class: 'warn' },
-          `Day ${day} is not written yet — content currently runs to Day ${contentAvailable ? contentAvailable.lastDay : 0}. ` +
-          'Review is still available.'),
+          T.home.notWritten(day, contentAvailable ? contentAvailable.lastDay : 0)),
       );
       card.appendChild(button(T.home.reviewNow, { class: 'btn primary big', onclick: () => go('review') }));
     } else if (!gate.ok && !resuming) {
@@ -104,7 +103,9 @@ export function renderHome({ session, plan, go, todayKey, onVersionTap, contentA
     root.appendChild(
       el('section', { class: 'card remedial' },
         el('p', { class: 'kicker' }, T.home.replayKicker),
-        el('p', null, `Day ${s.replayDay} scored weakest, so it is queued before anything new.`),
+        // No longer "before anything new": since 2026-12-26 a revision day opens the
+        // next lesson whatever the score, so this is a suggestion, not a gate.
+        el('p', null, T.home.replaySuggested(s.replayDay)),
         button(T.home.replayDay(s.replayDay), { class: 'btn', onclick: () => go('lesson', { day: s.replayDay, replay: true }) })),
     );
   }
@@ -139,8 +140,8 @@ function gateMessage(gate) {
     return `Today's lesson is done (${gate.doneToday}/${gate.allowance}). Extra review is always open; Settings can unlock one more lesson a day.`;
   }
   if (gate.reason === 'locked-until') return `New lessons unlock on ${gate.until}.`;
-  if (gate.reason === 'course-complete') return 'Every written day is finished.';
-  return 'No new lesson right now.';
+  if (gate.reason === 'course-complete') return T.home.courseComplete;
+  return T.home.noLessonNow;
 }
 
 function progressOfLesson(lip) {

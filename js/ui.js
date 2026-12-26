@@ -46,7 +46,7 @@ export function clear(node) {
  * layouts, so every text input gets these.
  */
 export function trKeyRow(input) {
-  const row = el('div', { class: 'trkeys', role: 'group', 'aria-label': 'Turkish letters' });
+  const row = el('div', { class: 'trkeys', role: 'group', 'aria-label': T.common.trKeysLabel });
   for (const ch of TR_KEYS) {
     row.appendChild(
       el(
